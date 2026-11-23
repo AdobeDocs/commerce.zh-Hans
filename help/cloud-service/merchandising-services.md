@@ -142,4 +142,4 @@ CCDM模型不会更改Adobe Commerce as a Cloud Service限制。 与Optimizer共
 
 >[!MORELIKETHIS]
 >
->* 《使用CCDM的促销服务Commerce管理指南》[](https://experienceleague.adobe.com/en/docs/commerce-admin/merchandising-with-ccdm/overview)
+>* 《使用CCDM的促销服务Commerce管理指南》[&#128279;](https://experienceleague.adobe.com/en/docs/commerce-admin/merchandising-with-ccdm/overview)
