@@ -61,9 +61,9 @@ topic_v2:
     internal-label: Insights
   - id: eb30f47f-d87a-400f-8f78-63ce7979ff56
     internal-label: Machine learning
-source-git-commit: eebf534ca77d223db63f2062dd889d8f3ceb1866
+source-git-commit: c1bd52e33427ed9222ef72aadf791d424fff20bb
 workflow-type: tm+mt
-source-wordcount: '10433'
+source-wordcount: '10913'
 ht-degree: 0%
 ---
 # 发行说明
@@ -82,7 +82,90 @@ ht-degree: 0%
 
 在Adobe Unified Experience的[Commerce Admin](https://experienceleague.adobe.com/zh-hans/docs/commerce-admin/start/admin/admin-unified-experience)中了解详情。
 
-## 2026年11月 — 发行说#2 {#latest}
+## 2026年12月 — 发行说#1 {#latest}
+
+[!BADGE 沙盒]{type=Caution tooltip="列出的项目当前仅在沙盒环境中可用。 Adobe首先在沙盒环境中提供新版本，以便在该版本在生产环境中可用之前提供时间来测试即将进行的更改。"}
+
+<!-- [!BADGE Production]{type=Neutral tooltip="The items listed are currently available in Production environments."} -->
+
+以下项目将于2026年12月2日发布到生产环境。
+
+>[!BEGINSHADEBOX]
+
+### 发送自定义电子邮件的副本
+
+[`POST /V1/custom-email/send`](https://developer.adobe.com/commerce/webapi/rest/saas-integrations/custom-email/) REST终结点现在接受可选的`ccEmails`和`bccEmails`阵列，以将电子邮件的副本发送给其他收件人。<!-- ACCS-2225 -->
+
+### 通过REST指定库存来源
+
+以下新的管理员REST端点提供源提名和可用性功能： <!-- ACCS-1884 -->
+
+* `GET /V1/carts/:cartId/nominated-sources`和`PUT /V1/carts/:cartId/nominated-sources`读取并设置为每个购物车项目指定的库存来源。
+* `GET /V1/inventory/source-availability`返回存储的每个源的可用性。
+* `GET /V1/inventory/stock-availability`返回商店的库存级别可销售数量。
+
+### 重置自定义购物车项目价格
+
+您现在可以从购物车项目中删除[自定义价格](https://developer.adobe.com/commerce/webapi/rest/saas-integrations/cart-custom-price)，而无需删除并重新添加该项目。 在`PUT /V1/carts/:cartId/items/:itemId`请求中将`reset_custom_price`扩展属性设置为`true`。<!-- ACCS-2189 -->
+
+```json
+{
+  "cartItem": {
+    "item_id": 8,
+    "quote_id": "17",
+    "sku": "hat",
+    "qty": 1,
+    "extension_attributes": { "reset_custom_price": true }
+  }
+}
+```
+
+### 从折扣中排除购物车项目
+
+现在，通过在`POST /V1/carts/:quoteId/items`和`PUT /V1/carts/:cartId/items/:itemId`请求中将`apply_discounts`扩展属性设置为`false`，您可以从购物车价格规则折扣中排除单个购物车项目。<!-- ACCS-2190 -->
+
+### 检索客户愿望清单
+
+以下新的REST端点允许您检索客户的愿望清单：<!-- ACCS-2330 -->
+
+* `GET /V1/customers/:customerId/wishlists`返回客户的愿望清单。
+* `GET /V1/customers/:customerId/wishlists/:wishlistId/items`返回希望列表中的项目及其保存的产品选项。
+
+### 税自定义费用
+
+出于税收目的，`plugin.magento.out_of_process_totals_collector.api.get_total_modifications.custom_fees` webhook返回的自定义费用现已作为代码为`oope_custom_fee_<fee code>`的项目发送到`plugin.magento.out_of_process_tax_management.api.oop_tax_collection.collect_taxes` webhook。<!-- ACCS-2274 -->
+
+### 在“管理员”中搜索事件和Webhook
+
+[!DNL Commerce Admin]中的&#x200B;**[!UICONTROL Events List]** ([!UICONTROL System] > [!UICONTROL Events] > [!UICONTROL Events List])和&#x200B;**[!UICONTROL Webhooks List]** ([!UICONTROL System] > [!UICONTROL Webhooks] > [!UICONTROL Webhooks List])页面具有重新设计的、可搜索的布局。 您可以按模块、事件或webhook名称搜索，选择项目以在列表旁边的窗格中查看其有效负载架构（字段名称和类型），并将架构复制为JSON。<!-- CEXT-6999 -->
+
+### 在店面注册期间应用公司设置
+
+`createCompany` GraphQL突变现在接受可选`config`输入，在创建公司时应用公司通讯簿设置（`address_book_enabled`和`custom_shipping_address_enabled`）。<!-- USF-4527 -->
+
+默认禁用此选项。 要启用该功能，请导航到[!UICONTROL Stores] > [!UICONTROL Settings] > [!UICONTROL Configuration] > [!UICONTROL Customers] > [!UICONTROL Company Configuration] > [!UICONTROL General]，并将&#x200B;**[!UICONTROL Allow Company Configuration on Storefront Registration]**&#x200B;设置为&#x200B;**是**。 仅当&#x200B;**[!UICONTROL Allow Company Registration from the Storefront]**&#x200B;设置为&#x200B;**是**&#x200B;时才会显示此字段。
+
+### 增强功能和错误修复
+
+此版本中包含以下选定的增强功能、优化和错误修复：
+
+* 可选设置可减少对`collect_taxes` webhook的重复调用。 请联系您的Adobe Commerce客户成功经理以启用它。
+
+* `collect_taxes` webhook有效负载现在包括每个项目的`is_virtual`和动态价格捆绑包的子项目的`parent_code`。<!-- CEXT-7035, CEXT-7049 -->
+
+* 修复了`addProductsToCart` GraphQL突变可能返回新项目的原始价格，而不是webhook返回的项目价格的问题。<!-- CEXT-7019 -->
+
+* 修复了`plugin.magento.out_of_process_shipping_methods.api.shipping_rate_repository.get_rates` webhook未删除进程外装运承运人提供的费率的问题。<!-- ACCS-2251 -->
+
+* 修复了在使用自定义属性时，对`observer.rma_save_before` webhook所做的更改无法通过REST保存的问题。<!-- CCSAAS-5728 -->
+
+* 修复了管理员在创建可转让报价后返回404错误的问题。<!-- CCSAAS-5864 -->
+
+{{accs-release}}
+
+>[!ENDSHADEBOX]
+
+## 2026年11月 — 发行说#2
 
 <!-- [!BADGE Sandbox]{type=Caution tooltip="The items listed are currently only available in Sandbox environments. Adobe makes new releases available in Sandbox environments first to provide time to test upcoming changes before the release is available on Production environments."} -->
 
