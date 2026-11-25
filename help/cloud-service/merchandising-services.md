@@ -61,7 +61,7 @@ topic_v2:
     internal-label: Reporting
   - id: e0eb8757-182f-49f3-94a4-1587d16f5094
     internal-label: Personalization
-source-git-commit: 94e9623945acbaa3d969b8623e3bd3673d03dec3
+source-git-commit: ca2330c059ede860c464134878a83babd12eb148
 workflow-type: tm+mt
 source-wordcount: '1115'
 ht-degree: 0%
@@ -75,9 +75,9 @@ Adobe Commerce as a Cloud Service现在通过促销服务支持可组合目录�
 
 ## CCDM会引入哪些更改？
 
-原始目录模型使用[目录服务](https://experienceleague.adobe.com/zh-hans/docs/commerce/catalog-service/overview)将产品数据交付到店面，实时搜索和产品推荐提供搜索、销售和推荐功能。 在此模型中，Commerce使用[SaaS数据导出](https://experienceleague.adobe.com/zh-hans/docs/commerce/saas-data-export/overview)将数据同步到服务层。
+原始目录模型使用[目录服务](https://experienceleague.adobe.com/en/docs/commerce/catalog-service/overview)将产品数据交付到店面，实时搜索和产品推荐提供搜索、销售和推荐功能。 在此模型中，Commerce使用[SaaS数据导出](https://experienceleague.adobe.com/en/docs/commerce/saas-data-export/overview)将数据同步到服务层。
 
-通过CCDM，这些功能与支持Adobe Commerce Optimizer的目录基础相同。 [目录视图](https://experienceleague.adobe.com/zh-hans/docs/commerce-admin/merchandising-with-ccdm/setup/catalog-view)和[策略](https://experienceleague.adobe.com/zh-hans/docs/commerce-admin/merchandising-with-ccdm/setup/policies)定义可用于店面的目录上下文。 策略决定了产品分类，并且促销规则可以应用于所有目录视图或针对特定视图进行定制。
+通过CCDM，这些功能与支持Adobe Commerce Optimizer的目录基础相同。 [目录视图](https://experienceleague.adobe.com/en/docs/commerce-admin/merchandising-with-ccdm/setup/catalog-view)和[策略](https://experienceleague.adobe.com/en/docs/commerce-admin/merchandising-with-ccdm/setup/policies)定义可用于店面的目录上下文。 策略决定了产品分类，并且促销规则可以应用于所有目录视图或针对特定视图进行定制。
 
 这会更改目录的配置、访问和推销方式。 CCDM以原始Commerce目录的搜索、推荐和促销功能为基础，同时在目录视图级别引入控件。 其他管理和报告功能如下所述。
 
@@ -99,9 +99,9 @@ Commerce基金会仍然是产品和价格的规范来源。 产品和价格数�
 
 ## 商家有哪些新增功能？
 
-通过新模型，您可以将现有促销规则范围限定为所有目录视图或特定视图。 这样，您就可以将促销应用于每个店面受众。 了解如何[将促销规则范围设定为目录视图](https://experienceleague.adobe.com/zh-hans/docs/commerce-admin/merchandising-with-ccdm/merchandising/rules/add)。
+通过新模型，您可以将现有促销规则范围限定为所有目录视图或特定视图。 这样，您就可以将促销应用于每个店面受众。 了解如何[将促销规则范围设定为目录视图](https://experienceleague.adobe.com/en/docs/commerce-admin/merchandising-with-ccdm/merchandising/rules/add)。
 
-在Admin中，您可以使用[!UICONTROL Catalog Views]和[!UICONTROL Policies]配置目录上下文。 您还可以使用[!UICONTROL Success Metrics]查看收入、转化、参与度、客户获取和跳出率。 有关详细信息，请参阅[成功量度](https://experienceleague.adobe.com/zh-hans/docs/commerce-admin/merchandising-with-ccdm/manage-results/success-metrics)。
+在Admin中，您可以使用[!UICONTROL Catalog Views]和[!UICONTROL Policies]配置目录上下文。 您还可以使用[!UICONTROL Success Metrics]查看收入、转化、参与度、客户获取和跳出率。 有关详细信息，请参阅[成功量度](https://experienceleague.adobe.com/en/docs/commerce-admin/merchandising-with-ccdm/manage-results/success-metrics)。
 
 ## 采用之前的注意事项
 
@@ -118,8 +118,6 @@ Commerce基金会仍然是产品和价格的规范来源。 产品和价格数�
 - **[!DNL Adobe Commerce Storefront]**&#x200B;个插件 — 插件处理转换。 无需更改代码。 请参阅[storefront设置文档](https://experienceleague.adobe.com/en/tools/commerce-storefront/)。
 - **自定义或其他店面** — 按照[标头配置引用](https://experienceleague.adobe.com/en/tools/commerce-storefront/setup/configuration/commerce-configuration/#headers)中的说明更新您的目录请求标头。
 
-查看您的目录查询和请求标头，以了解基于CCDM的模型。 请勿假设现有查询或标头保持不变。 促销GraphQL查询与原始目录服务模型中使用的查询不同。 其他查询支持CCDM。 使用[推销GraphQL API引用](https://developer.adobe.com/commerce/services/reference/graphql/)并根据[店面标题引用](https://experienceleague.adobe.com/en/tools/commerce-storefront/setup/configuration/commerce-configuration/#headers)验证所需的目录上下文。
-
 ### 第三方应用程序和扩展
 
 查看读取目录数据或使用目录事件的第三方应用程序和扩展。 兼容性取决于每个应用程序或扩展使用这些界面的方式。
@@ -131,9 +129,11 @@ Merchandising Services为后端目录数据管理和店面目录检索提供了A
 - **REST API：**&#x200B;遵循[数据摄取API入门](https://developer.adobe.com/commerce/services/optimizer/data-ingestion/using-the-api)，从后端应用程序创建和管理产品和目录数据。
 - **GraphQL API：**&#x200B;关注[开始使用促销API](https://developer.adobe.com/commerce/services/optimizer/merchandising-services/using-the-api)，以检索店面体验的目录数据。 使用店面所需的标头配置请求，如[店面标头引用](https://experienceleague.adobe.com/en/tools/commerce-storefront/setup/configuration/commerce-configuration/#headers)中所述。
 
+查看您的目录查询和请求标头，以了解基于CCDM的模型。 请勿假设现有查询或标头保持不变。 促销GraphQL查询与原始目录服务模型中使用的查询不同。 其他查询支持CCDM。 使用[推销GraphQL API引用](https://developer.adobe.com/commerce/services/reference/graphql/)并根据[集成标头引用](https://developer.adobe.com/commerce/services/optimizer/merchandising-services/using-the-api#headers)验证所需的目录上下文。
+
 ### 管理体验
 
-带有CCDM的Adobe Commerce as a Cloud Service使用[[!DNL Adobe Unified Experience]](https://experienceleague.adobe.com/zh-hans/docs/commerce-admin/start/admin/admin-unified-experience) (Unified Shell)。 Adobe独立于CCDM发布了Unified Shell。 原始目录服务模型上的现有实例保留对Classic和Unified Shell的访问权限。
+带有CCDM的Adobe Commerce as a Cloud Service使用[[!DNL Adobe Unified Experience]](https://experienceleague.adobe.com/en/docs/commerce-admin/start/admin/admin-unified-experience) (Unified Shell)。 Adobe独立于CCDM发布了Unified Shell。 原始目录服务模型上的现有实例保留对Classic和Unified Shell的访问权限。
 
 ### 限制
 
@@ -149,4 +149,4 @@ CCDM模型不会更改Adobe Commerce as a Cloud Service限制。 与Optimizer共
 
 >[!MORELIKETHIS]
 >
->* 《使用CCDM的促销服务Commerce管理指南》[&#128279;](https://experienceleague.adobe.com/zh-hans/docs/commerce-admin/merchandising-with-ccdm/overview)
+>* 《使用CCDM的促销服务Commerce管理指南》[](https://experienceleague.adobe.com/en/docs/commerce-admin/merchandising-with-ccdm/overview)
