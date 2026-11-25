@@ -61,9 +61,9 @@ topic_v2:
     internal-label: Reporting
   - id: e0eb8757-182f-49f3-94a4-1587d16f5094
     internal-label: Personalization
-source-git-commit: 71700f3fc10957ec2b1cccb7df12acd9840c35a1
+source-git-commit: ca2330c059ede860c464134878a83babd12eb148
 workflow-type: tm+mt
-source-wordcount: '998'
+source-wordcount: '1115'
 ht-degree: 0%
 ---
 
@@ -118,11 +118,18 @@ Commerce基金会仍然是产品和价格的规范来源。 产品和价格数�
 - **[!DNL Adobe Commerce Storefront]**&#x200B;个插件 — 插件处理转换。 无需更改代码。 请参阅[storefront设置文档](https://experienceleague.adobe.com/en/tools/commerce-storefront/)。
 - **自定义或其他店面** — 按照[标头配置引用](https://experienceleague.adobe.com/en/tools/commerce-storefront/setup/configuration/commerce-configuration/#headers)中的说明更新您的目录请求标头。
 
-查看您的目录查询和请求标头，以了解基于CCDM的模型。 请勿假设现有查询或标头保持不变。 促销GraphQL查询与原始目录服务模型中使用的查询不同。 其他查询支持CCDM。 使用[推销GraphQL API引用](https://developer.adobe.com/commerce/services/reference/graphql/)并根据[店面标题引用](https://experienceleague.adobe.com/en/tools/commerce-storefront/setup/configuration/commerce-configuration/#headers)验证所需的目录上下文。
-
 ### 第三方应用程序和扩展
 
 查看读取目录数据或使用目录事件的第三方应用程序和扩展。 兼容性取决于每个应用程序或扩展使用这些界面的方式。
+
+### 促销API
+
+Merchandising Services为后端目录数据管理和店面目录检索提供了API。 使用REST API管理目录数据，使用GraphQL API检索店面体验的数据。
+
+- **REST API：**&#x200B;遵循[数据摄取API入门](https://developer.adobe.com/commerce/services/optimizer/data-ingestion/using-the-api)，从后端应用程序创建和管理产品和目录数据。
+- **GraphQL API：**&#x200B;关注[开始使用促销API](https://developer.adobe.com/commerce/services/optimizer/merchandising-services/using-the-api)，以检索店面体验的目录数据。 使用店面所需的标头配置请求，如[店面标头引用](https://experienceleague.adobe.com/en/tools/commerce-storefront/setup/configuration/commerce-configuration/#headers)中所述。
+
+查看您的目录查询和请求标头，以了解基于CCDM的模型。 请勿假设现有查询或标头保持不变。 促销GraphQL查询与原始目录服务模型中使用的查询不同。 其他查询支持CCDM。 使用[推销GraphQL API引用](https://developer.adobe.com/commerce/services/reference/graphql/)并根据[集成标头引用](https://developer.adobe.com/commerce/services/optimizer/merchandising-services/using-the-api#headers)验证所需的目录上下文。
 
 ### 管理体验
 
