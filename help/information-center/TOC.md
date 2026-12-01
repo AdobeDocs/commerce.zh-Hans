@@ -18,10 +18,10 @@ feature_v2:
   - id: f08fa0de-a550-4acd-b570-f81cf1d03aaf
     internal-label: Commerce ecosystem
 nudge: true
-source-git-commit: 36290545f5b405f0ab8d0e75da8758a16047348d
+source-git-commit: feccf96a0c3dff4ada64a0d95abb8cc14690a159
 workflow-type: tm+mt
-source-wordcount: '132'
-ht-degree: 3%
+source-wordcount: '134'
+ht-degree: 2%
 ---
 
 # Commerce信息中心 {#information-center}
@@ -49,6 +49,7 @@ ht-degree: 3%
   - [概述](migration-adoption/overview.md)
 - 实施指南 {#implementation-guides}
   - [概述](implementation-guides/overview.md)
+  - [[!DNL Adobe Brand Visibility]集成概述](implementation-guides/comm-abv-integration-overview.md)
   - [新建店面](implementation-guides/build-new-storefront.md)
   - [实现现有店面的现代化](implementation-guides/modernize-storefront.md)
   - [配置付款](implementation-guides/configure-payments.md)

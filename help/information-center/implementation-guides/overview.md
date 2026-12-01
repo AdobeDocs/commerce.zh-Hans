@@ -34,9 +34,9 @@ feature_v2:
 topic_v2:
   - id: b5ce8718-c3af-4fdb-a1a9-fca32f83a87c
     internal-label: Implementation
-source-git-commit: 014ae9bbe0a9bb48e6a5d574af4fc47158ad33dc
+source-git-commit: eaffbfd6845ab15100e2c4a8350c0dfa1f363668
 workflow-type: tm+mt
-source-wordcount: '88'
+source-wordcount: '90'
 ht-degree: 0%
 ---
 
@@ -45,6 +45,7 @@ ht-degree: 0%
 这些指南介绍了跨多个Adobe Commerce产品和服务的常见实施历程。 每份指南都描述了问题，并指向权威文档以了解详细步骤。
 
 - [新建店面](build-new-storefront.md)
+- [[!DNL Adobe Brand Visibility]集成概述](comm-abv-integration-overview.md)
 - [实现现有店面的现代化](modernize-storefront.md)
 - [配置付款](configure-payments.md)
 - [设置Commerce服务](set-up-commerce-services.md)
