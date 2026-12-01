@@ -55,7 +55,7 @@ ht-degree: 0%
 
 在购物者甚至访问您的店面之前，可能会失去影响购买决策的机会。
 
-Adobe的[2026年10月研究](https://business.adobe.com/blog/ai-traffic-higher-revenue-per-visit-retail-holiday)显示，2026年9月，美国零售网站的AI引用流量同比增长71%。 这些访问产生的每次访问收入比来自非人工智能来源的流量多83%。
+Adobe的[2026年10月研究](https://business.adobe.com/cn/blog/ai-traffic-higher-revenue-per-visit-retail-holiday)显示，2026年9月，美国零售网站的AI引用流量同比增长71%。 这些访问产生的每次访问收入比来自非人工智能来源的流量多83%。
 
 对于商业企业而言，这不仅仅是一种新兴的流量来源。 它引入了一个新的竞争环境，在此环境中，人工智能系统发现、理解和推荐产品的能力对于客户获取变得日益重要。
 
@@ -183,7 +183,7 @@ Adobe Commerce通过两种本机功能满足这些补充要求：产品详细信
 
 ### PDP扩充：发现您的产品特征
 
-[产品详细信息页面扩充](https://experienceleague.adobe.com/en/docs/commerce-admin/ai-product-discovery/pdp-enrichment/pdp-enrichment)可帮助AI爬虫访问商务目录中可用信息的更完整表示形式。
+[产品详细信息页面扩充](https://experienceleague.adobe.com/zh-hans/docs/commerce-admin/ai-product-discovery/pdp-enrichment/pdp-enrichment)可帮助AI爬虫访问商务目录中可用信息的更完整表示形式。
 
 Adobe Commerce生成结构化产品数据有效负荷，其中包含产品属性、规范、变体、选项和类别关系等信息。
 
@@ -205,7 +205,7 @@ PDP扩充不依赖人工智能爬虫与单个变量选择器交互，而是提�
 
 ### 目录扩充：将产品特征与购物者意图关联
 
-[目录扩充](https://experienceleague.adobe.com/en/docs/commerce-admin/ai-product-discovery/catalog-enrichment/catalog-enrichment)通过将现有产品信息转换为以购物者为中心的名称和描述，帮助商家改善理解产品的方式。
+[目录扩充](https://experienceleague.adobe.com/zh-hans/docs/commerce-admin/ai-product-discovery/catalog-enrichment/catalog-enrichment)通过将现有产品信息转换为以购物者为中心的名称和描述，帮助商家改善理解产品的方式。
 
 该功能使用目录信息生成传达产品优势、功能和实际应用的内容。
 
@@ -229,7 +229,7 @@ PDP扩充不依赖人工智能爬虫与单个变量选择器交互，而是提�
 
 准备复课季节的家具商户可以优先选择紧凑的办公桌和适合学生住宿的座位。 一种准备冬天的鞋类商家可以关注具有经验证的耐候特性的产品。
 
-[品牌管理](https://experienceleague.adobe.com/en/docs/commerce-admin/ai-product-discovery/catalog-enrichment/brand-governance)允许商家定义对生成的目录内容的需求，包括语气、术语、大写和促销活动特定的规则。 Adobe Commerce使商家能够通过代理流量信号安排扩充的优先级，或手动为特定业务计划选择产品。
+[品牌管理](https://experienceleague.adobe.com/zh-hans/docs/commerce-admin/ai-product-discovery/catalog-enrichment/brand-governance)允许商家定义对生成的目录内容的需求，包括语气、术语、大写和促销活动特定的规则。 Adobe Commerce使商家能够通过代理流量信号安排扩充的优先级，或手动为特定业务计划选择产品。
 
 这使得产品扩充成为持续的商家控制的活动，而不是一次性内容优化练习。
 
@@ -239,10 +239,10 @@ PDP扩充不依赖人工智能爬虫与单个变量选择器交互，而是提�
 
 ## 开始准备您的店面以进行AI驱动的产品发现
 
-探索Adobe Commerce[&#128279;](https://experienceleague.adobe.com/en/docs/commerce-admin/ai-product-discovery/guide-overview)中的功能以开始：
+探索Adobe Commerce[&#128279;](https://experienceleague.adobe.com/zh-hans/docs/commerce-admin/ai-product-discovery/guide-overview)中的功能以开始：
 
-- [产品详细信息页面扩充](https://experienceleague.adobe.com/en/docs/commerce-admin/ai-product-discovery/pdp-enrichment/pdp-enrichment)：使结构化产品特征可供AI爬虫访问。
-- [目录扩充](https://experienceleague.adobe.com/en/docs/commerce-admin/ai-product-discovery/catalog-enrichment/catalog-enrichment)：改进产品名称和描述，更好地与购物者意图保持一致。
+- [产品详细信息页面扩充](https://experienceleague.adobe.com/zh-hans/docs/commerce-admin/ai-product-discovery/pdp-enrichment/pdp-enrichment)：使结构化产品特征可供AI爬虫访问。
+- [目录扩充](https://experienceleague.adobe.com/zh-hans/docs/commerce-admin/ai-product-discovery/catalog-enrichment/catalog-enrichment)：改进产品名称和描述，更好地与购物者意图保持一致。
 
 Commerce企业可以从根据三个基本问题评估其目录开始：
 
