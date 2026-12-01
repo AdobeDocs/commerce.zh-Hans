@@ -2,7 +2,6 @@
 title: 亚根特·Commerce2027年：Commerce领导人的5大重点
 description: 为准备人工智能辅助购物的品牌提供前瞻性指导，涵盖数据准备情况、可发现性、基础架构、测量和实验。
 role: Leader
-recommendations: noCatalog
 autotag-review: '2026-11-13T23:51:37.941Z'
 TQID: 'https://experienceleague.adobe.com/CpeVDHdshsRznMyA0kj851-vvNbrPGbgdW2ZFMc8KlA'
 product_v2:
@@ -30,7 +29,7 @@ topic_v2:
     internal-label: Optimization
   - id: e1e0219c-f879-479f-8427-888ed2a6e9c2
     internal-label: Insights
-source-git-commit: fce1883288916620e0574412e01d67bad84309f5
+source-git-commit: 0b8e355a8131e5b7e2f2e6b83e825cc06f245e9c
 workflow-type: tm+mt
 source-wordcount: '1165'
 ht-degree: 0%
