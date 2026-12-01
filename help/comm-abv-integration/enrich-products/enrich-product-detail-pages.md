@@ -28,11 +28,11 @@ ht-degree: 0%
 
 产品详细信息页面(PDP)扩充机会查找AI代理无法访问所连接目录中所有可用产品详细信息的产品页面。 它将AI代理可读取的店面内容与您的目录数据进行比较，并显示缺少的属性、变体和产品特征。
 
-部署PDP优化时，它将通过CDN边缘的Edge[&#128279;](https://experienceleague.adobe.com/en/docs/brand-visibility/using/resources/optimize-at-edge/overview)上的优化进行交付，并且仅提供给AI代理。 购物者会看到您的页面未更改，并且您的目录、店面代码和商务后端未修改。
+部署PDP优化时，它将通过CDN边缘的Edge[&#128279;](https://experienceleague.adobe.com/zh-hans/docs/brand-visibility/using/resources/optimize-at-edge/overview)上的优化进行交付，并且仅提供给AI代理。 购物者会看到您的页面未更改，并且您的目录、店面代码和商务后端未修改。
 
 每个[目录源](../overview.md#supported-sources)的PDP扩充工作方式相同。
 
-要查看和部署建议，请参阅[!DNL Adobe Brand Visibility]文档中的[丰富产品详细信息页面](https://experienceleague.adobe.com/en/docs/brand-visibility/using/dashboards/opportunities/enrich-product-detail-pages)。
+要查看和部署建议，请参阅[!DNL Adobe Brand Visibility]文档中的[丰富产品详细信息页面](https://experienceleague.adobe.com/zh-hans/docs/brand-visibility/using/dashboards/opportunities/enrich-product-detail-pages)。
 
 ## 验证已部署的优化 {#verify}
 

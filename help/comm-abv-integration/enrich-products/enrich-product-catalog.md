@@ -28,7 +28,7 @@ ht-degree: 0%
 
 <!-- TBD (SME): The previous draft said "Catalog Agent uses product data available through Adobe Commerce Optimizer." Confirm whether "Catalog Agent" is a user-facing name worth introducing, and whether the data source is Adobe Commerce Optimizer for all catalog sources. -->
 
-要查看和部署建议，请参阅[!DNL Adobe Brand Visibility]文档中的[扩充产品目录](https://experienceleague.adobe.com/en/docs/brand-visibility/using/dashboards/opportunities/enrich-product-catalog)。 本页介绍部署后目录中发生的情况。
+要查看和部署建议，请参阅[!DNL Adobe Brand Visibility]文档中的[扩充产品目录](https://experienceleague.adobe.com/zh-hans/docs/brand-visibility/using/dashboards/opportunities/enrich-product-catalog)。 本页介绍部署后目录中发生的情况。
 
 ## 部署扩充的位置 {#where-enrichment-goes}
 

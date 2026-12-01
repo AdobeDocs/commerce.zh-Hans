@@ -22,7 +22,7 @@ ht-degree: 1%
 
 >[!NOTE]
 >
->本指南介绍了集成的Commerce方面。 有关[!DNL Adobe Brand Visibility]的一般信息，请参阅[[!DNL Adobe Brand Visibility] 文档](https://experienceleague.adobe.com/en/docs/brand-visibility/using/home)。
+>本指南介绍了集成的Commerce方面。 有关[!DNL Adobe Brand Visibility]的一般信息，请参阅[[!DNL Adobe Brand Visibility] 文档](https://experienceleague.adobe.com/zh-hans/docs/brand-visibility/using/home)。
 
 ## 本指南的适用对象 {#who-this-is-for}
 
@@ -38,7 +38,7 @@ ht-degree: 1%
 | --- | --- | --- |
 | 更改内容 | 产品名称和描述 | 具有结构化产品数据的产品页面的面向人工智能的版本 |
 | 谁看到它 | 每个使用您目录的渠道上的联系人 | 仅限AI代理。 购物者看不到您页面的变化。 |
-| 如何投放 | 写入您的目录（见下表） | 在Edge[&#128279;](https://experienceleague.adobe.com/en/docs/brand-visibility/using/resources/optimize-at-edge/overview)的CDN边缘位置进行优化 |
+| 如何投放 | 写入您的目录（见下表） | 在Edge[&#128279;](https://experienceleague.adobe.com/zh-hans/docs/brand-visibility/using/resources/optimize-at-edge/overview)的CDN边缘位置进行优化 |
 
 ## 支持的目录源 {#supported-sources}
 

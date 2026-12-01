@@ -15,7 +15,7 @@ ht-degree: 0%
 | 机会 | 作用 | 批准的更改的目标位置 |
 | --- | --- | --- |
 | [产品目录扩充](enrich-product-catalog.md) | 建议在副本较薄、模糊或不一致时提供更清晰的产品名称和描述。 | 您的目录。 目标依赖于您的[目录源](../overview.md#supported-sources)。 |
-| [产品详细信息页面扩充](enrich-product-detail-pages.md) | 标识AI代理无法在店面中访问的产品详细信息。 | 通过[在Edge](https://experienceleague.adobe.com/en/docs/brand-visibility/using/resources/optimize-at-edge/overview)中优化，在CDN边缘提供给AI代理。 面向购物者的店面保持不变。 |
+| [产品详细信息页面扩充](enrich-product-detail-pages.md) | 标识AI代理无法在店面中访问的产品详细信息。 | 通过[在Edge](https://experienceleague.adobe.com/zh-hans/docs/brand-visibility/using/resources/optimize-at-edge/overview)中优化，在CDN边缘提供给AI代理。 面向购物者的店面保持不变。 |
 
 ## 打开Commerce机会 {#open-opportunities}
 
@@ -48,4 +48,4 @@ ht-degree: 0%
 
 <!-- TBD (SME): Confirm which view Stale suggestions appear in, and whether Stale also applies to PDP enrichment. -->
 
-有关[!DNL Adobe Brand Visibility]界面中的审查、部署和回滚步骤，请参阅[[!DNL Adobe Brand Visibility] 机会文档](https://experienceleague.adobe.com/en/docs/brand-visibility/using/dashboards/opportunities/enrich-product-catalog)。
+有关[!DNL Adobe Brand Visibility]界面中的审查、部署和回滚步骤，请参阅[[!DNL Adobe Brand Visibility] 机会文档](https://experienceleague.adobe.com/zh-hans/docs/brand-visibility/using/dashboards/opportunities/enrich-product-catalog)。
