@@ -28,7 +28,7 @@ ht-degree: 0%
 
 配置路径取决于部署Adobe Commerce项目的位置：
 
-- 云基础结构或本地&#x200B;**上的**[!DNL Adobe Commerce]&#x200B;继续[连接到购物者MCP服务器](#connect)。
+- 云基础结构或本地&#x200B;**上的**&#x200B;[!DNL Adobe Commerce]&#x200B;继续[连接到购物者MCP服务器](#connect)。
 - **[!DNL Adobe Commerce as a Cloud Service]或[!DNL Adobe Commerce Optimizer]：**&#x200B;请联系您的[!DNL Adobe Commerce]帐户管理员以请求连接配置。  配置连接后，继续[查看Commerce技能](#review-skills)。
 
 ## 连接到购物者MCP服务器 {#connect}

@@ -218,7 +218,7 @@ curl -X POST 'https://na1-sandbox.api.commerce.adobe.com/mcp-registry/api/graphq
 登录后，授权服务器将购物者的浏览器重定向到您具有`code`和`state`或具有`error`和`state`的`redirect_uri`。 在&#x200B;**您的服务器**&#x200B;上，该页面必须：
 
 1. 将查询字符串&#x200B;**unchanged**&#x200B;转发到MCP身份验证服务器回调`GET https://<mcp-auth-server-host>/oauth2/callback?<original-query-string>`，并带有`Authorization: Bearer <ims-service-token>`。
-1. 将浏览器(`302`)重定向到URL为&#x200B;**no** `code`或`state`的结果页面，并根据该结果显示消息。 查看购物者](#shopper-messages)的[消息。 如果购物者刷新结果页面，则不会再次发送回调。
+1. 将浏览器(`302`)重定向到URL为&#x200B;**no** `code`或`state`的结果页面，并根据该结果显示消息。 查看购物者[&#128279;](#shopper-messages)的消息。 如果购物者刷新结果页面，则不会再次发送回调。
 
 重定向处理程序示例（Node.js和Express）：
 
