@@ -48,9 +48,9 @@ topic_v2:
     internal-label: Insights
   - id: f4e6943a-c91a-4134-a2c7-f4f20cfff2f0
     internal-label: Privacy
-source-git-commit: 0b8e355a8131e5b7e2f2e6b83e825cc06f245e9c
+source-git-commit: 572624a9d5d86c93dd4ccca846df6f204d5e482d
 workflow-type: tm+mt
-source-wordcount: '1323'
+source-wordcount: '1330'
 ht-degree: 0%
 ---
 
@@ -133,4 +133,6 @@ Adobe使您可以看到产品在LLM中的显示方式，通过AI增强产品数�
 * [支持](/help/optimizer/setup/policies.md)
 * [Adobe Commerce App Builder的人工智能编码开发人员工具](/help/cloud-service/migration/coding-tools.md)
 * [COMMERCE API](../../apis/commerce-apis.md)
+* [连接到购物者MCP服务器](/help/shopper-mcp/connect.md)
+* [[!DNL Adobe Brand Concierge]集成概述](/help/comm-bc-integration/overview.md)
 * [Commerce Developer Agent播放列表](https://experienceleague.adobe.com/zh-hans/playlists/commerce-developer-agent) — 观看有关设置和使用Commerce Developer Agent的技术视频。
