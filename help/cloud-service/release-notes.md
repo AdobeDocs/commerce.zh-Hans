@@ -61,9 +61,9 @@ topic_v2:
     internal-label: Insights
   - id: eb30f47f-d87a-400f-8f78-63ce7979ff56
     internal-label: Machine learning
-source-git-commit: c1bd52e33427ed9222ef72aadf791d424fff20bb
+source-git-commit: 986d8fdf946b57e2dddef3d11cde569e7c57beb2
 workflow-type: tm+mt
-source-wordcount: '10913'
+source-wordcount: '10925'
 ht-degree: 0%
 ---
 # 发行说明
@@ -84,11 +84,11 @@ ht-degree: 0%
 
 ## 2026年12月 — 发行说#1 {#latest}
 
-[!BADGE 沙盒]{type=Caution tooltip="列出的项目当前仅在沙盒环境中可用。 Adobe首先在沙盒环境中提供新版本，以便在该版本在生产环境中可用之前提供时间来测试即将进行的更改。"}
+<!-- [!BADGE Sandbox]{type=Caution tooltip="The items listed are currently only available in Sandbox environments. Adobe makes new releases available in Sandbox environments first to provide time to test upcoming changes before the release is available on Production environments."} -->
 
-<!-- [!BADGE Production]{type=Neutral tooltip="The items listed are currently available in Production environments."} -->
+[!BADGE 生产]{type=Neutral tooltip="列出的项目当前在生产环境中可用。"}
 
-以下项目将于2026年12月2日发布到生产环境。
+以下项目已于2026年12月2日发布到生产环境。
 
 >[!BEGINSHADEBOX]
 
@@ -98,7 +98,7 @@ ht-degree: 0%
 
 ### 通过REST指定库存来源
 
-以下新的管理员REST端点提供源提名和可用性功能： <!-- ACCS-1884 -->
+以下新的管理员REST端点提供[源提名](https://developer.adobe.com/commerce/webapi/rest/saas-integrations/inventory-source-nomination)和可用性功能： <!-- ACCS-1884 -->
 
 * `GET /V1/carts/:cartId/nominated-sources`和`PUT /V1/carts/:cartId/nominated-sources`读取并设置为每个购物车项目指定的库存来源。
 * `GET /V1/inventory/source-availability`返回存储的每个源的可用性。
@@ -126,7 +126,7 @@ ht-degree: 0%
 
 ### 检索客户愿望清单
 
-以下新的REST端点允许您检索客户的愿望清单：<!-- ACCS-2330 -->
+以下新的REST端点允许您检索[客户愿望清单](https://developer.adobe.com/commerce/webapi/rest/saas-integrations/customer-wishlists)： <!-- ACCS-2330 -->
 
 * `GET /V1/customers/:customerId/wishlists`返回客户的愿望清单。
 * `GET /V1/customers/:customerId/wishlists/:wishlistId/items`返回希望列表中的项目及其保存的产品选项。
@@ -139,9 +139,9 @@ ht-degree: 0%
 
 [!DNL Commerce Admin]中的&#x200B;**[!UICONTROL Events List]** ([!UICONTROL System] > [!UICONTROL Events] > [!UICONTROL Events List])和&#x200B;**[!UICONTROL Webhooks List]** ([!UICONTROL System] > [!UICONTROL Webhooks] > [!UICONTROL Webhooks List])页面具有重新设计的、可搜索的布局。 您可以按模块、事件或webhook名称搜索，选择项目以在列表旁边的窗格中查看其有效负载架构（字段名称和类型），并将架构复制为JSON。<!-- CEXT-6999 -->
 
-### 在店面注册期间应用公司设置
+### 在店面注册期间应用公司通讯簿设置
 
-`createCompany` GraphQL突变现在接受可选`config`输入，在创建公司时应用公司通讯簿设置（`address_book_enabled`和`custom_shipping_address_enabled`）。<!-- USF-4527 -->
+[`createCompany` GraphQL突变](https://developer.adobe.com/commerce/webapi/graphql/schema/b2b/company/mutations/create#create-a-company-with-address-book-settings)现在接受可选`config`输入，在创建公司时应用公司通讯簿设置（`address_book_enabled`和`custom_shipping_address_enabled`）。<!-- USF-4527 -->
 
 默认禁用此选项。 要启用该功能，请导航到[!UICONTROL Stores] > [!UICONTROL Settings] > [!UICONTROL Configuration] > [!UICONTROL Customers] > [!UICONTROL Company Configuration] > [!UICONTROL General]，并将&#x200B;**[!UICONTROL Allow Company Configuration on Storefront Registration]**&#x200B;设置为&#x200B;**是**。 仅当&#x200B;**[!UICONTROL Allow Company Registration from the Storefront]**&#x200B;设置为&#x200B;**是**&#x200B;时才会显示此字段。
 
