@@ -135,4 +135,4 @@ Adobe使您可以看到产品在LLM中的显示方式，通过AI增强产品数�
 * [COMMERCE API](../../apis/commerce-apis.md)
 * [连接到购物者MCP服务器](/help/shopper-mcp/connect.md)
 * [[!DNL Adobe Brand Concierge]集成概述](/help/comm-bc-integration/overview.md)
-* [Commerce Developer Agent播放列表](https://experienceleague.adobe.com/en/playlists/commerce-developer-agent) — 观看有关设置和使用Commerce Developer Agent的技术视频。
+* [Commerce Developer Agent播放列表](https://experienceleague.adobe.com/zh-hans/playlists/commerce-developer-agent) — 观看有关设置和使用Commerce Developer Agent的技术视频。

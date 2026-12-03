@@ -20,7 +20,7 @@ ht-degree: 0%
 
 ## 先决条件 {#prerequisites}
 
-- 您的组织已配置[!DNL Adobe Brand Concierge]。 要获取访问权限，请联系您的Adobe客户团队。 请参阅[[!DNL Adobe Brand Concierge] 文档](https://experienceleague.adobe.com/en/docs/brand-concierge/content/home){target="_blank"}。
+- 您的组织已配置[!DNL Adobe Brand Concierge]。 要获取访问权限，请联系您的Adobe客户团队。 请参阅[[!DNL Adobe Brand Concierge] 文档](https://experienceleague.adobe.com/zh-hans/docs/brand-concierge/content/home){target="_blank"}。
 - 您的Commerce部署已配置[!DNL Catalog Service]和[!DNL Live Search]，并且满足剩余的[购物者MCP服务器先决条件](/help/shopper-mcp/prerequisites.md)。
 - 您拥有要连接的Commerce环境的环境ID和公共Commerce服务连接器API密钥。 Commerce管理员可以同时提供这两个功能。 请参阅[识别您的环境](/help/shopper-mcp/connect.md#identify-environment)。
 
@@ -99,4 +99,4 @@ ht-degree: 0%
 
 - [[!DNL Adobe Brand Concierge]集成概述](overview.md)
 - [购物者MCP服务器概述](/help/shopper-mcp/overview.md)
-- [[!DNL Adobe Brand Concierge]文档](https://experienceleague.adobe.com/en/docs/brand-concierge/content/home)
+- [[!DNL Adobe Brand Concierge]文档](https://experienceleague.adobe.com/zh-hans/docs/brand-concierge/content/home)

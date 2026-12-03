@@ -32,7 +32,7 @@ ht-degree: 0%
 
 - 验证您的部署是否满足[先决条件](prerequisites.md)。
 - 确保通过HTTPS提供您的店面和[!DNL Adobe Commerce]实例。
-- 仅[!BADGE PaaS]{type=Informative url="https://experienceleague.adobe.com/en/docs/commerce/user-guides/product-solutions" tooltip="仅适用于云项目（Adobe管理的PaaS基础架构）和内部部署项目上的Adobe Commerce 。"} [安装购物者MCP身份验证启用模块](authentication/install-module.md)。
+- 仅[!BADGE PaaS]{type=Informative url="https://experienceleague.adobe.com/zh-hans/docs/commerce/user-guides/product-solutions" tooltip="仅适用于云项目（Adobe管理的PaaS基础架构）和内部部署项目上的Adobe Commerce 。"} [安装购物者MCP身份验证启用模块](authentication/install-module.md)。
 
 ## 步骤1：注册OAuth 2.0客户端 {#register-client}
 
@@ -94,7 +94,7 @@ OAuth 2.0客户端标识请求购物者访问权限的应用程序。
    | 字段 | 描述 |
    | --- | --- |
    | **[!UICONTROL Storefront URL]** | 购物者继续购物车的店面主页。 |
-   | **[!UICONTROL Sign-in URL]** | 店面页面，购物者可在其中登录将其帐户与人工智能代理关联。 请参阅[步骤3](#sign-in-page)。 [!BADGE 仅限PaaS]{type=Informative url="https://experienceleague.adobe.com/en/docs/commerce/user-guides/product-solutions" tooltip="仅适用于云项目（Adobe管理的PaaS基础架构）和内部部署项目上的Adobe Commerce 。"}建议值是本机登录页面(`customer/account/login`)，或是[!DNL Fastly] CDN模块配置了服务ID和API令牌并且[!DNL Fastly]服务路由到[!DNL Edge Delivery Services]时的`customer/login`。 |
+   | **[!UICONTROL Sign-in URL]** | 店面页面，购物者可在其中登录将其帐户与人工智能代理关联。 请参阅[步骤3](#sign-in-page)。 [!BADGE 仅限PaaS]{type=Informative url="https://experienceleague.adobe.com/zh-hans/docs/commerce/user-guides/product-solutions" tooltip="仅适用于云项目（Adobe管理的PaaS基础架构）和内部部署项目上的Adobe Commerce 。"}建议值是本机登录页面(`customer/account/login`)，或是[!DNL Fastly] CDN模块配置了服务ID和API令牌并且[!DNL Fastly]服务路由到[!DNL Edge Delivery Services]时的`customer/login`。 |
    | **[!UICONTROL Privacy Policy URL]** | 店面的隐私政策页面。 |
    | **[!UICONTROL Terms of Service URL]** | 店面服务条款页。 |
 
@@ -116,11 +116,11 @@ OAuth 2.0客户端标识请求购物者访问权限的应用程序。
 | --- | --- |
 | 由[!DNL Edge Delivery Services]提供支持的Commerce店面 | [准备Commerce Storefront登录页面](authentication/eds-storefront.md) |
 | 其他Headless店面 | [准备Headless店面登录页面](authentication/headless-storefront.md) |
-| 仅限Luma店面[!BADGE PaaS]{type=Informative url="https://experienceleague.adobe.com/en/docs/commerce/user-guides/product-solutions" tooltip="仅适用于云项目（Adobe管理的PaaS基础架构）和内部部署项目上的Adobe Commerce 。"} | [准备Luma店面登录页面](authentication/luma-storefront.md) |
+| 仅限Luma店面[!BADGE PaaS]{type=Informative url="https://experienceleague.adobe.com/zh-hans/docs/commerce/user-guides/product-solutions" tooltip="仅适用于云项目（Adobe管理的PaaS基础架构）和内部部署项目上的Adobe Commerce 。"} | [准备Luma店面登录页面](authentication/luma-storefront.md) |
 
 ### 在[!DNL Fastly]中路由OAuth 2.0路径 {#fastly}
 
-仅[!BADGE PaaS]{type=Informative url="https://experienceleague.adobe.com/en/docs/commerce/user-guides/product-solutions" tooltip="仅适用于云项目（Adobe管理的PaaS基础架构）和内部部署项目上的Adobe Commerce 。"}
+仅[!BADGE PaaS]{type=Informative url="https://experienceleague.adobe.com/zh-hans/docs/commerce/user-guides/product-solutions" tooltip="仅适用于云项目（Adobe管理的PaaS基础架构）和内部部署项目上的Adobe Commerce 。"}
 
 您可以在&#x200B;**[!UICONTROL Stores]** > **[!UICONTROL Configuration]** > **[!UICONTROL Adobe Services]** > **[!UICONTROL OAuth2]** > **[!UICONTROL Issuer]**&#x200B;中设置授权服务器的颁发者。 如果将该字段留空，服务器将使用商店视图的安全基本URL。
 
@@ -159,8 +159,8 @@ Commerce Services Connector环境确定注册表：发布到生产环境的生�
 
    | 部署 | 元数据URL |
    | --- | --- |
-   | 云基础架构上的[!DNL Adobe Commerce]或本地[!BADGE 仅限于PaaS]{type=Informative url="https://experienceleague.adobe.com/en/docs/commerce/user-guides/product-solutions" tooltip="仅适用于云项目（Adobe管理的PaaS基础架构）和内部部署项目上的Adobe Commerce 。"} | `https://<store-domain>/.well-known/oauth-authorization-server` |
-   | [!DNL Adobe Commerce as a Cloud Service]仅[!BADGE SaaS]{type=Positive url="https://experienceleague.adobe.com/en/docs/commerce/user-guides/product-solutions" tooltip="仅适用于Adobe Commerce as a Cloud Service项目（Adobe管理的SaaS基础架构）。"} | `https://<tenant-base-url>/public/oauth2ac/metadata` |
+   | 云基础架构上的[!DNL Adobe Commerce]或本地[!BADGE 仅限于PaaS]{type=Informative url="https://experienceleague.adobe.com/zh-hans/docs/commerce/user-guides/product-solutions" tooltip="仅适用于云项目（Adobe管理的PaaS基础架构）和内部部署项目上的Adobe Commerce 。"} | `https://<store-domain>/.well-known/oauth-authorization-server` |
+   | [!DNL Adobe Commerce as a Cloud Service]仅[!BADGE SaaS]{type=Positive url="https://experienceleague.adobe.com/zh-hans/docs/commerce/user-guides/product-solutions" tooltip="仅适用于Adobe Commerce as a Cloud Service项目（Adobe管理的SaaS基础架构）。"} | `https://<tenant-base-url>/public/oauth2ac/metadata` |
 
    <!-- TBD (SME): Confirm the production public endpoint pattern for Adobe Commerce as a Cloud Service. -->
 

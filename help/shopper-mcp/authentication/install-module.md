@@ -12,7 +12,7 @@ ht-degree: 0%
 
 # 安装购物者MCP身份验证启用模块
 
-仅[!BADGE PaaS]{type=Informative url="https://experienceleague.adobe.com/en/docs/commerce/user-guides/product-solutions" tooltip="仅适用于云项目（Adobe管理的PaaS基础架构）和内部部署项目上的Adobe Commerce 。"}
+仅[!BADGE PaaS]{type=Informative url="https://experienceleague.adobe.com/zh-hans/docs/commerce/user-guides/product-solutions" tooltip="仅适用于云项目（Adobe管理的PaaS基础架构）和内部部署项目上的Adobe Commerce 。"}
 
 购物者MCP身份验证启用模块添加了[!DNL Adobe Commerce] OAuth 2.0服务器，该服务器允许购物者从AI代理登录，并允许您向购物者MCP服务器注册您的商店。 这是[设置购物者身份验证](../authentication.md)的第一步。
 
@@ -33,7 +33,7 @@ ht-degree: 0%
 ## 开始之前 {#before-you-begin}
 
 - 完成[先决条件](../prerequisites.md)。
-- 为要连接的生产或沙盒环境配置Commerce服务连接器API密钥。 请参阅[Commerce Services Connector](https://experienceleague.adobe.com/en/docs/commerce/user-guides/integration-services/saas)。
+- 为要连接的生产或沙盒环境配置Commerce服务连接器API密钥。 请参阅[Commerce Services Connector](https://experienceleague.adobe.com/zh-hans/docs/commerce/user-guides/integration-services/saas)。
 
 ## 安装模块 {#install}
 

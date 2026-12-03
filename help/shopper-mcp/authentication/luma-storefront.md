@@ -12,7 +12,7 @@ ht-degree: 0%
 
 # 为Luma店面配置登录
 
-仅[!BADGE PaaS]{type=Informative url="https://experienceleague.adobe.com/en/docs/commerce/user-guides/product-solutions" tooltip="仅适用于云项目（Adobe管理的PaaS基础架构）和内部部署项目上的Adobe Commerce 。"}
+仅[!BADGE PaaS]{type=Informative url="https://experienceleague.adobe.com/zh-hans/docs/commerce/user-guides/product-solutions" tooltip="仅适用于云项目（Adobe管理的PaaS基础架构）和内部部署项目上的Adobe Commerce 。"}
 
 在Luma店面上，购物者登录到[!DNL Adobe Commerce]页面，因此登录使用[!DNL Adobe Commerce]客户会话：
 
