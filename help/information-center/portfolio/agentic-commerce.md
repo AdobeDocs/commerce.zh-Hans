@@ -28,7 +28,7 @@ Agentic commerce使用人工智能代理来帮助购物者发现和评估产品�
 
 ## 改进品牌可见度
 
-[!DNL AI Product Discovery]是本机[!DNL Adobe Commerce]功能，它为AI发现丰富了产品信息。 产品详细信息页面(PDP)扩充功能可为AI爬虫准备结构化产品事实，如属性、变体、选项、类别关系、定价和可用性。 它使用[!DNL Optimize at Edge]而不更改面向购物者的店面。 目录扩充可改进产品名称和描述，以符合购物者的意图。 商家在将建议应用到[!DNL Adobe Commerce]目录之前可以审核和批准建议，品牌治理规则可以指导建议的副本。 了解有关[[!DNL AI Product Discovery]](https://experienceleague.adobe.com/en/docs/commerce-admin/ai-product-discovery/guide-overview)的更多信息。
+[!DNL AI Product Discovery]是本机[!DNL Adobe Commerce]功能，它为AI发现丰富了产品信息。 产品详细信息页面(PDP)扩充功能可为AI爬虫准备结构化产品事实，如属性、变体、选项、类别关系、定价和可用性。 它使用[!DNL Optimize at Edge]而不更改面向购物者的店面。 目录扩充可改进产品名称和描述，以符合购物者的意图。 商家在将建议应用到[!DNL Adobe Commerce]目录之前可以审核和批准建议，品牌治理规则可以指导建议的副本。 了解有关[[!DNL AI Product Discovery]](https://experienceleague.adobe.com/zh-hans/docs/commerce-admin/ai-product-discovery/guide-overview)的更多信息。
 
 [!DNL Adobe Brand Visibility]是与[!DNL Adobe Commerce]的集成，可帮助商家审查各种AI发现体验中的品牌和产品可见性机会。 集成因目录架构而异。 商家可以直接连接[!DNL Adobe Commerce]目录，或使用[!DNL Adobe Commerce Optimizer]作为第三方目录的中介。 详细了解[[!DNL Adobe Brand Visibility] 与Commerce](../../comm-abv-integration/overview.md)的集成。
 
