@@ -60,7 +60,7 @@ MCP客户端通过HTTP向为目标环境配置的购物者MCP服务器端点发�
 
 以下视频演示了使用购物者MCP服务器将产品发现、购物车管理和结帐功能集中到一个对话中的演示购物助手。
 
->[!VIDEO](https://video.tv.adobe.com/v/3492285)
+>[!VIDEO](https://video.tv.adobe.com/v/3492322?captions=chi_hans)
 
 ## 按部署显示的可用性 {#availability}
 
