@@ -37,7 +37,7 @@ ht-degree: 3%
 
 ## 管理员权限 {#admin-permissions}
 
-购物者MCP在角色资源树的顶级添加&#x200B;**[!UICONTROL Agentic Commerce]**&#x200B;资源。 要将其授予自定义角色，请转到&#x200B;**[!UICONTROL System]** > _[!UICONTROL Permissions]_>**[!UICONTROL User Roles]**，打开该角色，然后在&#x200B;**[!UICONTROL Role Resources]**选项卡上选择资源。 查看[用户角色](https://experienceleague.adobe.com/en/docs/commerce-admin/systems/user-accounts/permissions-user-roles)。
+购物者MCP在角色资源树的顶级添加&#x200B;**[!UICONTROL Agentic Commerce]**&#x200B;资源。 要将其授予自定义角色，请转到&#x200B;**[!UICONTROL System]** > _[!UICONTROL Permissions]_>**[!UICONTROL User Roles]**，打开该角色，然后在&#x200B;**[!UICONTROL Role Resources]**&#x200B;选项卡上选择资源。 查看[用户角色](https://experienceleague.adobe.com/en/docs/commerce-admin/systems/user-accounts/permissions-user-roles)。
 
 >[!NOTE]
 >
