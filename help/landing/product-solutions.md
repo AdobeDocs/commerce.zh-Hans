@@ -26,14 +26,14 @@ role_v2:
 topic_v2:
   - id: d095671a-1355-40aa-8b5f-06c33c68080b
     internal-label: Security
-source-git-commit: 76e77db86adecdbd3be76040970c0d0899c34cdc
+source-git-commit: 0361b1e5a37dc34cedd49d78c3efe196d6b0d3ca
 workflow-type: tm+mt
-source-wordcount: '576'
+source-wordcount: '608'
 ht-degree: 0%
 ---
 # Adobe Commerce产品解决方案
 
-Adobe提供了多个解决方案来满足您电子商务业务的需求。 有关[Experience League](https://experienceleague.adobe.com/zh-hans/docs/commerce)和[Adobe Developer](https://developer.adobe.com/commerce/docs/)网站的Adobe Commerce文档为客户提供了支持所有解决方案的自助服务资源。 但是，如果没有指南，浏览如此大量的内容可能具有挑战性。
+Adobe提供了多个解决方案来满足您电子商务业务的需求。 有关[Experience League](https://experienceleague.adobe.com/en/docs/commerce)和[Adobe Developer](https://developer.adobe.com/commerce/docs/)网站的Adobe Commerce文档为客户提供了支持所有解决方案的自助服务资源。 但是，如果没有指南，浏览如此大量的内容可能具有挑战性。
 
 >[!NOTE]
 >
@@ -41,11 +41,11 @@ Adobe提供了多个解决方案来满足您电子商务业务的需求。 有�
 
 ## 徽章
 
-徽章可帮助您快速识别通过传统网站导航或Internet搜索找到的Commerce文档是否与您使用的Commerce产品解决方案相关。 当内容仅应用于一个解决方案时，这一点尤其重要。
+徽章可帮助您快速识别Commerce文档与您的特定产品解决方案的相关性。 当内容仅应用于一个解决方案时，此徽章系统特别有用。
 
 如果显示徽章，则表示内容仅适用于指定的解决方案。 如果未显示徽章，则意味着该内容适用于所有Adobe Commerce解决方案。
 
-例如，如果您使用的是Adobe Commerce as a Cloud Service，则应该忽略有关[安装](../product-recommendations/install-configure.md#install-product-recommendations)产品推荐扩展和[配置](../product-recommendations/install-configure.md#configure-product-recommendations) Commerce Services连接器的内容。 在创建实例时，Adobe会自动完成这些步骤。
+例如，如果您使用的是Adobe Commerce as a Cloud Service，则应该忽略有关[安装](../product-recommendations/install-configure.md#install-product-recommendations)产品推荐扩展和[配置](../product-recommendations/install-configure.md#configure-product-recommendations) Commerce Services Connector的内容。 在创建实例时，Adobe会自动完成这些步骤。
 
 ### 定义
 
@@ -59,25 +59,29 @@ Adobe提供了多个解决方案来满足您电子商务业务的需求。 有�
 
 #### 仅[!BADGE SaaS]{type=Positive tooltip="仅适用于Adobe Commerce as a Cloud Service和Adobe Commerce Optimizer项目（Adobe管理的SaaS基础架构）。"}
 
-此徽章仅标识[Adobe Commerce as a Cloud Service](../cloud-service/overview.md)和[Adobe Commerce Optimizer](../optimizer/overview.md)项目的文档。 这些项目在一个云原生、完全托管的软件即服务(SaaS)解决方案中托管，Adobe在该解决方案中负责大多数操作方面，如连续更新、安全监控和可扩展性，因此客户可以专注于商业而不是基础架构。
+此徽章仅标识[Adobe Commerce as a Cloud Service](../cloud-service/overview.md)和[Adobe Commerce Optimizer](../optimizer/overview.md)项目的文档。 这些项目在完全托管的SaaS平台上运行，Adobe处理更新、安全和可扩展性，以使客户能够专注于其业务。
 
 #### 仅[!BADGE PaaS]{type=Informative tooltip="仅适用于云项目（Adobe管理的PaaS基础架构）和内部部署项目上的Adobe Commerce 。"}
 
-此徽章仅标识与Cloud[&#128279;](https://experienceleague.adobe.com/zh-hans/docs/commerce-on-cloud/user-guide/overview)上的Adobe Commerce和内部部署项目相关的文档。 云上的Adobe Commerce项目在预配置的环境中托管在云原生、完全托管的平台即服务(PaaS)解决方案上，该解决方案具有Adobe Commerce的所有核心功能。 本地项目托管在客户管理的基础设施上。
+此徽章仅标识与Cloud](https://experienceleague.adobe.com/en/docs/commerce-on-cloud/user-guide/overview)上的[Adobe Commerce和内部部署项目相关的文档。 云上的Adobe Commerce项目在预配置的环境中托管在云原生、完全托管的平台即服务(PaaS)解决方案上，该解决方案具有Adobe Commerce的所有核心功能。 本地项目托管在客户管理的基础设施上。
 
 >[!NOTE]
 >
->除非另有说明，否则这还包括基于Magento Open Source代码库的自托管项目。
+>除非另有说明，否则此定义还包括基于Magento Open Source代码库的自托管项目。
+
+#### [!BADGE 路线图]{type=Neutral tooltip="即将推出"}
+
+此徽章标识有关计划在未来版本中发布的功能的文档。 这些功能目前处于开发或规划阶段，尚无法用于一般用途。 路线图徽章可帮助客户了解即将推出的功能，并对未来实施进行相应的规划。
 
 ### 规则
 
 使用这些规则可了解哪些内容适用于每个Adobe Commerce解决方案：
 
-- **页面级徽章**：显示在页面顶部（页面标题上方）。 指示页面上的&#x200B;_所有_&#x200B;内容仅适用于指定的解决方案。
+- **页面级徽章**：这些徽章显示在页面顶部（页面标题上方）。 它们指示页面上的&#x200B;_所有_&#x200B;内容仅适用于指定的解决方案。
 
-- **节级徽章**：显示在页面上所有其他标题的正下方（页面标题除外）。 指示该部分中的内容仅适用于指定的解决方案。
+- **节级徽章**：这些徽章会立即显示在页面上所有其他标题的下方（页面标题除外）。 它们指示该部分中的内容仅适用于指定的解决方案。
 
-- **内联徽章**：显示在所有非标题页面元素中，例如表格、段落和列表。 指示该元素中的内容仅适用于指定的解决方案。
+- **内联徽章**：这些徽章将显示在所有非标题页面元素中，例如表格、段落和列表。 它们指示该元素中的内容仅适用于指定的解决方案。
 
 >[!NOTE]
 >
