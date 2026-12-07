@@ -29,7 +29,7 @@ ht-degree: 1%
 
 以下视频演示了使用Adobe Brand Visibility Commerce Cloud店面的Salesforce与Adobe Commerce Optimizer之间的集成。
 
->[!VIDEO](https://video.tv.adobe.com/v/3509183)
+>[!VIDEO](https://video.tv.adobe.com/v/3509191?captions=chi_hans)
 
 ## 优点 {#benefits}
 
