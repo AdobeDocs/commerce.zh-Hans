@@ -3,9 +3,9 @@ title: 将Commerce目录与[!DNL Adobe Brand Visibility]集成
 description: 了解将Adobe Commerce、Adobe Commerce Optimizer或第三方商务目录连接到[!DNL Adobe Brand Visibility]如何帮助AI助理查找、理解和推荐您的产品。
 role: Admin, User, Leader, Developer
 recommendations: noCatalog
-source-git-commit: 804a514d75227867c7f7b25fda62e8b67a35e732
+source-git-commit: 4f9e1817ded5ba83f55510996f1c05cfe5d2f3bd
 workflow-type: tm+mt
-source-wordcount: '536'
+source-wordcount: '482'
 ht-degree: 1%
 ---
 # 将商业目录与[!DNL Adobe Brand Visibility]集成
@@ -23,6 +23,9 @@ ht-degree: 1%
 >[!NOTE]
 >
 >本指南介绍了集成的Commerce方面。 有关[!DNL Adobe Brand Visibility]的一般信息，请参阅[[!DNL Adobe Brand Visibility] 文档](https://experienceleague.adobe.com/zh-hans/docs/brand-visibility/using/home)。
+
+
+![集成概述](./assets/data-flow-overview.png)
 
 ## 本指南的适用对象 {#who-this-is-for}
 
@@ -49,15 +52,6 @@ ht-degree: 1%
 | 云基础结构或内部部署上的[!DNL Adobe Commerce]，或[!DNL Adobe Commerce as a Cloud Service] | 应用于[!DNL Adobe Commerce]目录中的产品字段。 管理员用户可以覆盖扩充的值。 | [连接 [!DNL Adobe Commerce] 目录](connect-to-abv/cloud-on-prem.md) |
 | [!DNL Adobe Commerce Optimizer] （包括Headless） | 作为名为[!DNL Adobe Brand Visibility]的目录层存储在[!DNL Adobe Commerce Optimizer]中。 基础目录保持不变。 | [连接 [!DNL Adobe Commerce Optimizer] 目录](connect-to-abv/optimizer.md) |
 | 第三方商务平台，如[!DNL Salesforce B2C Commerce]或[!DNL SAP Commerce] | 作为图层存储在[!DNL Adobe Commerce Optimizer]中。 您的同步备份集成可检索这些值，并将其写入您的平台。 | [第三方集成的工作方式](connect-to-abv/third-party/overview.md) |
-
-## 数据如何流动 {#data-flow}
-
-![集成概述](./assets/abv-integration-overview.png)
-
-| 方向 | 移动内容 |
-| --- | --- |
-| **外部目录到[!DNL Adobe Brand Visibility]** | 您连接的目录提供了[!DNL Adobe Brand Visibility]用于生成机会和建议的产品和URL数据。 |
-| **[!DNL Adobe Brand Visibility]到目录和店面** | 已批准的目录扩充是按照[支持的目录源](#supported-sources)中的说明编写的。 经批准的PDP扩充功能通过Edge中的优化交付到店面的人工智能代理。 |
 
 ## 快速入门 {#get-started}
 

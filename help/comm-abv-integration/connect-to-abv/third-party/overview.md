@@ -3,9 +3,9 @@ title: 第三方Commerce集成的工作原理
 description: 了解第三方商务目录如何通过[!DNL Adobe Commerce Optimizer]从摄取到同步回连接到[!DNL Adobe Brand Visibility]。
 role: Admin, User, Developer
 recommendations: noCatalog
-source-git-commit: 512a368e915faf181ec6d40fecc43a8564d6cde3
+source-git-commit: 0eda6a850438207767f280787a4295806f946405
 workflow-type: tm+mt
-source-wordcount: '877'
+source-wordcount: '969'
 ht-degree: 1%
 ---
 # 第三方商业集成的工作原理
@@ -15,6 +15,21 @@ ht-degree: 1%
 >[!NOTE]
 >
 >此功能对[!DNL Adobe Commerce Optimizer]和Headless [!DNL Adobe Commerce Optimizer]均可用。 本指南使用[!DNL Adobe Commerce Optimizer]来引用这两者。
+
+## 数据如何流动 {#data-flow}
+
+下图显示了如何通过[!DNL Adobe Commerce Optimizer]将第三方商务目录发送到[!DNL Adobe Brand Visibility]。
+
+![第三方集成概述](../../assets/abv-integration-overview.png)
+
+| 方向 | 移动内容 |
+| --- | --- |
+| **外部目录到[!DNL Adobe Brand Visibility]** | 您连接的目录提供了[!DNL Adobe Brand Visibility]用于生成机会和建议的产品和URL数据。 |
+| **[!DNL Adobe Brand Visibility]到目录和店面** | 已批准的目录扩充是按照[支持的目录源](../../overview.md#supported-catalog-sources)中的说明编写的。 经批准的PDP扩充功能通过Edge中的优化交付到店面的人工智能代理。 |
+
+以下视频演示了使用Adobe Brand Visibility Commerce Cloud店面的Salesforce与Adobe Commerce Optimizer之间的集成。
+
+>[!VIDEO](https://video.tv.adobe.com/v/3509191?captions=chi_hans)
 
 ## 优点 {#benefits}
 
