@@ -4,9 +4,9 @@ description: 允许购物者从AI代理登录到其[!DNL Adobe Commerce]帐户�
 role: Admin, Developer
 feature: Storefront, Integration
 recommendations: noCatalog
-source-git-commit: 101782635db0c8b041b212ff5d6ad561b5a8e932
+source-git-commit: 0a91b6c66de4d395b5fcda90166e63c2570c9304
 workflow-type: tm+mt
-source-wordcount: '1527'
+source-wordcount: '1581'
 ht-degree: 3%
 ---
 
@@ -32,24 +32,26 @@ ht-degree: 3%
 
 - 验证您的部署是否满足[先决条件](prerequisites.md)。
 - 确保通过HTTPS提供您的店面和[!DNL Adobe Commerce]实例。
-- 仅[!BADGE PaaS]{type=Informative url="https://experienceleague.adobe.com/zh-hans/docs/commerce/user-guides/product-solutions" tooltip="仅适用于云项目（Adobe管理的PaaS基础架构）和内部部署项目上的Adobe Commerce 。"} [安装购物者MCP身份验证启用模块](authentication/install-module.md)。
+- 仅[!BADGE PaaS]{type=Informative url="https://experienceleague.adobe.com/en/docs/commerce/user-guides/product-solutions" tooltip="仅适用于云项目（Adobe管理的PaaS基础架构）和内部部署项目上的Adobe Commerce 。"} [安装购物者MCP身份验证启用模块](authentication/install-module.md)。
 - 确保您的管理员角色可以访问购物者MCP页。 有权访问所有资源（如&#x200B;**[!UICONTROL Administrators]**）的角色已具有访问权限。 自定义角色不会自动接收新资源。 请参阅[管理员权限](#admin-permissions)。
 
 ## 管理员权限 {#admin-permissions}
 
-购物者MCP在角色资源树的顶级添加&#x200B;**[!UICONTROL Agentic Commerce]**&#x200B;资源。 要将其授予自定义角色，请转到&#x200B;**[!UICONTROL System]** > _[!UICONTROL Permissions]_>**[!UICONTROL User Roles]**，打开该角色，然后在&#x200B;**[!UICONTROL Role Resources]**&#x200B;选项卡上选择资源。 查看[用户角色](https://experienceleague.adobe.com/zh-hans/docs/commerce-admin/systems/user-accounts/permissions-user-roles)。
+购物者MCP在角色资源树的顶级添加&#x200B;**[!UICONTROL Agentic Commerce]**&#x200B;资源。 要将其授予自定义角色，请转到&#x200B;**[!UICONTROL System]** > _[!UICONTROL Permissions]_>**[!UICONTROL User Roles]**，打开该角色，然后在&#x200B;**[!UICONTROL Role Resources]**选项卡上选择资源。 查看[用户角色](https://experienceleague.adobe.com/en/docs/commerce-admin/systems/user-accounts/permissions-user-roles)。
 
 >[!NOTE]
 >
->[!BADGE 仅限SaaS]{type=Positive url="https://experienceleague.adobe.com/zh-hans/docs/commerce/user-guides/product-solutions" tooltip="仅适用于Adobe Commerce as a Cloud Service项目（Adobe管理的SaaS基础架构）。"}每个实例都包含默认角色。 **[!UICONTROL Administrators (Default)]**&#x200B;和&#x200B;**[!UICONTROL Integrations (Default)]**&#x200B;有权访问所有资源，包括&#x200B;**[!UICONTROL Agentic Commerce]**。 **[!UICONTROL Developers (Default)]**&#x200B;和&#x200B;**[!UICONTROL Users (Default)]**&#x200B;不包含&#x200B;**[!UICONTROL Agentic Commerce]**&#x200B;资源。 不能重命名或删除默认角色，但可以按相同方式编辑其资源。 在单击&#x200B;**[!UICONTROL Save Role]**&#x200B;之前，打开&#x200B;**[!UICONTROL Role Info]**&#x200B;选项卡，然后单击&#x200B;**[!UICONTROL Verify Identity with Adobe IMS]**&#x200B;旁边的&#x200B;**[!UICONTROL Confirm Identity]**。 在验证Adobe身份之前，不会保存角色。
+>[!BADGE 仅限SaaS]{type=Positive url="https://experienceleague.adobe.com/en/docs/commerce/user-guides/product-solutions" tooltip="仅适用于Adobe Commerce as a Cloud Service项目（Adobe管理的SaaS基础架构）。"}每个实例都包含默认角色。 **[!UICONTROL Administrators (Default)]**&#x200B;和&#x200B;**[!UICONTROL Integrations (Default)]**&#x200B;有权访问所有资源，包括&#x200B;**[!UICONTROL Agentic Commerce]**。 **[!UICONTROL Developers (Default)]**&#x200B;和&#x200B;**[!UICONTROL Users (Default)]**&#x200B;不包含&#x200B;**[!UICONTROL Agentic Commerce]**&#x200B;资源。 不能重命名或删除默认角色，但可以按相同方式编辑其资源。 在单击&#x200B;**[!UICONTROL Save Role]**&#x200B;之前，打开&#x200B;**[!UICONTROL Role Info]**&#x200B;选项卡，然后单击&#x200B;**[!UICONTROL Verify Identity with Adobe IMS]**&#x200B;旁边的&#x200B;**[!UICONTROL Confirm Identity]**。 在验证Adobe身份之前，不会保存角色。
 
 | 资源 | 授予对的访问权限 | 资源ID |
 | --- | --- | --- |
 | **[!UICONTROL Agentic Commerce]** > **[!UICONTROL OAuth 2.0 Clients]** | **[!UICONTROL OAuth 2.0 Clients]**&#x200B;页面 | `AdobeCommerce_Oauth2Server::clients` |
-| **[!UICONTROL Agentic Commerce]** > **[!UICONTROL Shopper MCP]** | **[!UICONTROL Shopper MCP]**&#x200B;页面和&#x200B;**[!UICONTROL Stores]** > **[!UICONTROL Configuration]** > **[!UICONTROL Adobe Services]** > **[!UICONTROL Shopper MCP]** | `AdobeCommerce_ShopperMcpEnablement::shopper_mcp` |
-| **[!UICONTROL Agentic Commerce]** > **[!UICONTROL Configuration]** | **[!UICONTROL Stores]** > **[!UICONTROL Configuration]** > **[!UICONTROL Adobe Services]** > **[!UICONTROL OAuth2]** | `AdobeCommerce_Oauth2Server::config` |
+| **[!UICONTROL Agentic Commerce]** > **[!UICONTROL Shopper MCP]** | **[!UICONTROL Shopper MCP]**&#x200B;页面和&#x200B;**[!UICONTROL Stores]** > **[!UICONTROL Settings]** > **[!UICONTROL Configuration]** > **[!UICONTROL Adobe Services]** > **[!UICONTROL Shopper MCP]** | `AdobeCommerce_ShopperMcpEnablement::shopper_mcp` |
+| **[!UICONTROL Agentic Commerce]** > **[!UICONTROL Configuration]** | **[!UICONTROL Stores]** > **[!UICONTROL Settings]** > **[!UICONTROL Configuration]** > **[!UICONTROL Adobe Services]** > **[!UICONTROL OAuth2]** | `AdobeCommerce_Oauth2Server::config` |
 
-要打开配置页面，角色还需要&#x200B;**[!UICONTROL Stores]** > **[!UICONTROL Settings]** > **[!UICONTROL Configuration]**。 更改角色后，其用户必须注销并重新登录。
+**[!UICONTROL Agentic Commerce]** > **[!UICONTROL Shopper MCP]**&#x200B;和&#x200B;**[!UICONTROL Agentic Commerce]** > **[!UICONTROL Configuration]**&#x200B;资源在Commerce配置页面上显示“购物者MCP”和“OAuth2”部分，但它们不授予对页面本身的访问权限。 要打开配置页面(**[!UICONTROL Stores]** > **[!UICONTROL Settings]** > **[!UICONTROL Configuration]**)，角色还需要同名的核心资源。 角色资源树中的Select。
+
+角色更改将在用户下次登录时生效。 更改角色后，请具有该角色的用户注销并重新登录。
 
 这些页面位于不同的菜单中，具体取决于管理员UI：
 
@@ -118,7 +120,7 @@ OAuth 2.0客户端标识请求购物者访问权限的应用程序。
    | 字段 | 描述 |
    | --- | --- |
    | **[!UICONTROL Storefront URL]** | 购物者继续购物车的店面主页。 |
-   | **[!UICONTROL Sign-in URL]** | 店面页面，购物者可在其中登录将其帐户与人工智能代理关联。 请参阅[步骤3](#sign-in-page)。 [!BADGE 仅限PaaS]{type=Informative url="https://experienceleague.adobe.com/zh-hans/docs/commerce/user-guides/product-solutions" tooltip="仅适用于云项目（Adobe管理的PaaS基础架构）和内部部署项目上的Adobe Commerce 。"}建议值是本机登录页面(`customer/account/login`)，或是[!DNL Fastly] CDN模块配置了服务ID和API令牌并且[!DNL Fastly]服务路由到[!DNL Edge Delivery Services]时的`customer/login`。 |
+   | **[!UICONTROL Sign-in URL]** | 店面页面，购物者可在其中登录将其帐户与人工智能代理关联。 请参阅[步骤3](#sign-in-page)。 [!BADGE 仅限PaaS]{type=Informative url="https://experienceleague.adobe.com/en/docs/commerce/user-guides/product-solutions" tooltip="仅适用于云项目（Adobe管理的PaaS基础架构）和内部部署项目上的Adobe Commerce 。"}建议值是本机登录页面(`customer/account/login`)，或是[!DNL Fastly] CDN模块配置了服务ID和API令牌并且[!DNL Fastly]服务路由到[!DNL Edge Delivery Services]时的`customer/login`。 |
    | **[!UICONTROL Privacy Policy URL]** | 店面的隐私政策页面。 |
    | **[!UICONTROL Terms of Service URL]** | 店面服务条款页。 |
 
@@ -140,13 +142,13 @@ OAuth 2.0客户端标识请求购物者访问权限的应用程序。
 | --- | --- |
 | 由[!DNL Edge Delivery Services]提供支持的Commerce店面 | [准备Commerce Storefront登录页面](authentication/eds-storefront.md) |
 | 其他Headless店面 | [准备Headless店面登录页面](authentication/headless-storefront.md) |
-| 仅限Luma店面[!BADGE PaaS]{type=Informative url="https://experienceleague.adobe.com/zh-hans/docs/commerce/user-guides/product-solutions" tooltip="仅适用于云项目（Adobe管理的PaaS基础架构）和内部部署项目上的Adobe Commerce 。"} | [准备Luma店面登录页面](authentication/luma-storefront.md) |
+| 仅限Luma店面[!BADGE PaaS]{type=Informative url="https://experienceleague.adobe.com/en/docs/commerce/user-guides/product-solutions" tooltip="仅适用于云项目（Adobe管理的PaaS基础架构）和内部部署项目上的Adobe Commerce 。"} | [准备Luma店面登录页面](authentication/luma-storefront.md) |
 
 ### 在[!DNL Fastly]中路由OAuth 2.0路径 {#fastly}
 
-仅[!BADGE PaaS]{type=Informative url="https://experienceleague.adobe.com/zh-hans/docs/commerce/user-guides/product-solutions" tooltip="仅适用于云项目（Adobe管理的PaaS基础架构）和内部部署项目上的Adobe Commerce 。"}
+仅[!BADGE PaaS]{type=Informative url="https://experienceleague.adobe.com/en/docs/commerce/user-guides/product-solutions" tooltip="仅适用于云项目（Adobe管理的PaaS基础架构）和内部部署项目上的Adobe Commerce 。"}
 
-您可以在&#x200B;**[!UICONTROL Stores]** > **[!UICONTROL Configuration]** > **[!UICONTROL Adobe Services]** > **[!UICONTROL OAuth2]** > **[!UICONTROL Issuer]**&#x200B;中设置授权服务器的颁发者。 如果将该字段留空，服务器将使用商店视图的安全基本URL。
+您可以在&#x200B;**[!UICONTROL Stores]** > **[!UICONTROL Settings]** > **[!UICONTROL Configuration]** > **[!UICONTROL Adobe Services]** > **[!UICONTROL OAuth2]** > **[!UICONTROL Issuer]**&#x200B;中设置授权服务器的颁发者。 如果将该字段留空，服务器将使用商店视图的安全基本URL。
 
 如果[!DNL Fastly]在同一域中同时为您的[!DNL Edge Delivery Services]店面和[!DNL Adobe Commerce]提供服务，请配置Fastly将以下路径的请求路由到[!DNL Adobe Commerce]：
 
@@ -183,8 +185,8 @@ Commerce Services Connector环境确定注册表：发布到生产环境的生�
 
    | 部署 | 元数据URL |
    | --- | --- |
-   | 云基础架构上的[!DNL Adobe Commerce]或本地[!BADGE 仅限于PaaS]{type=Informative url="https://experienceleague.adobe.com/zh-hans/docs/commerce/user-guides/product-solutions" tooltip="仅适用于云项目（Adobe管理的PaaS基础架构）和内部部署项目上的Adobe Commerce 。"} | `https://<store-domain>/.well-known/oauth-authorization-server` |
-   | [!DNL Adobe Commerce as a Cloud Service]仅[!BADGE SaaS]{type=Positive url="https://experienceleague.adobe.com/zh-hans/docs/commerce/user-guides/product-solutions" tooltip="仅适用于Adobe Commerce as a Cloud Service项目（Adobe管理的SaaS基础架构）。"} | `https://<tenant-base-url>/public/oauth2ac/metadata` |
+   | 云基础架构上的[!DNL Adobe Commerce]或本地[!BADGE 仅限于PaaS]{type=Informative url="https://experienceleague.adobe.com/en/docs/commerce/user-guides/product-solutions" tooltip="仅适用于云项目（Adobe管理的PaaS基础架构）和内部部署项目上的Adobe Commerce 。"} | `https://<store-domain>/.well-known/oauth-authorization-server` |
+   | [!DNL Adobe Commerce as a Cloud Service]仅[!BADGE SaaS]{type=Positive url="https://experienceleague.adobe.com/en/docs/commerce/user-guides/product-solutions" tooltip="仅适用于Adobe Commerce as a Cloud Service项目（Adobe管理的SaaS基础架构）。"} | `https://<tenant-base-url>/public/oauth2ac/metadata` |
 
    <!-- TBD (SME): Confirm the production public endpoint pattern for Adobe Commerce as a Cloud Service. -->
 
