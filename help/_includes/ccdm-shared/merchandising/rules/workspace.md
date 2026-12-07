@@ -1,7 +1,7 @@
 ---
-source-git-commit: e3be9274ca8db80d3559b24a5c8be36f5d61b2ba
+source-git-commit: ff83b664230fa36678279aca122f82b2dbbc7f2d
 workflow-type: tm+mt
-source-wordcount: '1154'
+source-wordcount: '1388'
 ht-degree: 0%
 ---
 <!--
@@ -16,7 +16,7 @@ This includes related images in help/assets/ccdm-shared/.
 
 # 《促销规则》 Workspace
 
-*促销规则*&#x200B;工作区列出了当前选择的规则及其状态，并提供了对创建和管理规则所需工具的访问权限。 您可以将规则范围设置为所有[目录视图](https://experienceleague.adobe.com/zh-hans/docs/commerce/optimizer/setup/catalog-view) （全局）或单个目录视图。 请参阅[选择目录视图](#select-catalog-view)，了解如何按目录视图进行筛选和为每个目录视图创建规则。 从工作区中，您可以：
+*促销规则*&#x200B;工作区列出了当前选择的规则及其状态，并提供了对创建和管理规则所需工具的访问权限。 您可以将规则范围设置为所有[目录视图](https://experienceleague.adobe.com/zh-hans/docs/commerce/optimizer/setup/catalog-view) （全局）或单个目录视图。 请参阅[Select目录视图](#select-catalog-view)，了解如何按目录视图进行筛选和为每个目录视图创建规则。 从工作区中，您可以：
 
 - 搜索规则
 - 查看规则详细信息
@@ -27,6 +27,18 @@ This includes related images in help/assets/ccdm-shared/.
 工作区还包含&#x200B;**[搜索禁止显示规则](https://experienceleague.adobe.com/zh-hans/docs/commerce/optimizer/merchandising/rules/overview#search-suppression-rules)**。 使用相同的规则管理控件编辑、计划、启用或禁用这些规则。 要配置查询条件和发布更改，请参阅[创建和管理搜索禁止显示规则](https://experienceleague.adobe.com/zh-hans/docs/commerce/optimizer/merchandising/rules/add#search-suppression-rules)。 搜索禁止显示规则不显示预览。
 
 ![促销规则Workspace](/help/assets/ccdm-shared/rules/rules-workspace.png)
+
+## 管理默认类别规则 {#default-category-rule}
+
+**默认类别规则**&#x200B;是&#x200B;**类别规则**&#x200B;和&#x200B;**默认搜索规则**&#x200B;之外的规则类型。 它可以为没有特定类别规则的所有类别提供排名和促销逻辑。 您可以定义单个默认类别规则，而无需选择类别或Adobe Commerce根类别。
+
+在工作区的&#x200B;**条件**&#x200B;列中查找&#x200B;**默认类别**&#x200B;以标识默认类别规则。 类别特定的规则显示&#x200B;**类别**，而默认搜索规则显示&#x200B;**默认值**。
+
+1. 要创建规则，请单击&#x200B;**[!UICONTROL Create rule]**&#x200B;并选择&#x200B;**[!UICONTROL Rule type & conditions]**&#x200B;下的&#x200B;**默认类别规则**。 遵循[创建和管理默认类别规则](https://experienceleague.adobe.com/zh-hans/docs/commerce/optimizer/merchandising/rules/add#default-category-rule)。
+1. 要更新现有默认项，请查找标记为&#x200B;**默认类别**&#x200B;的行并选择&#x200B;**更多** (...) > **编辑**。 查看其排名、促销操作和详细信息，然后单击&#x200B;**保存并发布**。
+1. 发布后，检查没有特定规则的类别页面，以验证默认行为。 此外，检查具有自身规则的类别，以确认其现有促销活动保持不变。
+
+特定于类别的规则优先于默认类别规则。 每个类别只适用一个规则；规则不会栈叠。 有关回退行为，请参阅[默认类别规则](https://experienceleague.adobe.com/zh-hans/docs/commerce/optimizer/merchandising/rules/overview#default-category-rule)。
 
 ## 显示/隐藏列
 
@@ -76,6 +88,7 @@ This includes related images in help/assets/ccdm-shared/.
 | 列 | 描述 |
 |--- |--- |
 | 名称 | 规则的名称。 |
+| 条件 | 标识规则类型： **默认类别**、**类别**、**搜索**、**默认** （默认搜索规则）或&#x200B;**隐藏** （搜索隐藏规则）。 |
 | 上次更新时间 | 上次更新规则的日期。 |
 | 开始日期 | 计划规则的开始日期。 |
 | 结束日期 | 计划规则的结束日期。 |
@@ -86,7 +99,7 @@ This includes related images in help/assets/ccdm-shared/.
 | 控件 | 描述 |
 |--- |--- |
 | 添加规则 | 打开[规则编辑器](add.md)。 |
-| 目录视图 | 将表筛选为适用于所选目录视图的规则。 还可在您[创建规则](add.md)时设置范围。 选项： *所有视图*&#x200B;或特定的[目录视图](https://experienceleague.adobe.com/zh-hans/docs/commerce/optimizer/setup/catalog-view)。 请参阅[选择目录视图](#select-catalog-view)。 |
+| 目录视图 | 将表筛选为适用于所选目录视图的规则。 还可在您[创建规则](add.md)时设置范围。 选项： *所有视图*&#x200B;或特定的[目录视图](https://experienceleague.adobe.com/zh-hans/docs/commerce/optimizer/setup/catalog-view)。 查看[Select目录视图](#select-catalog-view)。 |
 | 状态 | 按状态筛选规则列表。 选项：“全部”、“活动”、“不活动”、“已计划” |
 | ![列选择器](/help/assets/ccdm-shared/rules/btn-show-hide-columns.png) | 指定在网格中可见的列。 选项：上次更新时间、开始日期、结束日期、状态 |
 | Search | 按全名或部分匹配项搜索规则。 |
@@ -104,7 +117,7 @@ This includes related images in help/assets/ccdm-shared/.
 | 上次更新时间 | 上次更新规则的日期和时间。 |
 | 已启用 | 更改规则状态的控件。 选项：已启用/已禁用 |
 
-## 选择目录视图
+## Select目录视图
 
 “促销规则”页面上的&#x200B;**[!UICONTROL Catalog view]**&#x200B;选择器执行两项操作：
 

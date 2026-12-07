@@ -4,9 +4,9 @@ description: 解决常见的Shopper MCP Server连接、工具和自定义工具�
 role: Admin, Developer
 feature: Storefront, Integration
 recommendations: noCatalog
-source-git-commit: ce5dee21a44fa9ef4c40256b3b60f0bbbfe24743
+source-git-commit: 8327f2d45cd404f4421e66a48fa8b05d74e328d4
 workflow-type: tm+mt
-source-wordcount: '301'
+source-wordcount: '324'
 ht-degree: 0%
 ---
 
@@ -24,6 +24,7 @@ ht-degree: 0%
 | 推荐工具缺失 | 确认已为租户启用[!DNL Product Recommendations]。 |
 | 产品或商店数据错误 | 检查环境ID以及网站、商店和商店视图代码。 |
 | 购物车或结帐调用失败 | 确认您的部署支持该工具，存在所需的购物车或地址值，并在适用的情况下设置`X-Magento-Admin-Endpoint`。 |
+| “管理员”菜单中缺少&#x200B;**[!UICONTROL OAuth 2.0 Clients]**&#x200B;或&#x200B;**[!UICONTROL Shopper MCP]** | 将&#x200B;**[!UICONTROL Agentic Commerce]**&#x200B;资源授予用户的角色。 自定义角色不会自动接收它们。 请参阅[管理员权限](authentication.md#admin-permissions)。 |
 | `tools/list`中缺少自定义工具 | 运行`php bin/onboard-custom-tools get`以确认注册，并在部署工具更改后`refresh`。 请参阅[注册自定义工具](custom-tools/register.md)。 |
 
 有关标头的完整列表，请参阅[连接到购物者MCP服务器](connect.md#headers)。
