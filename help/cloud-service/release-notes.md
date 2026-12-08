@@ -5,7 +5,7 @@ feature-set: Commerce
 feature: App Builder, GraphQL, Integration, Saas
 role: Admin, Developer, User, Leader
 level: Beginner
-badgeSaas: label="仅限SaaS" type="Positive" url="https://experienceleague.adobe.com/zh-hans/docs/commerce/user-guides/product-solutions" tooltip="仅适用于Adobe Commerce as a Cloud Service和Adobe Commerce Optimizer项目（Adobe管理的SaaS基础架构）。"
+badgeSaas: label="仅限SaaS" type="Positive" url="https://experienceleague.adobe.com/en/docs/commerce/user-guides/product-solutions" tooltip="仅适用于Adobe Commerce as a Cloud Service和Adobe Commerce Optimizer项目（Adobe管理的SaaS基础架构）。"
 exl-id: cf06dec6-8d6b-413e-9977-df88373c188e
 nudge: true
 autotag-review: '2026-06-18T16:04:15.842Z'
@@ -61,9 +61,9 @@ topic_v2:
     internal-label: Insights
   - id: eb30f47f-d87a-400f-8f78-63ce7979ff56
     internal-label: Machine learning
-source-git-commit: 986d8fdf946b57e2dddef3d11cde569e7c57beb2
+source-git-commit: 51684cdeb0f1e9f82c3dc5eee935510ddcf169f1
 workflow-type: tm+mt
-source-wordcount: '10925'
+source-wordcount: '11751'
 ht-degree: 0%
 ---
 # 发行说明
@@ -72,7 +72,7 @@ ht-degree: 0%
 
 >[!NOTE]
 >
->如果您正在本地使用Adobe Commerce或在云基础架构上使用Adobe Commerce，请参阅[Adobe Commerce发行说明](https://experienceleague.adobe.com/zh-hans/docs/commerce-operations/release/notes/overview)。
+>如果您正在本地使用Adobe Commerce或在云基础架构上使用Adobe Commerce，请参阅[Adobe Commerce发行说明](https://experienceleague.adobe.com/en/docs/commerce-operations/release/notes/overview)。
 
 ## 管理员UI更改
 
@@ -80,9 +80,106 @@ ht-degree: 0%
 
 每个管理员体验都有自己的URL。 默认情况下，Commerce Cloud Manager中的实例链接使用&#x200B;**[!UICONTROL Admin URL (Unified Shell UI)]**&#x200B;打开新的Commerce Admin体验。 经典UI仍受支持，因此您可以在适应新体验的同时继续使用熟悉的工作流。 要使用经典UI，请打开实例详细信息面板并选择&#x200B;**[!UICONTROL Admin URL (Classic UI)]**。 现有的管理员URL和书签将继续打开经典UI。
 
-在Adobe Unified Experience的[Commerce Admin](https://experienceleague.adobe.com/zh-hans/docs/commerce-admin/start/admin/admin-unified-experience)中了解详情。
+在Adobe Unified Experience的[Commerce Admin](https://experienceleague.adobe.com/en/docs/commerce-admin/start/admin/admin-unified-experience)中了解详情。
 
-## 2026年12月 — 发行说#1 {#latest}
+## 2026年12月 — 发行说#2 {#latest}
+
+[!BADGE 沙盒]{type=Caution tooltip="列出的项目当前仅在沙盒环境中可用。 Adobe首先在沙盒环境中提供新版本，以便在该版本在生产环境中可用之前提供时间来测试即将进行的更改。"}
+
+<!-- [!BADGE Production]{type=Neutral tooltip="The items listed are currently available in Production environments."} -->
+
+以下项目将于2026年12月8日发布到生产环境。
+
+>[!BEGINSHADEBOX]
+
+### 将PDF文件附加到自定义电子邮件
+
+[`POST /V1/custom-email/send`](https://developer.adobe.com/commerce/webapi/rest/saas-integrations/custom-email/) REST终结点现在接受可选的`attachments`数组，该数组允许您通过电子邮件发送文件，如返回标签。<!-- ACCS-2224 -->
+
+1. 上载带有[预签名上载端点](https://developer.adobe.com/commerce/webapi/rest/saas-integrations/s3-uploads)的文件，将`mediaResourceType`设置为`CUSTOM_EMAIL_ATTACHMENT`。
+1. 在`attachments`数组中发送上载返回的`key`，并向收件人显示可选的`filename`。
+
+### 取消所选的订单项目
+
+新的`POST /V1/orders/:orderId/cancel-items` REST终结点取消选定的订单项，而不影响订单的其余部分。<!-- ACCS-2379, ACCS-2380 -->
+
+取消选定项目不会撤消付款或触发整个订单取消Web挂接。
+
+### 识别Webhook中未保存的购物车项目
+
+进程外总计收集器和收税Webhook现在使用在[Adobe Commerce Webhooks 1.23.0](https://developer.adobe.com/commerce/extensibility/webhooks/release-notes)中添加的购物车行键，因此应用可以在保存购物车项目之前处理购物车项目：
+
+* 收集器webhook有效负载的总数（折扣、自定义费用和项目价格）包括每个购物车项目的`line_key`和`parent_line_key`。
+* 收税Webhook有效负荷的`oopQuote.items`中的产品线包括匹配购物车项目的`line_key`。<!-- CEXT-7102, ACCS-2275 -->
+* 在项目价格和折扣响应中，通过其`line_key`引用未保存的项目。 在`price_updates`条目中使用`line_key`而不是`item_id`，或者在`discount_item_id_array`中使用列表行键。
+* 进程外总计收集器webhook有效负载中的购物车项目现在包含`is_virtual`，其中包含未保存的项目。<!-- ACCS-2383 -->
+
+### 列出客户的订单编辑链
+
+新的GraphQL `Customer.order_chains`对象在当前商店视图中列出了客户的订单编辑链、原始订单以及从中编辑的每个订单。 首先列出具有最新活动的链。<!-- ACCS-2226, ACCS-2248 -->
+
+要启用此功能，请联系您的Adobe Commerce客户成功经理或创建支持工单。
+
+### 将运费标记为不可用
+
+`plugin.magento.out_of_process_shipping_methods.api.shipping_rate_repository.get_rates` webhook响应现在可以包含速率的`error_message`。 店面显示带有消息和`available: false`的运营商。 该航空公司的其他费率仍然可用。 若要隐藏费率而不显示消息，请继续使用`remove: true`。<!-- ACCS-2359 -->
+
+### 在线退款处理外付款
+
+当您从发票创建贷项通知单时，进程外付款方法现在可以显示&#x200B;**[!UICONTROL Refund Online]**&#x200B;按钮。 若要为付款方式显示它，请将`{"key": "allow_online_refunds", "value": "true"}`添加到付款方式的`custom_config`。<!-- ACCS-2200 -->
+
+新的同步`plugin.magento.out_of_process_payment_methods.api.refund_request.execute` webhook会在Commerce保存贷项通知单之前，将退款详细信息发送到您的付款应用程序，包括退款是在线还是离线。 您的应用可以拒绝退款，或返回Commerce作为内部注释添加到贷项通知单的`comment`。 请参阅[处理不当的付款退款](https://developer.adobe.com/commerce/extensibility/webhooks/use-cases/oope-refunds)。
+
+### 检索比较的产品以创建管理员订单
+
+新的管理员REST端点会返回客户的比较产品，因此使用[!DNL Admin UI SDK]构建的自定义创建订单页面可以将它们添加到购物车。
+
+* `GET /V1/customers/:customerId/compare-list/items`返回客户比较列表中的产品。<!-- ACCS-2331 -->
+
+* `GET /V1/customers/:customerId/recently-compared/items`返回客户最近比较的产品。<!-- ACCS-2332 -->
+
+现在，`createCompareList`、`addProductsToCompareList`和`assignCompareListToCustomer`GraphQL突变记录的是最近比较过的登录客户的产品，因此这些产品也会出现在管理员创建顺序中。<!-- ACCS-2333 -->
+
+此功能要求您[启用报表](https://experienceleague.adobe.com/en/docs/commerce-admin/config/general/reports)。 导航到[!UICONTROL Stores] > [!UICONTROL Configuration] > [!UICONTROL General] > [!UICONTROL Reports] > [!UICONTROL General Options]并检查以下设置：
+
+* 将&#x200B;**[!UICONTROL Enable Reports]**&#x200B;设置为&#x200B;**[!UICONTROL Yes]**
+* 将&#x200B;**[!UICONTROL Enable "Add Product To Compare List" Report]**&#x200B;设置为&#x200B;**[!UICONTROL Yes]**
+
+### 设置单个优惠券的过期日期
+
+使用特定优惠券的购物车价格规则现在可以为每个优惠券代码设置到期日期。<!-- CCSAAS-5883 -->
+
+要使用优惠券过期日期，请打开购物车价格规则中的&#x200B;**[!UICONTROL Use individual coupon expiration dates]**。 此选项适用于不自动生成优惠券代码的[!UICONTROL Specific Coupon]规则。
+
+### 增强功能和错误修复
+
+此版本中包含以下选定的增强功能、优化和错误修复：
+
+* 公司地址REST API现在在`GET`响应中返回`is_default`，并在您创建或更新地址时接受它。<!-- USF-4552 -->
+
+* 现在，`addProductsToRequisitionList`GraphQL突变会在添加产品之前确认申请列表属于客户。<!-- CCSAAS-5854 -->
+
+* 修复了B2B公司REST API在返回成功响应时截断公司名称和街道地址的问题。 公司名称现在最多可支持255个字符。<!-- CCSAAS-5581 -->
+
+* 修复了通过REST API移动类别返回成功，但未将该类别置于正确位置的问题。<!-- ACCS-2203 -->
+
+* 修复了以下问题：地址验证错误（包括地址验证Webhook返回的错误）被替换为通用的“地址无法保存”消息。<!-- CEXT-7068 -->
+
+* 修复了`company.addresses.items.custom_attributes`在GraphQL响应中返回空数组的问题。<!-- USF-4541 -->
+
+* 修复了新创建公司的“默认用户”角色不包含查看公司地址的权限的问题。<!-- USF-4556 -->
+
+* 修复了管理员用户结束卖方辅助购买会话后客户无法登录的问题。<!-- USF-4160 -->
+
+* 修复了后备库存和价格警报电子邮件中的产品链接可能使用错误URL的问题。<!-- ACCS-2347 -->
+
+* 修复了在[!DNL Commerce Admin]中编辑或删除webhook可能失败的问题。<!-- CEXT-6965 -->
+
+{{accs-release}}
+
+>[!ENDSHADEBOX]
+
+## 2026年12月 — 发行说#1
 
 <!-- [!BADGE Sandbox]{type=Caution tooltip="The items listed are currently only available in Sandbox environments. Adobe makes new releases available in Sandbox environments first to provide time to test upcoming changes before the release is available on Production environments."} -->
 
@@ -177,7 +274,7 @@ ht-degree: 0%
 
 ### 产品评价
 
-[产品评论](https://experienceleague.adobe.com/zh-hans/docs/commerce-admin/marketing/merchandising/product-reviews/product-reviews)现在可用于[!DNL Adobe Commerce as a Cloud Service]。<!-- ACCS-2277, ACCS-432 -->
+[产品评论](https://experienceleague.adobe.com/en/docs/commerce-admin/marketing/merchandising/product-reviews/product-reviews)现在可用于[!DNL Adobe Commerce as a Cloud Service]。<!-- ACCS-2277, ACCS-432 -->
 
 默认情况下，产品审阅处于禁用状态。 要启用审阅，请导航到[!UICONTROL Stores] > [!UICONTROL Configuration] > [!UICONTROL Catalog] > [!UICONTROL Catalog] > [!UICONTROL Product Reviews]，清除[!UICONTROL Use System Value]复选框并将[!UICONTROL Enabled]设置为&#x200B;**是**。
 
@@ -282,7 +379,7 @@ ht-degree: 0%
 
 此版本中包含以下选定的增强功能、优化和错误修复：
 
-* 修复了在GraphQL产品查询中返回[!DNL AEM Assets]产品图像时没有图像角色的问题。 若要还原在此修复之前导出的产品的图像角色，请[重新同步产品数据馈送](https://experienceleague.adobe.com/zh-hans/docs/commerce-admin/systems/data-transfer/data-sync/data-feed-sync-status#manage-failed-exports)。<!-- ACCS-2180 -->
+* 修复了在GraphQL产品查询中返回[!DNL AEM Assets]产品图像时没有图像角色的问题。 若要还原在此修复之前导出的产品的图像角色，请[重新同步产品数据馈送](https://experienceleague.adobe.com/en/docs/commerce-admin/systems/data-transfer/data-sync/data-feed-sync-status#manage-failed-exports)。<!-- ACCS-2180 -->
 
 * 修复了当订单项还具有自定义选项时，GraphQL订单响应中的`selected_options`缺少可配置产品选项（如颜色或大小）的问题。<!-- CCSAAS-5722 -->
 
@@ -328,7 +425,7 @@ ht-degree: 0%
 
 [`POST /V1/creditmemo/refund` REST终结点](https://developer.adobe.com/commerce/webapi/rest/saas-integrations/store-credit)现在接受一个可选的`extension_attributes.refund_to_store_credit_amount`字段，该字段将全部或部分贷项通知单退款给客户的商店贷项。<!-- ACCS-2068 -->
 
-两个[新管理员角色权限](https://experienceleague.adobe.com/zh-hans/docs/commerce-admin/customers/customer-accounts/store-credit/store-credit-using#store-credit-role-resources)控制存储点数的访问权限： <!-- ACCS-1961 -->
+两个[新管理员角色权限](https://experienceleague.adobe.com/en/docs/commerce-admin/customers/customer-accounts/store-credit/store-credit-using#store-credit-role-resources)控制存储点数的访问权限： <!-- ACCS-1961 -->
 
 * [!UICONTROL Customers] > [!UICONTROL All Customers] > [!UICONTROL Manage Store Credit Balances]
 * [!UICONTROL Sales] > [!UICONTROL Operations] > [!UICONTROL Orders] > [!UICONTROL Actions] > [!UICONTROL Create] > [!UICONTROL Can Spend Store Credit]
@@ -426,7 +523,7 @@ ht-degree: 0%
 
 <!-- needs link pending COMDOX-1862 -->
 
-由于这些外部端点已更改，因此您需要[手动](https://experienceleague.adobe.com/zh-hans/docs/commerce-admin/systems/data-transfer/data-sync/data-feed-sync-status#manage-failed-exports)重新同步数据馈送。
+由于这些外部端点已更改，因此您需要[手动](https://experienceleague.adobe.com/en/docs/commerce-admin/systems/data-transfer/data-sync/data-feed-sync-status#manage-failed-exports)重新同步数据馈送。
 
 
 ### 增强功能和错误修复
@@ -493,7 +590,7 @@ ht-degree: 0%
 
 ### 在REST中管理目录价格规则
 
-新的[REST API端点](https://developer.adobe.com/commerce/webapi/rest/saas-integrations/catalog-price-rules)允许集成以编程方式管理和搜索[目录价格规则](https://experienceleague.adobe.com/zh-hans/docs/commerce-admin/marketing/promotions/catalog-rules/price-rules-catalog)。<!-- ACCS-1621 -->
+新的[REST API端点](https://developer.adobe.com/commerce/webapi/rest/saas-integrations/catalog-price-rules)允许集成以编程方式管理和搜索[目录价格规则](https://experienceleague.adobe.com/en/docs/commerce-admin/marketing/promotions/catalog-rules/price-rules-catalog)。<!-- ACCS-1621 -->
 
 以下端点受`Magento_CatalogRule::promo_catalog`权限保护，该权限还保护“管理目录价格规则”屏幕。 使用此端点需要管理员或集成级别的访问权限。
 
@@ -538,7 +635,7 @@ ht-degree: 0%
 
 ### 按日期和时间计划目录价格规则
 
-您现在可以将[目录价格规则](https://experienceleague.adobe.com/zh-hans/docs/commerce-admin/marketing/promotions/catalog-rules/price-rules-catalog)的开始时间或结束时间设置为[!DNL Commerce Admin]。<!-- ACCS-1762 -->
+您现在可以将[目录价格规则](https://experienceleague.adobe.com/en/docs/commerce-admin/marketing/promotions/catalog-rules/price-rules-catalog)的开始时间或结束时间设置为[!DNL Commerce Admin]。<!-- ACCS-1762 -->
 
 ### 通过管理员REST API应用自定义配送折扣
 
@@ -548,7 +645,7 @@ ht-degree: 0%
 
 ### 按自定义价格添加购物车项目
 
-您现在可以通过将`custom_price`扩展属性添加到标准添加或更新购物车项目REST端点（`POST /V1/carts/:cartId/items`和`PUT /V1/carts/:cartId/items/:itemId`）来设置购物车项目[&#128279;](https://developer.adobe.com/commerce/webapi/rest/saas-integrations/cart-custom-price)的自定义价格。 您必须提供管理员或集成令牌以设置自定义价格。 以负价格或不受支持的产品类型（例如具有动态定价的捆绑产品）发送的请求会被拒绝。<!-- ACCS-1155 -->
+您现在可以通过将`custom_price`扩展属性添加到标准添加或更新购物车项目REST端点（`POST /V1/carts/:cartId/items`和`PUT /V1/carts/:cartId/items/:itemId`）来设置购物车项目](https://developer.adobe.com/commerce/webapi/rest/saas-integrations/cart-custom-price)的[自定义价格。 您必须提供管理员或集成令牌以设置自定义价格。 以负价格或不受支持的产品类型（例如具有动态定价的捆绑产品）发送的请求会被拒绝。<!-- ACCS-1155 -->
 
 ```json
 {
@@ -580,7 +677,7 @@ ht-degree: 0%
 
 ### 批量API限制
 
-[批量API](https://developer.adobe.com/commerce/webapi/rest/use-rest/bulk-endpoints)现在强制实施每个请求的最大实体数。 超出限制的请求将返回错误。 [配置引用](https://experienceleague.adobe.com/zh-hans/docs/commerce-admin/config/general/bulk-api)中的不可配置[!UICONTROL Maximum Entities Per Bulk Request]字段显示限制。 有关详细信息，请参阅[API安全性](https://developer.adobe.com/commerce/webapi/get-started/api-security#input-limit-for-rest-endpoints)。<!-- ACCS-703 -->
+[批量API](https://developer.adobe.com/commerce/webapi/rest/use-rest/bulk-endpoints)现在强制实施每个请求的最大实体数。 超出限制的请求将返回错误。 [配置引用](https://experienceleague.adobe.com/en/docs/commerce-admin/config/general/bulk-api)中的不可配置[!UICONTROL Maximum Entities Per Bulk Request]字段显示限制。 有关详细信息，请参阅[API安全性](https://developer.adobe.com/commerce/webapi/get-started/api-security#input-limit-for-rest-endpoints)。<!-- ACCS-703 -->
 
 ### 增强功能和错误修复
 
@@ -640,7 +737,7 @@ ht-degree: 0%
 
 ### 控制库存来源外观
 
-现在，每个库存源都包含一个&#x200B;[!UICONTROL **在店面中可见**]&#x200B;切换开关，该切换开关位于[!DNL Commerce Admin] （[!UICONTROL **商店**] > [!UICONTROL **库存**] > [!UICONTROL **源**]）中的[源编辑页面](https://experienceleague.adobe.com/zh-hans/docs/commerce-admin/inventory/sources/sources-add)。 [`sourceAvailability`](https://developer.adobe.com/commerce/webapi/graphql/schema/products/queries/source-availability) GraphQL查询仅返回您标记为可见的源的库存信息。 默认情况下，源处于隐藏状态。<!-- ACCS-1645 -->
+现在，每个库存源都包含一个&#x200B;[!UICONTROL **在店面中可见**]&#x200B;切换开关，该切换开关位于[!DNL Commerce Admin] （[!UICONTROL **商店**] > [!UICONTROL **库存**] > [!UICONTROL **源**]）中的[源编辑页面](https://experienceleague.adobe.com/en/docs/commerce-admin/inventory/sources/sources-add)。 [`sourceAvailability`](https://developer.adobe.com/commerce/webapi/graphql/schema/products/queries/source-availability) GraphQL查询仅返回您标记为可见的源的库存信息。 默认情况下，源处于隐藏状态。<!-- ACCS-1645 -->
 
 ### 指导多源发运
 
@@ -708,7 +805,7 @@ ht-degree: 0%
 
 [!DNL Adobe Commerce as a Cloud Service]现在包含来自[!DNL Adobe Commerce]版本2.4.9的所有更改。
 
-有关详细信息，请参阅[Adobe Commerce 2.4.9发行说明](https://experienceleague.adobe.com/zh-hans/docs/commerce-operations/release/notes/adobe-commerce/2-4-9)。
+有关详细信息，请参阅[Adobe Commerce 2.4.9发行说明](https://experienceleague.adobe.com/en/docs/commerce-operations/release/notes/adobe-commerce/2-4-9)。
 
 ### 通过REST API同步沙盒和生产配置
 
@@ -725,7 +822,7 @@ ht-degree: 0%
 
 新的[`sourceAvailability`](https://developer.adobe.com/commerce/webapi/graphql/schema/products/queries/source-availability) GraphQL查询返回一个或多个SKU的每个源库存可用性，因此产品和类别页面等店面可以显示每个库存源的准确库存信息。
 
-[启用&#x200B;**每个Source的可用性**](https://experienceleague.adobe.com/zh-hans/docs/commerce-admin/inventory/configuration/global-options)。<!-- ACCS-933 -->
+[启用&#x200B;**每个Source的可用性**](https://experienceleague.adobe.com/en/docs/commerce-admin/inventory/configuration/global-options)。<!-- ACCS-933 -->
 
 ### 通过GraphQL读取永久愿望清单和帐户共享设置
 
@@ -780,18 +877,18 @@ ht-degree: 0%
 
 ### 在网站范围载入PayPal帐户
 
-商家现在可以直接从[!DNL Commerce Admin]自助服务在网站范围载入其他PayPal帐户。 Payment Services主页现在包括&#x200B;**为网站连接其他PayPal帐户**&#x200B;按钮，该按钮将重定向到付款方法的管理员配置页面。 有关详细信息，请参阅[为网站连接其他PayPal帐户](https://experienceleague.adobe.com/zh-hans/docs/commerce/payment-services/configure/connect-website-account)。<!-- PAY-6961 -->
+商家现在可以直接从[!DNL Commerce Admin]自助服务在网站范围载入其他PayPal帐户。 Payment Services主页现在包括&#x200B;**为网站连接其他PayPal帐户**&#x200B;按钮，该按钮将重定向到付款方法的管理员配置页面。 有关详细信息，请参阅[为网站连接其他PayPal帐户](https://experienceleague.adobe.com/en/docs/commerce/payment-services/configure/connect-website-account)。<!-- PAY-6961 -->
 
 ### 免费礼品车价格规则
 
-[**免费赠品**&#x200B;购物车价格规则](https://experienceleague.adobe.com/zh-hans/docs/commerce-admin/marketing/promotions/cart-rules/price-rules-cart-free-gift)现在可在[!DNL Commerce Admin]中用于店面。
+[**免费赠品**&#x200B;购物车价格规则](https://experienceleague.adobe.com/en/docs/commerce-admin/marketing/promotions/cart-rules/price-rules-cart-free-gift)现在可在[!DNL Commerce Admin]中用于店面。
 <!-- AC-17678 -->
 
 此规则允许您在满足规则条件时将免费礼品添加到购物车。 当规则需要选择时，购物者可以使用新的[`selectFreeGiftForCart`](https://developer.adobe.com/commerce/webapi/graphql/schema/cart/mutations/select-free-gift) GraphQL突变选择礼品SKU，该突变支持可配置和捆绑礼品产品。
 
 ### 按日期和时间计划购物车价格规则
 
-您现在可以设置希望[购物车价格规则](https://experienceleague.adobe.com/zh-hans/docs/commerce-admin/marketing/promotions/cart-rules/price-rules-cart-create#rule-information)在[!DNL Commerce Admin]中开始或结束的时间。 购物车价格规则网格显示计划时间，并且REST API遵循在`from_date`和`to_date`上提交的时间，而不是将规则设置为午夜。<!-- ACCS-970 -->
+您现在可以设置希望[购物车价格规则](https://experienceleague.adobe.com/en/docs/commerce-admin/marketing/promotions/cart-rules/price-rules-cart-create#rule-information)在[!DNL Commerce Admin]中开始或结束的时间。 购物车价格规则网格显示计划时间，并且REST API遵循在`from_date`和`to_date`上提交的时间，而不是将规则设置为午夜。<!-- ACCS-970 -->
 
 <!-- commenting this out until the B2B compatibility package version is live. -->
 
@@ -904,7 +1001,7 @@ ht-degree: 0%
 
 将返回的模板ID与`POST /V1/custom-email/send`端点一起使用，而不是手动查找该ID。
 
-所有`custom-email`端点都需要访问`Marketing > Communications > Email template` [角色资源](https://experienceleague.adobe.com/zh-hans/docs/commerce-admin/systems/user-accounts/permissions-user-roles#step-2assign-resources)。<!-- CCSAAS-5089, CCSAAS-5090 -->
+所有`custom-email`端点都需要访问`Marketing > Communications > Email template` [角色资源](https://experienceleague.adobe.com/en/docs/commerce-admin/systems/user-accounts/permissions-user-roles#step-2assign-resources)。<!-- CCSAAS-5089, CCSAAS-5090 -->
 
 ### 通过REST API管理整个订单序列
 
@@ -945,7 +1042,7 @@ ht-degree: 0%
 
 ### 按区域或模板禁止事务性电子邮件
 
-新的[电子邮件抑制](https://experienceleague.adobe.com/zh-hans/docs/commerce-admin/config/services/email-suppression)配置（[!UICONTROL **商店**] > [!UICONTROL **配置**] > [!UICONTROL **Adobe服务**] > [!UICONTROL **电子邮件抑制**]）允许管理员选择性地停止[!DNL Commerce]发送事务性电子邮件。 您可以按功能区域（客户帐户、Order Management、退货、结帐、营销或B2B）或模板标识符的精确列表来禁止发送电子邮件。<!-- ACCS-1025 -->
+新的[电子邮件抑制](https://experienceleague.adobe.com/en/docs/commerce-admin/config/services/email-suppression)配置（[!UICONTROL **商店**] > [!UICONTROL **配置**] > [!UICONTROL **Adobe服务**] > [!UICONTROL **电子邮件抑制**]）允许管理员选择性地停止[!DNL Commerce]发送事务性电子邮件。 您可以按功能区域（客户帐户、Order Management、退货、结帐、营销或B2B）或模板标识符的精确列表来禁止发送电子邮件。<!-- ACCS-1025 -->
 
 ### 在管理员中查看订单修改历史记录
 
@@ -1007,7 +1104,7 @@ ht-degree: 0%
 
 ### 在管理员中添加和编辑自定义优惠券代码
 
-商家现在可以直接从[!DNL Commerce Admin]手动购物车价格规则上[创建和编辑自定义优惠券代码](https://experienceleague.adobe.com/zh-hans/docs/commerce-admin/marketing/promotions/cart-rules/price-rules-cart-coupon#method-3-custom-coupon-codes)。 编辑购物车价格规则时，[!UICONTROL **管理优惠券代码**]&#x200B;部分中有新的&#x200B;[!UICONTROL **添加自定义优惠券**]&#x200B;按钮可用。<!-- CCSAAS-4508 -->
+商家现在可以直接从[!DNL Commerce Admin]手动购物车价格规则上[创建和编辑自定义优惠券代码](https://experienceleague.adobe.com/en/docs/commerce-admin/marketing/promotions/cart-rules/price-rules-cart-coupon#method-3-custom-coupon-codes)。 编辑购物车价格规则时，[!UICONTROL **管理优惠券代码**]&#x200B;部分中有新的&#x200B;[!UICONTROL **添加自定义优惠券**]&#x200B;按钮可用。<!-- CCSAAS-4508 -->
 
 ### 使用默认承运人和自定义承运人跟踪发运
 
@@ -1061,7 +1158,7 @@ ht-degree: 0%
 
 ### 跳过reCAPTCHA进行程序化OTP身份验证
 
-新的配置选项允许您跳过[`exchangeOtpForCustomerToken`](https://developer.adobe.com/commerce/webapi/graphql/schema/customer/mutations/exchange-otp-customer-token) GraphQL突变的reCAPTCHA验证。 这将启用B2B打卡工作流。 一次性密码(OTP)交换是通过编程方式启动的，无需输入表单，因此无需进行reCAPTCHA验证。 此功能以2026年3月版本中引入的[一次性代码登录](https://experienceleague.adobe.com/zh-hans/docs/commerce-admin/customers/customer-accounts/manage/login-as-customer){target="_blank"}功能为基础。 为客户登录启用reCAPTCHA时，默认情况下，`exchangeOtpForCustomerToken`突变仍需要reCAPTCHA。 请联系您的Adobe Commerce客户成功经理以启用此选项。<!-- ACCS-850 -->
+新的配置选项允许您跳过[`exchangeOtpForCustomerToken`](https://developer.adobe.com/commerce/webapi/graphql/schema/customer/mutations/exchange-otp-customer-token) GraphQL突变的reCAPTCHA验证。 这将启用B2B打卡工作流。 一次性密码(OTP)交换是通过编程方式启动的，无需输入表单，因此无需进行reCAPTCHA验证。 此功能以2026年3月版本中引入的[一次性代码登录](https://experienceleague.adobe.com/en/docs/commerce-admin/customers/customer-accounts/manage/login-as-customer){target="_blank"}功能为基础。 为客户登录启用reCAPTCHA时，默认情况下，`exchangeOtpForCustomerToken`突变仍需要reCAPTCHA。 请联系您的Adobe Commerce客户成功经理以启用此选项。<!-- ACCS-850 -->
 
 ### 编辑已部分开票的订单
 
@@ -1117,7 +1214,7 @@ ht-degree: 0%
 
 * 修复了导入文件验证可能失败的问题。<!-- CCSAAS-4364 -->
 
-* 已从&#x200B;**[!UICONTROL Stores]** > _[!UICONTROL Settings]_>**[!UICONTROL Configuration]**&#x200B;中的&#x200B;**[!UICONTROL Catalog]**&#x200B;部分删除&#x200B;**[!UICONTROL Recently Viewed/Compared Products]**&#x200B;配置，因为它在[!DNL Adobe Commerce as a Cloud Service]管理员中不受支持。<!-- ACCS-793 -->
+* 已从&#x200B;**[!UICONTROL Stores]** > _[!UICONTROL Settings]_>**[!UICONTROL Configuration]**中的&#x200B;**[!UICONTROL Catalog]**部分删除&#x200B;**[!UICONTROL Recently Viewed/Compared Products]**配置，因为它在[!DNL Adobe Commerce as a Cloud Service]管理员中不受支持。<!-- ACCS-793 -->
 
 >[!ENDSHADEBOX]
 
@@ -1141,13 +1238,13 @@ ht-degree: 0%
 >
 >此功能属于实验性质，必须通过联系您的Adobe Commerce客户成功经理或创建支持票证来启用。
 
-[电子邮件提醒规则](https://experienceleague.adobe.com/zh-hans/docs/commerce-admin/marketing/communications/email-reminders/email-reminder-rules#rule-repeatability)现在支持可选的规则重用性设置，该设置允许在原始触发条件不再应用后，将同一规则重新应用于客户。
+[电子邮件提醒规则](https://experienceleague.adobe.com/en/docs/commerce-admin/marketing/communications/email-reminders/email-reminder-rules#rule-repeatability)现在支持可选的规则重用性设置，该设置允许在原始触发条件不再应用后，将同一规则重新应用于客户。
 
 例如，如果客户放弃购物车，完成购买，然后放弃新购物车，则规则可能会再次触发。 如果不进行此设置，则清除原始触发器的客户将被永久从将来匹配同一规则的操作中排除。
 
 ### 查看“付款服务交易记录”报表
 
-如果您启用了[[!DNL Payment Services]](https://experienceleague.adobe.com/zh-hans/docs/commerce/payment-services/get-started/production)，则[仪表板UI](../payment-services/payments-home.md)现在可在[!DNL Commerce Admin]中使用，从而提供对[交易报表](../payment-services/reporting.md#transactions-report-view)的访问权限，以便查看和管理付款交易。<!-- PAY-6510 -->
+如果您启用了[[!DNL Payment Services]](https://experienceleague.adobe.com/en/docs/commerce/payment-services/get-started/production)，则[仪表板UI](../payment-services/payments-home.md)现在可在[!DNL Commerce Admin]中使用，从而提供对[交易报表](../payment-services/reporting.md#transactions-report-view)的访问权限，以便查看和管理付款交易。<!-- PAY-6510 -->
 
 ### 增强功能和错误修复
 
@@ -1177,7 +1274,7 @@ ht-degree: 0%
 
 ### 创建支持负值的数字产品属性
 
-新的`numeric` [产品属性输入类型](https://experienceleague.adobe.com/zh-hans/docs/commerce-admin/catalog/product-attributes/attributes-input-types)允许商家创建支持负值的十进制属性。<!-- ACCS-600 -->
+新的`numeric` [产品属性输入类型](https://experienceleague.adobe.com/en/docs/commerce-admin/catalog/product-attributes/attributes-input-types)允许商家创建支持负值的十进制属性。<!-- ACCS-600 -->
 
 ### 在一个GraphQL请求中查询多个表单的reCAPTCHA配置
 
@@ -1211,7 +1308,7 @@ ht-degree: 0%
 
 ### 使用一次性代码以客户身份登录
 
-管理员现在可以通过[!DNL Commerce Admin]和REST API生成客户模拟的[一次性代码](https://experienceleague.adobe.com/zh-hans/docs/commerce-admin/customers/customer-accounts/manage/login-as-customer)。 可以通过`generateCustomerToken`或`exchangeOtpForCustomerToken`GraphQL突变为客户访问令牌交换一次性代码，从而支持无密码的“以客户身份登录”流程用于卖方辅助购物方案。<!-- ACCS-404 -->
+管理员现在可以通过[!DNL Commerce Admin]和REST API生成客户模拟的[一次性代码](https://experienceleague.adobe.com/en/docs/commerce-admin/customers/customer-accounts/manage/login-as-customer)。 可以通过`generateCustomerToken`或`exchangeOtpForCustomerToken`GraphQL突变为客户访问令牌交换一次性代码，从而支持无密码的“以客户身份登录”流程用于卖方辅助购物方案。<!-- ACCS-404 -->
 
 有关使用API实施此功能的指导，请参阅[REST API](https://developer.adobe.com/commerce/webapi/rest/saas-integrations/login-as-customer/)和[GraphQL](https://developer.adobe.com/commerce/webapi/graphql/schema/customer/mutations/generate-token)文档。
 
@@ -1229,7 +1326,7 @@ ht-degree: 0%
 
 ### 通过产品属性上传PDF和其他文件
 
-新的“文件”[属性输入类型](https://experienceleague.adobe.com/zh-hans/docs/commerce-admin/catalog/product-attributes/attributes-input-types)允许您创建属性集，您可以在其中将文件（如PDF）上传到各个产品。 您可以通过导航到&#x200B;[!UICONTROL **商店**] > [!UICONTROL **配置**] > [!UICONTROL _目录_] > [!UICONTROL **产品文件属性**]，配置允许的文件扩展名和最大文件大小。<!-- ACCS-535, ACCS-565 -->
+新的“文件”[属性输入类型](https://experienceleague.adobe.com/en/docs/commerce-admin/catalog/product-attributes/attributes-input-types)允许您创建属性集，您可以在其中将文件（如PDF）上传到各个产品。 您可以通过导航到&#x200B;[!UICONTROL **商店**] > [!UICONTROL **配置**] > [!UICONTROL _目录_] > [!UICONTROL **产品文件属性**]，配置允许的文件扩展名和最大文件大小。<!-- ACCS-535, ACCS-565 -->
 
 ### 配置公司自定义属性
 
@@ -1240,7 +1337,7 @@ ht-degree: 0%
 
 ### 通过GraphQL订阅价格和股票警报
 
-EDS店面现在使用[价格和库存警报](https://experienceleague.adobe.com/zh-hans/docs/commerce-admin/inventory/configuration/product-alerts/alert-setup)。<!-- ACCS-334 -->
+EDS店面现在使用[价格和库存警报](https://experienceleague.adobe.com/en/docs/commerce-admin/inventory/configuration/product-alerts/alert-setup)。<!-- ACCS-334 -->
 
 此外，还有几个新的GraphQL突变可用来订阅和取消订阅价格和股票警报：
 
@@ -1357,7 +1454,7 @@ mutation {
 
 ### 请求实体创建限制更改
 
-网站、商店和商店查看次数的限制以前限制为50。 如有必要，您现在可以提交[支持请求](https://experienceleague.adobe.com/home?lang=zh-Hans&support-tab=home#support)以修改这些限制。<!-- ACCS-398 -->
+网站、商店和商店查看次数的限制以前限制为50。 如有必要，您现在可以提交[支持请求](https://experienceleague.adobe.com/home?support-tab=home#support)以修改这些限制。<!-- ACCS-398 -->
 
 ### 使用结构化错误代码自定义店面身份验证消息
 
@@ -1365,7 +1462,7 @@ mutation {
 
 ### 发送有关购物车和愿望清单不活动的自动电子邮件提醒
 
-[电子邮件提醒模块](https://experienceleague.adobe.com/zh-hans/docs/commerce-admin/marketing/communications/email-reminders/email-reminder-rules) (`Magento_Reminder`)现在在[!DNL Adobe Commerce as a Cloud Service]中处于活动状态。 它允许商家创建自动提醒规则，根据购物车和愿望清单非活动状态触发发送给客户的电子邮件。<!-- CCSAAS-4597 -->
+[电子邮件提醒模块](https://experienceleague.adobe.com/en/docs/commerce-admin/marketing/communications/email-reminders/email-reminder-rules) (`Magento_Reminder`)现在在[!DNL Adobe Commerce as a Cloud Service]中处于活动状态。 它允许商家创建自动提醒规则，根据购物车和愿望清单非活动状态触发发送给客户的电子邮件。<!-- CCSAAS-4597 -->
 
 ### 订阅类别删除事件webhook
 
@@ -1373,7 +1470,7 @@ mutation {
 
 ### 跟踪在注册电子邮件中下单的访客订单
 
-新的可选商店级别配置允许客户[跟踪他们发出的访客订单](https://experienceleague.adobe.com/zh-hans/docs/commerce-admin/stores-sales/point-of-purchase/checkout/checkout-guest#allow-guest-order-access-for-registered-emails)。 如果订单使用的电子邮件地址与注册的客户帐户匹配，则适用这种情况。<!-- ACCS-289 -->
+新的可选商店级别配置允许客户[跟踪他们发出的访客订单](https://experienceleague.adobe.com/en/docs/commerce-admin/stores-sales/point-of-purchase/checkout/checkout-guest#allow-guest-order-access-for-registered-emails)。 如果订单使用的电子邮件地址与注册的客户帐户匹配，则适用这种情况。<!-- ACCS-289 -->
 
 ### 增强功能和错误修复
 
@@ -1427,15 +1524,15 @@ mutation {
 
 * 增强了进程外[送货webhook负载](https://developer.adobe.com/commerce/extensibility/starter-kit/checkout/shipping-use-cases#payload)以包含送货地址自定义属性。 这项更改使商家能够实施自定义配送方式。<!-- ACCS-235 -->
 
-* 已添加对管理员报告的访问权限，这些报告包括[客户](https://experienceleague.adobe.com/zh-hans/docs/commerce-admin/start/reporting/customer-reports)、[营销](https://experienceleague.adobe.com/zh-hans/docs/commerce-admin/start/reporting/marketing-reports)、[产品](https://experienceleague.adobe.com/zh-hans/docs/commerce-admin/start/reporting/product-reports)和[销售](https://experienceleague.adobe.com/zh-hans/docs/commerce-admin/start/reporting/sales-reports)的报告。<!-- CCSAAS-3085 -->
+* 已添加对管理员报告的访问权限，这些报告包括[客户](https://experienceleague.adobe.com/en/docs/commerce-admin/start/reporting/customer-reports)、[营销](https://experienceleague.adobe.com/en/docs/commerce-admin/start/reporting/marketing-reports)、[产品](https://experienceleague.adobe.com/en/docs/commerce-admin/start/reporting/product-reports)和[销售](https://experienceleague.adobe.com/en/docs/commerce-admin/start/reporting/sales-reports)的报告。<!-- CCSAAS-3085 -->
 
 >[!NOTE]
 >
->[!DNL Adobe Commerce as a Cloud Service]中不可用的报告仅标记为PaaS （[!BADGE 仅PaaS &#x200B;]{type=Informative url="https://experienceleague.adobe.com/zh-hans/docs/commerce/user-guides/product-solutions" tooltip="仅适用于云项目（Adobe管理的PaaS基础架构）和内部部署项目上的Adobe Commerce 。"}）。
+>[!DNL Adobe Commerce as a Cloud Service]中不可用的报告仅标记为PaaS （[!BADGE 仅PaaS ]{type=Informative url="https://experienceleague.adobe.com/en/docs/commerce/user-guides/product-solutions" tooltip="仅适用于云项目（Adobe管理的PaaS基础架构）和内部部署项目上的Adobe Commerce 。"}）。
 
 ### 通过REST API捕获自定义发票金额
 
-发票API现在支持使用扩展属性的[自定义捕获金额](https://experienceleague.adobe.com/zh-hans/docs/commerce-admin/stores-sales/order-management/invoices#custom-capture-amounts)。<!-- ACCS-186, ACCS-197, ACCS-143 -->
+发票API现在支持使用扩展属性的[自定义捕获金额](https://experienceleague.adobe.com/en/docs/commerce-admin/stores-sales/order-management/invoices#custom-capture-amounts)。<!-- ACCS-186, ACCS-197, ACCS-143 -->
 
 >[!NOTE]
 >
@@ -1491,11 +1588,11 @@ mutation {
 
 ### 指向外部配送跟踪器的可点击链接
 
-通过[启用自定义跟踪URL](https://experienceleague.adobe.com/zh-hans/docs/commerce-admin/stores-sales/delivery/shipping-settings#shipment-tracking-urls)，将购物者电子邮件中包含的装运跟踪编号从纯文本转换为可点击链接。 USPS、UPS、FedEx和DHL支持此功能。<!-- See PR #716 in commerce-admin -->
+通过[启用自定义跟踪URL](https://experienceleague.adobe.com/en/docs/commerce-admin/stores-sales/delivery/shipping-settings#shipment-tracking-urls)，将购物者电子邮件中包含的装运跟踪编号从纯文本转换为可点击链接。 USPS、UPS、FedEx和DHL支持此功能。<!-- See PR #716 in commerce-admin -->
 
 ### Google reCAPTCHA企业支持
 
-[!DNL Adobe Commerce as a Cloud Service]店面现在支持[reCAPTCHA Enterprise](https://experienceleague.adobe.com/zh-hans/docs/commerce-admin/systems/security/captcha/security-google-recaptcha-enterprise)。 此功能通过使用自适应风险分析和机器学习准确地区分人类用户和自动化机器人，提供高级机器人保护。 它增强了网站安全性，防止了欺诈性活动，并减少了垃圾邮件和滥用，以保持可信的购物体验。<!-- CCSAAS-4242 -->
+[!DNL Adobe Commerce as a Cloud Service]店面现在支持[reCAPTCHA Enterprise](https://experienceleague.adobe.com/en/docs/commerce-admin/systems/security/captcha/security-google-recaptcha-enterprise)。 此功能通过使用自适应风险分析和机器学习准确地区分人类用户和自动化机器人，提供高级机器人保护。 它增强了网站安全性，防止了欺诈性活动，并减少了垃圾邮件和滥用，以保持可信的购物体验。<!-- CCSAAS-4242 -->
 
 ### 特定于实例的管理员访问权限
 
@@ -1512,7 +1609,7 @@ mutation {
 
 ### 目录价格规则的分层定价
 
-您现在可以使用[目录价格规则](https://experienceleague.adobe.com/zh-hans/docs/commerce-admin/catalog/products/pricing/product-price-tier#enable-tier-pricing-for-catalog-price-rules)将分层定价折扣与目录规则折扣相结合。 此增强功能允许您创建更动态、更有竞争力的定价策略，在奖励批量购买的同时应用促销折扣。 这样可以更灵活地吸引客户、增加订单价值并促进转化。<!-- See PR #708 in commerce-admin -->
+您现在可以使用[目录价格规则](https://experienceleague.adobe.com/en/docs/commerce-admin/catalog/products/pricing/product-price-tier#enable-tier-pricing-for-catalog-price-rules)将分层定价折扣与目录规则折扣相结合。 此增强功能允许您创建更动态、更有竞争力的定价策略，在奖励批量购买的同时应用促销折扣。 这样可以更灵活地吸引客户、增加订单价值并促进转化。<!-- See PR #708 in commerce-admin -->
 
 ### 增强功能和错误修复
 
@@ -1557,6 +1654,6 @@ mutation {
 
 #### 自定义订单属性
 
-* 管理员用户现在可以直接从“管理员”面板的“订单查看”、“编辑”和“创建”屏幕查看和编辑[自定义订单属性](https://experienceleague.adobe.com/zh-hans/docs/commerce-admin/stores-sales/order-management/orders/order-processing#custom-order-attributes)。 此增强功能改进了通过GraphQL创建的自定义订单数据的管理。<!-- CEXT-5044 -->
+* 管理员用户现在可以直接从“管理员”面板的“订单查看”、“编辑”和“创建”屏幕查看和编辑[自定义订单属性](https://experienceleague.adobe.com/en/docs/commerce-admin/stores-sales/order-management/orders/order-processing#custom-order-attributes)。 此增强功能改进了通过GraphQL创建的自定义订单数据的管理。<!-- CEXT-5044 -->
 
 >[!ENDSHADEBOX]
