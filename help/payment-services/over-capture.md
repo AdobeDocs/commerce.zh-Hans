@@ -4,7 +4,16 @@ description: 了解Payment Services扩展的过度捕获要求和配置。
 role: Admin, User
 level: Intermediate
 feature: Payments, Paas
-source-git-commit: d2bcc58f34af50f26d4a4f082e5b3fc30089ab58
+product_v2:
+  - id: eadea719-cf89-469b-a6fd-a236a7138047
+    internal-label: Commerce
+  - id: de2e2e68-c5d7-4efe-be7b-27528698f06b
+    internal-label: Commerce as a Cloud Service
+  - id: cdf0c6dd-1717-4e20-9530-a24eee57088b
+    internal-label: Commerce on Cloud
+  - id: b974b164-8a4e-43b8-a9e2-8e67ec131677
+    internal-label: Commerce on Prem
+source-git-commit: 5b127d6721f1ff8c81faf6224650fe1aa52da01a
 workflow-type: tm+mt
 source-wordcount: '550'
 ht-degree: 0%
@@ -17,7 +26,7 @@ PayPal确定每个商户帐户的过度捕获限制。 在[!DNL Payment Services
 
 >[!NOTE]
 >
->本主题介绍[!DNL Payment Services]扩展中的过度捕获。 对于[!DNL Adobe Commerce as a Cloud Service]，请参阅[自定义捕获量](https://experienceleague.adobe.com/zh-hans/docs/commerce-admin/stores-sales/order-management/invoices#custom-capture-amounts)以了解单独的可用性和启用要求。
+>本主题介绍[!DNL Payment Services]扩展中的过度捕获。 对于[!DNL Adobe Commerce as a Cloud Service]，请参阅[自定义捕获量](https://experienceleague.adobe.com/en/docs/commerce-admin/stores-sales/order-management/invoices#custom-capture-amounts)以了解单独的可用性和启用要求。
 
 ## 先决条件
 
@@ -33,22 +42,22 @@ PayPal确定每个商户帐户的过度捕获限制。 在[!DNL Payment Services
 
 1. 在&#x200B;_管理员_&#x200B;侧边栏上，转到&#x200B;**[!UICONTROL Stores]** > _[!UICONTROL Settings]_>**[!UICONTROL Configuration]**。
 1. 在左侧面板中，展开&#x200B;**[!UICONTROL Sales]**&#x200B;并选择&#x200B;**[!UICONTROL Payment Methods]**。
-1. 使用商店范围选择器选择要配置的网站。
-1. 展开&#x200B;_[!UICONTROL FEATURED ADOBE PAYMENT SOLUTION]_&#x200B;部分。
-1. 在&#x200B;_[!UICONTROL Payment Services]_&#x200B;部分中，展开&#x200B;_[!UICONTROL General Configuration]_&#x200B;部分。
+1. 使用商店范围选择器Select要配置的网站。
+1. 展开&#x200B;_[!UICONTROL FEATURED ADOBE PAYMENT SOLUTION]_部分。
+1. 在&#x200B;_[!UICONTROL Payment Services]_部分中，展开_[!UICONTROL General Configuration]_&#x200B;部分。
 1. 将&#x200B;**[!UICONTROL Over Capture Enabled]**&#x200B;设置为`Yes`。
 1. 单击&#x200B;**[!UICONTROL Save Config]**&#x200B;保存更改。
 1. 导航到&#x200B;**[!UICONTROL System]** > **[!UICONTROL Cache Management]**，然后单击&#x200B;**[!UICONTROL Flush Cache]**&#x200B;以刷新所有无效缓存。
 
 ## 捕获授权付款
 
-在管理员开具发票期间会发生过度捕获。 请求的捕获金额必须在PayPal为你的商家帐户批准的限制之内。 请参阅[为标准开票工作流创建发票](https://experienceleague.adobe.com/zh-hans/docs/commerce-admin/stores-sales/order-management/invoices#create-an-invoice)。
+在管理员开具发票期间会发生过度捕获。 请求的捕获金额必须在PayPal为你的商家帐户批准的限制之内。 请参阅[为标准开票工作流创建发票](https://experienceleague.adobe.com/en/docs/commerce-admin/stores-sales/order-management/invoices#create-an-invoice)。
 
 1. 在&#x200B;_管理员_&#x200B;侧边栏上，转到&#x200B;**[!UICONTROL Sales]** > **[!UICONTROL Orders]**。
 1. 打开具有尚未获取的授权付款的订单。
 1. 单击&#x200B;**[!UICONTROL Invoice]**。
 1. 在自定义捕获量字段中，输入要捕获的总量。 例如，如果授权金额为USD 100，而商定的最终费用为USD 110，请输入`110`，而不是`10`。 请求的金额必须在您的PayPal批准限制之内。
-1. 为通过付款提供商请求付款的发票选择联机捕获。
+1. Select在线捕获发票，以通过付款提供商请求付款。
 1. 查看发票并单击&#x200B;**[!UICONTROL Submit Invoice]**。
 
 ### 使用发票API捕获

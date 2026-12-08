@@ -8,6 +8,12 @@ feature: Payments, Checkout, Paas, Saas
 product_v2:
   - id: eadea719-cf89-469b-a6fd-a236a7138047
     internal-label: Commerce
+  - id: de2e2e68-c5d7-4efe-be7b-27528698f06b
+    internal-label: Commerce as a Cloud Service
+  - id: cdf0c6dd-1717-4e20-9530-a24eee57088b
+    internal-label: Commerce on Cloud
+  - id: b974b164-8a4e-43b8-a9e2-8e67ec131677
+    internal-label: Commerce on Prem
 feature_v2:
   - id: 3dcbfa9e-51f8-569c-a0e4-7f59098f730f
     internal-label: Payments
@@ -23,7 +29,7 @@ role_v2:
 level_v2:
   - id: b5a62a22-46f7-4f0d-b151-3fc640bef588
     internal-label: Intermediate
-source-git-commit: 76e77db86adecdbd3be76040970c0d0899c34cdc
+source-git-commit: 5b127d6721f1ff8c81faf6224650fe1aa52da01a
 workflow-type: tm+mt
 source-wordcount: '1356'
 ht-degree: 0%
@@ -47,7 +53,7 @@ ht-degree: 0%
 
 >[!NOTE]
 >
->付款报表仅显示捕获的订单（付款操作设置为[`Authorize and Capture`](production.md#set-payment-services-as-payment-method)），或[标记为`Invoiced`](https://experienceleague.adobe.com/zh-hans/docs/commerce-admin/stores-sales/order-management/invoices#create-an-invoice)。
+>付款报表仅显示捕获的订单（付款操作设置为[`Authorize and Capture`](production.md#set-payment-services-as-payment-method)），或[标记为`Invoiced`](https://experienceleague.adobe.com/en/docs/commerce-admin/stores-sales/order-management/invoices#create-an-invoice)。
 
 ## 支付数据可视化视图
 
@@ -89,7 +95,7 @@ ht-degree: 0%
 
 付款报表视图在Payment Services的“付款”视图中可用。 它包括有关您商店的付款的所有可用信息。
 
-在&#x200B;_管理员_&#x200B;侧边栏中，转到&#x200B;**[!UICONTROL Sales]** > **[!UICONTROL Payment Services]** > _[!UICONTROL Payouts]_>**[!UICONTROL View Report]**&#x200B;以查看详细的表格式支付报告视图。
+在&#x200B;_管理员_&#x200B;侧边栏中，转到&#x200B;**[!UICONTROL Sales]** > **[!UICONTROL Payment Services]** > _[!UICONTROL Payouts]_>**[!UICONTROL View Report]**以查看详细的表格式支付报告视图。
 
 管理员中的![付款交易记录](assets/payouts-report-new.png){width="800" zoomable="yes"}
 
@@ -103,13 +109,13 @@ ht-degree: 0%
 >
 >此表中显示的数据默认使用`TRANS DATE`按降序排序(`DESC`)。 `TRANS DATE`是事务启动的日期和时间。
 
-### 选择数据源
+### Select数据源
 
 在支付报表视图中，您可以选择要查看其报表结果的数据源 — **[!UICONTROL Live]**&#x200B;或&#x200B;**[!UICONTROL Sandbox]**。
 
 ![数据源选择](assets/datasource.png){width="300" zoomable="yes"}
 
-如果&#x200B;_[!UICONTROL Live]_&#x200B;是选定的数据源，则可以查看生产模式下存储的报表信息。 如果&#x200B;_[!UICONTROL Sandbox]_&#x200B;是选定的数据源，则可以看到在沙盒模式下存储的报表信息。
+如果&#x200B;_[!UICONTROL Live]_是选定的数据源，则可以查看生产模式下存储的报表信息。 如果_[!UICONTROL Sandbox]_&#x200B;是选定的数据源，则可以看到在沙盒模式下存储的报表信息。
 
 数据源选择的工作方式如下所示：
 
@@ -130,14 +136,14 @@ ht-degree: 0%
 
 搜索中返回的行数，或显示在默认的30天事务处理的行数，显示在付款视图网格的上方，与事务日期日历选择器过滤器一起显示。
 
-向左和向右滚动查看每日报表中每个付款交易[&#128279;](#column-descriptions)的信息，包括交易日期、参考ID、发票编号和付款方式详细信息。
+向左和向右滚动查看每日报表中每个付款交易](#column-descriptions)的[信息，包括交易日期、参考ID、发票编号和付款方式详细信息。
 
 #### 自定义事务时间范围
 
 在“支付报表”视图中，您可以通过输入特定日期或从日期选择器中选择日期范围，自定义要查看的支付事务处理的时间范围：
 
 1. 在&#x200B;_管理员_&#x200B;侧边栏上，转到&#x200B;**[!UICONTROL Sales]** > **[!UICONTROL Payment Services]** > _[!UICONTROL Payouts]_>**[!UICONTROL View Report]**。
-1. 单击&#x200B;_[!UICONTROL Transaction dates]_&#x200B;日历选择器筛选器。
+1. 单击&#x200B;_[!UICONTROL Transaction dates]_日历选择器筛选器。
 1. 选择适用的日期范围。
 1. 查看网格中指定日期的付款状态。
 
@@ -175,7 +181,7 @@ ht-degree: 0%
 | [!UICONTROL Code] | 表示贷方(*CR*)或借方(*DR*)的交易代码 |
 | [!UICONTROL Reference ID] | 与此事件相关的原始交易ID |
 | [!UICONTROL Invoice] | 交易的发票ID（每张订单一个） |
-| [!UICONTROL Commerce order] | Commerce订单ID <br> <br>要查看相关的[订单信息](https://experienceleague.adobe.com/zh-hans/docs/commerce-admin/stores-sales/order-management/orders/orders)，请单击ID。 |
+| [!UICONTROL Commerce order] | Commerce订单ID <br> <br>要查看相关的[订单信息](https://experienceleague.adobe.com/en/docs/commerce-admin/stores-sales/order-management/orders/orders)，请单击ID。 |
 | [!UICONTROL Commerce trans] | Commerce交易ID |
 | [!UICONTROL Pay method] | 信用卡类型 — *[!UICONTROL BANK]*、*[!UICONTROL PAYPAL]*、*[!UICONTROL CREDIT_CARD]* — 和相关联的卡提供商（如&#x200B;*Visa*&#x200B;或&#x200B;*MasterCard*） |
 | [!UICONTROL TRANS AMT] | 交易金额 |

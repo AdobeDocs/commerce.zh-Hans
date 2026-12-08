@@ -7,23 +7,26 @@ role: Admin, Leader, User
 feature: Payments, Checkout
 recommendations: noDisplay
 nudge: true
-source-git-commit: d2bcc58f34af50f26d4a4f082e5b3fc30089ab58
+source-git-commit: 57d4cdce5c3daceb540ff184036049512d9c3f58
 workflow-type: tm+mt
-source-wordcount: '121'
+source-wordcount: '127'
 ht-degree: 2%
 ---
 
 # Commerce的[!DNL Payment Services] {#payment-services}
 
 - [指南概述](guide-overview.md)
-- [&#x200B; [!DNL Payment Services]简介](introduction.md)
-- [&#x200B; [!DNL Payment Services]的兼容性](compatibility.md)
+- [ [!DNL Payment Services]简介](introduction.md)
+- [ [!DNL Payment Services]的兼容性](compatibility.md)
 - [发行说明](release-notes.md)
 - 载入[!DNL Payment Services] {#get-started}
   - [载入概述](onboard.md)
   - [安装 [!DNL Payment Services] 扩展](install.md)
   - [连接实例](connect.md)
   - [设置测试沙盒](sandbox.md)
+  - Hyva实施 {#hyva-implementation}
+    - [Hyva主题](hyva-themes.md)
+    - [Hyva签出](hyva-checkout.md)
   - [为生产启用](production.md)
 - 配置[!DNL Payment Services] {#configure}
   - [[!DNL Payment Services]主页](payments-home.md)
@@ -36,7 +39,7 @@ ht-degree: 2%
   - [信用卡保险存储](vaulting.md)
   - [签出 [!DNL Payment Services]](checkout.md)
   - 管理付款 {#manage}
-    - [&#x200B; [!DNL Payment Services]的行项目](line-items.md)
+    - [ [!DNL Payment Services]的行项目](line-items.md)
     - [过度捕获](over-capture.md)
     - [退款](refunds.md)
     - [空洞](voids.md)
@@ -51,4 +54,4 @@ ht-degree: 2%
 - 安全性和合规性 {#security-compliance}
   - [安全性](security.md)
   - [有效保护欺诈行为](fraud-protection.md)
-- [返回到Commerce服务主页](https://experienceleague.adobe.com/zh-hans/docs/commerce/user-guides/home)
+- [返回到Commerce服务主页](https://experienceleague.adobe.com/en/docs/commerce/user-guides/home)

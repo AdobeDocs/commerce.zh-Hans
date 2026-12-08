@@ -6,6 +6,12 @@ exl-id: 47df165f-2145-4e0e-b272-54b8e768cf19
 product_v2:
   - id: eadea719-cf89-469b-a6fd-a236a7138047
     internal-label: Commerce
+  - id: de2e2e68-c5d7-4efe-be7b-27528698f06b
+    internal-label: Commerce as a Cloud Service
+  - id: cdf0c6dd-1717-4e20-9530-a24eee57088b
+    internal-label: Commerce on Cloud
+  - id: b974b164-8a4e-43b8-a9e2-8e67ec131677
+    internal-label: Commerce on Prem
 feature_v2:
   - id: 3dcbfa9e-51f8-569c-a0e4-7f59098f730f
     internal-label: Payments
@@ -22,15 +28,17 @@ role_v2:
     internal-label: Leader
   - id: b69b2659-1057-424e-8fc5-ed9e016dc554
     internal-label: User
-source-git-commit: 76e77db86adecdbd3be76040970c0d0899c34cdc
+source-git-commit: 5b127d6721f1ff8c81faf6224650fe1aa52da01a
 workflow-type: tm+mt
-source-wordcount: '343'
+source-wordcount: '359'
 ht-degree: 0%
 ---
 
 # 在[!DNL Payment Services]中签出
 
 您可以配置Adobe Commerce [!DNL Payment Services]的结账功能，以最适合您的购物者。 [订单自动失效](#order-auto-voided-if-error)和[信用卡保险存储](#credit-card-vaulting)等功能可确保您的购物者获得流畅的用户体验。
+
+如果您的商店使用Hyva Checkout，请参阅[为Hyva Checkout安装 [!DNL Payment Services] ](hyva-checkout.md)以了解兼容性模块要求和设置。
 
 ## 出错时自动撤消的订单
 
@@ -40,7 +48,7 @@ ht-degree: 0%
 
 ![签出时出错](assets/user-checkout-error.png "签出时出错"){width="600" zoomable="yes"}
 
-针对特定[订单](https://experienceleague.adobe.com/zh-hans/docs/commerce-admin/stores-sales/order-management/orders/orders?lang=en)，管理员中还会显示有关已取消订单的评论。
+针对特定[订单](https://experienceleague.adobe.com/en/docs/commerce-admin/stores-sales/order-management/orders/orders?lang=en)，管理员中还会显示有关已取消订单的评论。
 
 ![已取消订单管理员中的订单注释](assets/admin-checkout-error.png "已取消订单管理员中的订单注释"){width="600" zoomable="yes"}
 

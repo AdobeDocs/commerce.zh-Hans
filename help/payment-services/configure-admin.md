@@ -1,13 +1,19 @@
 ---
-title: '[!DNL Payment Services]配置'
+title: 配置[!DNL Payment Services]
 description: 安装后，您可以在商店配置的管理员中配置[!DNL Payment Services]。
 role: Admin, User
 level: Intermediate
 exl-id: e1a3269d-bdf9-4b0f-972f-e8a0ef469503
-feature: Payments, Checkout, Configuration, Paas, Saas
+feature: Payments, Checkout, Configuration
 product_v2:
   - id: eadea719-cf89-469b-a6fd-a236a7138047
     internal-label: Commerce
+  - id: de2e2e68-c5d7-4efe-be7b-27528698f06b
+    internal-label: Commerce as a Cloud Service
+  - id: cdf0c6dd-1717-4e20-9530-a24eee57088b
+    internal-label: Commerce on Cloud
+  - id: b974b164-8a4e-43b8-a9e2-8e67ec131677
+    internal-label: Commerce on Prem
 feature_v2:
   - id: 3dcbfa9e-51f8-569c-a0e4-7f59098f730f
     internal-label: Payments
@@ -27,46 +33,66 @@ role_v2:
 level_v2:
   - id: b5a62a22-46f7-4f0d-b151-3fc640bef588
     internal-label: Intermediate
-source-git-commit: d2bcc58f34af50f26d4a4f082e5b3fc30089ab58
+source-git-commit: 5b127d6721f1ff8c81faf6224650fe1aa52da01a
 workflow-type: tm+mt
-source-wordcount: '3911'
+source-wordcount: '3885'
 ht-degree: 0%
 ---
-# [!DNL Payment Services]配置
+# 配置[!DNL Payment Services]
 
 您可以使用“管理员”中有用的配置选项根据您的需求自定义[!DNL Payment Services]。
 
-当您在管理员中为[!DNL Adobe Commerce]和[!DNL Magento Open Source]配置[!DNL Payment Services]时，这些配置仅适用于&#x200B;_[!UICONTROL General Configuration]_&#x200B;的_[!UICONTROL Method]_&#x200B;字段中设置的环境。 您在配置字段中所做的任何更改与切换&#x200B;_[!UICONTROL Method]_&#x200B;选项无关 — 如果切换方法，您的选择不会重置。
+当您在管理员中为[!DNL Adobe Commerce]和[!DNL Magento Open Source]配置[!DNL Payment Services]时，这些配置将应用于&#x200B;_[!UICONTROL General Configuration]_的_[!UICONTROL Method]_&#x200B;字段中的环境集。 您在配置字段中所做的任何更改与切换&#x200B;_[!UICONTROL Method]_选项无关 — 如果切换方法，您的选择不会重置。
 
-如果您运行具有&#x200B;**多个网站** （和商店视图）的单个Commerce实例，则对于某些网站，您可能需要&#x200B;**其他PayPal商家帐户**。 [!DNL Payment Services]允许您在实例设置并加入&#x200B;**全局**（默认）范围后，在管理员中完成&#x200B;**网站范围**&#x200B;的PayPal加入。 请参阅[为网站连接其他PayPal帐户](connect-website-account.md)以了解先决条件和载入网站范围内的PayPal帐户的完整步骤。
+如果您运行单个Commerce实例，该实例具有多个网站（以及商店视图），则对于某些网站，您可能需要其他PayPal商家帐户。 在设置实例并将其载入全局（默认）范围后，[!DNL Payment Services]支持在管理员中载入网站范围内的PayPal。 请参阅[为网站连接其他PayPal帐户](connect-website-account.md)以了解先决条件和载入网站范围内的PayPal帐户的完整步骤。
+
+对于使用Hyva的商店，请参阅[Hyva主题](hyva-themes.md#configure-payment-methods)和[Hyva签出](hyva-checkout.md#configure-payment-methods)配置说明和限制。
 
 ## 常规配置
 
-您可以为存储区和&#x200B;_[!UICONTROL Merchant Location]_&#x200B;启用[!DNL Payment Services]，并在&#x200B;_[!UICONTROL General Configuration]_&#x200B;分区中启用沙盒测试或实时付款。
+在&#x200B;_[!UICONTROL General Configuration]_部分中，配置商家所在国家/地区，启用Payment Services，然后选择沙盒测试或生产付款。
 
 1. 在&#x200B;_管理员_&#x200B;侧边栏上，转到&#x200B;**[!UICONTROL Stores]** > _[!UICONTROL Settings]_>**[!UICONTROL Configuration]**。
+
 1. 在左侧面板中，展开&#x200B;**[!UICONTROL Sales]**&#x200B;并选择&#x200B;**[!UICONTROL Payment Methods]**。
-1. 在&#x200B;_[!UICONTROL Merchant Location]_&#x200B;中设置&#x200B;_[!UICONTROL Merchant Country]_&#x200B;字段。 如果未指定&#x200B;_[!UICONTROL Merchant Country]_，则使用常规配置中的&#x200B;_[!UICONTROL Default Country]_。
-1. 展开&#x200B;_[!UICONTROL FEATURED ADOBE PAYMENT SOLUTION]_&#x200B;部分以访问&#x200B;_[!UICONTROL [!DNL Payment Services]]_&#x200B;部分。
-1. 在&#x200B;_[!UICONTROL [!DNL Payment Services]]_&#x200B;部分中，展开&#x200B;_[!UICONTROL General Configuration]_&#x200B;部分。
-1. 对于&#x200B;**启用**，将其设置为`Yes`以启用存储区的[!DNL Payment Services]。
+
+1. 在&#x200B;_[!UICONTROL Merchant Location]_中设置_[!UICONTROL Merchant Country]_&#x200B;字段。 如果未指定&#x200B;_[!UICONTROL Merchant Country]_，则使用常规配置中的_[!UICONTROL Default Country]_。
+
+1. 要访问&#x200B;_[!UICONTROL Payment Services]_部分，请展开_[!UICONTROL FEATURED ADOBE PAYMENT SOLUTION]_&#x200B;部分。
+
+1. 在&#x200B;_[!UICONTROL Payment Services]_部分中，展开_[!UICONTROL General Configuration]_&#x200B;部分。
+
+1. 要为您的存储启用[!DNL Payment Services]，请将&#x200B;**启用**&#x200B;设置为`Yes`。
+
 1. 对于&#x200B;**方法**，如果您仍在为存储测试[!DNL Payment Services]，请将其设置为`Sandbox`；或者，如果您准备好启用实时付款，请将其设置为`Production`。
-1. 在设置[Commerce服务连接器](../landing/saas.md){target=_blank}并首次访问[!DNL Payment Services]仪表板后，**[!UICONTROL Payment Services Sandbox ID]**&#x200B;和&#x200B;**[!UICONTROL Payment Services Production ID]**&#x200B;值将自动填充。 这样做以完成沙盒和/或生产环境的入门培训。 这些值将您的SaaS ID关联到[!DNL Payment Services]。
+
+1. 验证[!UICONTROL Payment Services Sandbox ID]和[!UICONTROL Payment Services Production ID]字段是否包含值。
+
+   在您设置[Commerce Services Connector](../landing/saas.md){target=_blank}并首次打开[!DNL Payment Services]仪表板后，[!DNL Payment Services]会自动填充这些字段。 这些ID将您的Commerce服务数据空间链接到[!DNL Payment Services]。
 
    >[!WARNING]
    >
    > 如果您需要在Commerce Services Connector中更改数据空间ID，则需要重置[!DNL Payment Services] ID。 单击&#x200B;**重置付款服务ID**&#x200B;以重置沙盒ID。 如果重置[!DNL Payment Services]沙盒ID，则必须重新载入。
 
-1. 首次访问[!DNL Payment Services]仪表板后，PayPal会自动提供您的&#x200B;**[!UICONTROL PayPal Merchant ID]**&#x200B;和&#x200B;**[!UICONTROL PayPal Merchant Status]**&#x200B;值。
-1. 对于&#x200B;**Soft Descriptor**（自定义值，显示在客户交易银行对帐单上，以便在商店/品牌/目录之间进行描述），请在文本字段中添加自定义文本（最多22个字符），替换`Soft descriptor`或现有值。
-1. 对于使用[!DNL Payment Services] 2.17.0或更高版本的合格商家，将&#x200B;**[!UICONTROL Over Capture Enabled]**&#x200B;设置为`Yes`以启用[过度捕获](over-capture.md)。 需要PayPal过度捕获协议，并且付款方法的&#x200B;**[!UICONTROL Payment Action]**&#x200B;必须设置为`Authorize`。
-1. 单击&#x200B;**[!UICONTROL Save Config]**&#x200B;保存更改。
-1. 导航到&#x200B;**[!UICONTROL System]** > **[!UICONTROL Cache Management]**，然后单击&#x200B;**[!UICONTROL Flush Cache]**&#x200B;以刷新所有无效缓存。
+1. 验证[!UICONTROL PayPal Merchant ID]和[!UICONTROL PayPal Merchant Status]字段是否包含值。
+
+   当您首次打开[!DNL Payment Services]仪表板时，PayPal会自动提供这些值。
+
+1. 在&#x200B;**[!UICONTROL Soft Descriptor]**&#x200B;中，输入自定义文本（最多22个字符），替换`Soft descriptor`或现有值。
+
+   此文本显示在客户银行对帐单上，以帮助将交易与不同的商店、品牌或目录区分开来。
+
+1. 如果您是使用[!DNL Payment Services] 2.17.0或更高版本的合格商家，请将&#x200B;**[!UICONTROL Over Capture Enabled]**&#x200B;设置为`Yes`以启用[过度捕获](over-capture.md)。
+
+   此选项需要付款方式的PayPal过度捕获协议和[!UICONTROL Payment Action]值`Authorize`。
+
+1. 单击&#x200B;**[!UICONTROL Save Config]**。
+1. 转到&#x200B;**[!UICONTROL System]** > **[!UICONTROL Cache Management]**&#x200B;并单击&#x200B;**[!UICONTROL Flush Cache]**&#x200B;以刷新所有无效缓存。
 
 ### 配置选项
 
 | 字段 | 范围 | 描述 |
-|---|---|---|
+| --- | --- | --- |
 | [!UICONTROL Enable] | 网站 | 为您的网站启用或禁用[!DNL Payment Services]。 选项： `[!UICONTROL Yes]` / `[!UICONTROL No]` |
 | [!UICONTROL Over Capture Enabled] | 网站 | 为具有PayPal过度捕获协议的合格商家启用或禁用[过度捕获](over-capture.md)。 需要[!DNL Payment Services] 2.17.0或更高版本以及`Authorize`的付款操作。 选项： `[!UICONTROL Yes]` / `[!UICONTROL No]`。 默认值： `[!UICONTROL No]`。 |
 | [!UICONTROL Method] | 商店视图 | 为存储设置方法或环境。 选项： [!UICONTROL Sandbox] / [!UICONTROL Production] |
@@ -80,7 +106,7 @@ ht-degree: 0%
 
 如果您运行具有&#x200B;**多个网站** （和商店视图）的单个Commerce实例，则对于某些网站，您可能需要&#x200B;**其他PayPal商家帐户**。 [!DNL Payment Services]允许您在实例设置并加入&#x200B;**全局**（默认）范围后，在管理员中完成&#x200B;**网站范围**&#x200B;的PayPal加入。
 
-在早期版本中，网站级别的PayPal帐户映射通常要求您[联系支持人员](https://experienceleague.adobe.com/zh-hans/docs/support-resources/adobe-support-tools-guide/adobe-commerce-support/adobe-commerce-help-center-user-guide#support-case)或您的Adobe代表。 满足以下先决条件时，请使用&#x200B;**[!UICONTROL Connect different account]**&#x200B;操作。
+在早期版本中，网站级别的PayPal帐户映射通常要求您[联系支持人员](https://experienceleague.adobe.com/en/docs/support-resources/adobe-support-tools-guide/adobe-commerce-support/adobe-commerce-help-center-user-guide#support-case)或您的Adobe代表。 满足以下先决条件时，请使用&#x200B;**[!UICONTROL Connect different account]**&#x200B;操作。
 
 ### 先决条件（全局范围）
 
@@ -92,20 +118,20 @@ ht-degree: 0%
 
 1. 已在[常规配置](#general-configuration)中填充&#x200B;**[!UICONTROL Payment Services Sandbox ID]**&#x200B;和&#x200B;**[!UICONTROL Payment Services Production ID]**。
 
-1. **全局** PayPal商家帐户已&#x200B;**连接**，您已为该默认范围&#x200B;**完成PayPal载入**（已为[常规配置](#general-configuration)中所述的全局范围填充&#x200B;**[!UICONTROL PayPal Merchant ID]**&#x200B;和相关字段）。
+1. 已连接全局PayPal商家帐户，并且您已完成该默认范围的PayPal载入（已为[常规配置](#general-configuration)中所述的全局范围填充&#x200B;**[!UICONTROL PayPal Merchant ID]**&#x200B;和相关字段）。
 
-   如果全局载入未完成，请将配置范围切换到&#x200B;**[!UICONTROL Website]**，在&#x200B;**[!UICONTROL Payment Methods]**&#x200B;中打开&#x200B;**[!UICONTROL Payment Services]**，且&#x200B;**[!UICONTROL Connect different account]**&#x200B;按钮为&#x200B;**已禁用**；先完成连接器设置和&#x200B;**全局** PayPal载入。
+   如果全局载入不完整，则在[!UICONTROL Website]范围的[!UICONTROL Payment Methods] > [!UICONTROL Payment Services]中禁用了[!UICONTROL Connect different account]按钮。 在连接其他帐户之前，完成全球（默认）范围内的Commerce服务连接器设置和PayPal载入。
 
 ## [!UICONTROL Credit Card Fields]
 
 [!UICONTROL Credit Card Fields]付款选项为信用卡或借记卡付款方式提供简单安全的结帐。
 
-有关详细信息，请参阅[付款选项](payments-options.md#paypal-payment-buttons)。
+有关详细信息，请参阅[付款选项](payments-options.md#credit-card-fields)。
 
 1. 在&#x200B;_管理员_&#x200B;侧边栏上，转到&#x200B;**[!UICONTROL Stores]** > _[!UICONTROL Settings]_>**[!UICONTROL Configuration]**。
 1. 在左侧面板中，展开&#x200B;**[!UICONTROL Sales]**&#x200B;并选择&#x200B;**[!UICONTROL Payment Methods]**。
-1. 展开&#x200B;_[!UICONTROL FEATURED ADOBE PAYMENT SOLUTION]_&#x200B;部分。
-1. 在&#x200B;_[!UICONTROL Payment Services]_&#x200B;部分中，展开&#x200B;_[!UICONTROL Credit Card Fields]_&#x200B;部分。
+1. 展开&#x200B;_[!UICONTROL FEATURED ADOBE PAYMENT SOLUTION]_部分。
+1. 在&#x200B;_[!UICONTROL Payment Services]_部分中，展开_[!UICONTROL Credit Card Fields]_&#x200B;部分。
 1. 对于&#x200B;**[!UICONTROL Title]**，输入文本（如果需要）以更改结帐期间显示的付款方式名称。
 1. 要[设置付款操作](production.md#set-payment-services-as-payment-method)，请选择&#x200B;**[!UICONTROL Authorize]**&#x200B;或&#x200B;**授权并捕获**。
 1. 要在结账页面上区分付款方法的优先级，请在&#x200B;**[!UICONTROL Sort order]**&#x200B;字段中提供`Numeric Only`值。
@@ -122,7 +148,7 @@ ht-degree: 0%
 | 字段 | 范围 | 描述 |
 |---|---|---|
 | [!UICONTROL Title] | 商店视图 | 在结帐期间，添加要作为此付款选项的标题显示在“付款方式”视图中的文本。 选项： [!UICONTROL text field] |
-| [!UICONTROL Payment Action] | 网站 | 指定付款方式的[付款操作](https://experienceleague.adobe.com/zh-hans/docs/commerce-admin/config/sales/payment-methods/payment-methods)。 选项： [!UICONTROL Authorize] / [!UICONTROL Authorize and Capture] |
+| [!UICONTROL Payment Action] | 网站 | 指定付款方式的[付款操作](https://experienceleague.adobe.com/en/docs/commerce-admin/config/sales/payment-methods/payment-methods)。 选项： [!UICONTROL Authorize] / [!UICONTROL Authorize and Capture] |
 | [!UICONTROL Sort order] | 商店视图 | 结账页面上指定支付方式的排序顺序。 `Numeric Only`值 |
 | [!UICONTROL Show on checkout page] | 网站 | 启用或禁用结账页面上的信用卡字段。 选项： [!UICONTROL Yes] / [!UICONTROL No] |
 | [!UICONTROL Vault enabled] | 商店视图 | 启用或禁用[信用卡保险存储](vaulting.md)。 选项： [!UICONTROL Yes] / [!UICONTROL No] |
@@ -132,14 +158,14 @@ ht-degree: 0%
 
 ## [!UICONTROL Fastlane]
 
-[[!DNL Fastlane by PayPal]](https://www.paypal.com/us/cshelp/article/what-is-fastlane-by-paypal-help1096)是一种快速而简便的联机安全付款方式。 在&#x200B;**来宾结帐**&#x200B;期间，您可以安全地存储您的卡和运送详细信息，以便将来更快地进行购买。
+[[!DNL Fastlane by PayPal]](https://www.paypal.com/us/cshelp/article/what-is-fastlane-by-paypal-help1096)允许客户在访客结帐期间保存其卡和送货详细信息，以便将来更快购买。
 
 有关详细信息，请参阅[付款选项](payments-options.md#fastlane-button)。
 
 1. 在&#x200B;_管理员_&#x200B;侧边栏上，转到&#x200B;**[!UICONTROL Stores]** > _[!UICONTROL Settings]_>**[!UICONTROL Configuration]**。
 1. 在左侧面板中，展开&#x200B;**[!UICONTROL Sales]**&#x200B;并选择&#x200B;**[!UICONTROL Payment Methods]**。
-1. 展开&#x200B;_[!UICONTROL FEATURED ADOBE PAYMENT SOLUTION]_&#x200B;部分。
-1. 在&#x200B;_[!UICONTROL Payment Services]_&#x200B;部分中，展开&#x200B;_[!UICONTROL Fastlane]_&#x200B;部分。
+1. 展开&#x200B;_[!UICONTROL FEATURED ADOBE PAYMENT SOLUTION]_部分。
+1. 在&#x200B;_[!UICONTROL Payment Services]_部分中，展开_[!UICONTROL Fastlane]_&#x200B;部分。
 1. 要启用它，请为&#x200B;**[!UICONTROL Enable Fastlane]**&#x200B;选择`Yes` （`No`禁用它）。
 
    >[!NOTE]
@@ -163,8 +189,8 @@ ht-degree: 0%
 |---|---|---|
 | [!UICONTROL Enable Fastlane] | 商店视图 | 在签出页面上启用或禁用[!DNL Fastlane]。 选项： `[!UICONTROL Yes]` / `[!UICONTROL No]` |
 | [!UICONTROL Title] | 商店视图 | 在结帐期间，添加要作为此付款选项的标题显示在“付款方式”视图中的文本。 默认值为`Credit Card (via Fastlane)`。 选项： [!UICONTROL text field] |
-| [!UICONTROL Payment Action] | 网站 | 指定付款方式的[付款操作](https://experienceleague.adobe.com/zh-hans/docs/commerce-admin/config/sales/payment-methods/payment-methods)。 选项： [!UICONTROL Authorize] / [!UICONTROL Authorize and Capture] |
-| [!UICONTROL 3D Secure authentication] | 商店视图 | 启用或禁用Fastlane[&#128279;](security.md#3ds)的3D安全身份验证。 选项： [!UICONTROL Always] / [!UICONTROL When Required] / [!UICONTROL Off] |
+| [!UICONTROL Payment Action] | 网站 | 指定付款方式的[付款操作](https://experienceleague.adobe.com/en/docs/commerce-admin/config/sales/payment-methods/payment-methods)。 选项： [!UICONTROL Authorize] / [!UICONTROL Authorize and Capture] |
+| [!UICONTROL 3D Secure authentication] | 商店视图 | 启用或禁用Fastlane](security.md#3ds)的[3D安全身份验证。 选项： [!UICONTROL Always] / [!UICONTROL When Required] / [!UICONTROL Off] |
 | [!UICONTROL Sort order] | 商店视图 | 结账页面上指定付款方式的排序顺序。 `Numeric Only`值 |
 | [!UICONTROL Enable messaging] | 商店视图 | 指定在Adobe Commerce中签出期间是否启用[!UICONTROL Fastlane]品牌。 选项： `[!UICONTROL Yes]` / `[!UICONTROL No]` |
 
@@ -176,8 +202,8 @@ ht-degree: 0%
 >
 >不符合辅助功能准则的样式将还原为默认设置。
 
-1. 在&#x200B;_[!UICONTROL Payment Services]_&#x200B;部分中，导航到&#x200B;_[!UICONTROL Fastlane]_&#x200B;部分。
-1. 展开&#x200B;_[!UICONTROL Advanced Style Settings (optional)]_&#x200B;部分。
+1. 在&#x200B;_[!UICONTROL Payment Services]_部分中，导航到_[!UICONTROL Fastlane]_&#x200B;部分。
+1. 展开&#x200B;_[!UICONTROL Advanced Style Settings (optional)]_部分。
 1. 根据需要修改设置。
 1. 单击&#x200B;**[!UICONTROL Save Config]**&#x200B;保存更改。
 
@@ -212,18 +238,18 @@ ht-degree: 0%
 
 ## [!UICONTROL Apple Pay]
 
-借助[!DNL Apple Pay]，商家可以提供安全、快速且无缝的结账体验 — 每个商家帐户最多可支持99个域。 在&#x200B;**Safari**（macOS和iOS）中，“[!DNL Apple Pay]”按钮会在结帐（快速）开始和最终结帐页面上自动填充客户设备中的付款、联系人和送货信息。 在&#x200B;**Chrome、Firefox或Microsoft Edge**&#x200B;中，[!DNL Apple Pay]在&#x200B;**快速结帐**&#x200B;期间以及&#x200B;**最终结帐步骤**&#x200B;均可用；在桌面上，二维码和&#x200B;**iPhone**（iOS 18或更高版本）允许购物者在Apple工资表中完成付款。 确保在要快速签出的位置启用&#x200B;**[!UICONTROL Show Apple Pay on product detail page]**&#x200B;或其他投放位置。
+借助[!DNL Apple Pay]，商家可以提供安全、快速且无缝的结账体验 — 每个商家帐户最多可支持99个域。 在&#x200B;**Safari**（macOS和iOS）中，“[!DNL Apple Pay]”按钮会在结帐（快速）开始和最终结帐页面上自动填充客户设备中的付款、联系人和送货信息。 在&#x200B;**Chrome、Firefox或Microsoft Edge**&#x200B;中，[!DNL Apple Pay]在&#x200B;**快速签出**&#x200B;和&#x200B;**最终签出步骤**&#x200B;期间可用。 在桌面上，二维码和&#x200B;**iPhone**（iOS 18或更高版本）允许购物者在Apple支付表中完成支付。 确保在要快速签出的位置启用&#x200B;**[!UICONTROL Show Apple Pay on product detail page]**&#x200B;或其他投放位置。
 
 >[!IMPORTANT]
 >
-> Apple拒绝来自未验证域的付款。 商家必须验证使用Apple Pay按钮的任何域。 国家限制适用。 有关域验证要求的更多信息，请参阅[Apple Pay文档](https://developer.apple.com/documentation/apple_pay_on_the_web)。
+> Apple拒绝来自未验证域的付款。 商家必须验证使用Apple Pay按钮的任何域。 国家限制适用。 有关域验证要求的更多信息，请参阅[Apple Pay文档](https://developer.apple.com/documentation/applepayontheweb/)。
 
 有关详细信息，请参阅[付款选项](payments-options.md#apple-pay-button)。
 
 1. 在&#x200B;_管理员_&#x200B;侧边栏上，转到&#x200B;**[!UICONTROL Stores]** > _[!UICONTROL Settings]_>**[!UICONTROL Configuration]**。
 1. 在左侧面板中，展开&#x200B;**[!UICONTROL Sales]**&#x200B;并选择&#x200B;**[!UICONTROL Payment Methods]**。
-1. 展开&#x200B;_[!UICONTROL FEATURED ADOBE PAYMENT SOLUTION]_&#x200B;部分。
-1. 在&#x200B;_[!UICONTROL [!DNL Payment Services]]_&#x200B;部分中，展开&#x200B;_[!UICONTROL Apple Pay]_&#x200B;部分。
+1. 展开&#x200B;_[!UICONTROL FEATURED ADOBE PAYMENT SOLUTION]_部分。
+1. 在&#x200B;_[!UICONTROL Payment Services]_部分中，展开_[!UICONTROL Apple Pay]_&#x200B;部分。
 1. 对于&#x200B;**[!UICONTROL Title]**，输入文本（如果需要）以更改结帐期间显示的付款方式名称。
 1. 要[设置付款操作](production.md#set-payment-services-as-payment-method)，请选择&#x200B;**[!UICONTROL Authorize]**&#x200B;或&#x200B;**[!UICONTROL Authorize and Capture]**。
 1. 根据需要选择以下选项中的`Yes`，指定在Adobe Commerce中启用[!DNL Apple Pay]选项的位置：
@@ -241,7 +267,7 @@ ht-degree: 0%
 | 字段 | 范围 | 描述 |
 |---|---|---|
 | [!UICONTROL Title] | 商店视图 | 在结帐期间，添加要作为此付款选项的标题显示在“付款方式”视图中的文本。 选项： [!UICONTROL text field] |
-| [!UICONTROL Payment Action] | 网站 | 指定付款方式的[付款操作](https://experienceleague.adobe.com/zh-hans/docs/commerce-admin/config/sales/payment-methods/payment-methods)。 选项： [!UICONTROL Authorize] / [!UICONTROL Authorize and Capture] |
+| [!UICONTROL Payment Action] | 网站 | 指定付款方式的[付款操作](https://experienceleague.adobe.com/en/docs/commerce-admin/config/sales/payment-methods/payment-methods)。 选项： [!UICONTROL Authorize] / [!UICONTROL Authorize and Capture] |
 | [!UICONTROL Show Apple Pay on checkout page] | 网站 | 在签出页面上启用或禁用[!DNL Apple Pay]。 选项： `[!UICONTROL Yes]` / `[!UICONTROL No]` |
 | [!UICONTROL Show Apple Pay at start of checkout] | 商店视图 | 在结帐流程开始时启用或禁用[!DNL Apple Pay]。 选项： `[!UICONTROL Yes]` / `[!UICONTROL No]` |
 | [!UICONTROL Sort order] | 商店视图 | 结账页面上指定付款方式的排序顺序。 `Numeric Only`值 |
@@ -258,8 +284,8 @@ ht-degree: 0%
 
 1. 在&#x200B;_管理员_&#x200B;侧边栏上，转到&#x200B;**[!UICONTROL Stores]** > _[!UICONTROL Settings]_>**[!UICONTROL Configuration]**。
 1. 在左侧面板中，展开&#x200B;**[!UICONTROL Sales]**&#x200B;并选择&#x200B;**[!UICONTROL Payment Methods]**。
-1. 展开&#x200B;_[!UICONTROL FEATURED ADOBE PAYMENT SOLUTION]_&#x200B;部分。
-1. 在&#x200B;_[!UICONTROL [!DNL Payment Services]]_&#x200B;部分中，展开&#x200B;_[!UICONTROL Google Pay]_&#x200B;部分。
+1. 展开&#x200B;_[!UICONTROL FEATURED ADOBE PAYMENT SOLUTION]_部分。
+1. 在&#x200B;_[!UICONTROL Payment Services]_部分中，展开_[!UICONTROL Google Pay]_&#x200B;部分。
 1. （可选）通过在&#x200B;**[!UICONTROL Title]**&#x200B;字段中输入新名称来更改结账期间显示的付款方法的名称。
 1. [通过选择&#x200B;**[!UICONTROL Authorize]**&#x200B;或&#x200B;**[!UICONTROL Authorize and Capture]**&#x200B;设置付款操作](production.md#set-payment-services-as-payment-method)。
 1. 根据需要选择以下选项中的`Yes`，指定在Adobe Commerce中启用[!DNL Google Pay]选项的位置：
@@ -271,7 +297,7 @@ ht-degree: 0%
 1. 若要选择购物者在Google支付表之后是否看到单独的&#x200B;**Google支付审核**&#x200B;页面，请将&#x200B;**[!UICONTROL Skip Review]**&#x200B;设置为`Yes`或`No`。 当设置为`Yes`时，受支持的快速流程会在Google工资单&#x200B;**（客户端送货回调）中显示**&#x200B;送货方法，并且无需额外的审核步骤即可完成。 当设置为`No`时，购物者可以在付款前在审核页面上确认运费和总计。
 1. 要启用&#x200B;**[!UICONTROL 3D Secure authentication]** （`Off`默认为），请选择`Always`或`When required`。
 1. 要启用调试模式，请为&#x200B;**[!UICONTROL Debug Mode]**&#x200B;选择`Yes` （`No`禁用它）。
-1. 根据需要选择&#x200B;**[!UICONTROL Button Color]**、**[!UICONTROL Button Type]**&#x200B;和&#x200B;**[!UICONTROL Button Style]**，配置&#x200B;_[!UICONTROL Google Pay]_&#x200B;按钮的外观。
+1. 根据需要选择&#x200B;**[!UICONTROL Button Color]**、**[!UICONTROL Button Type]**&#x200B;和&#x200B;**[!UICONTROL Button Style]**，配置&#x200B;_[!UICONTROL Google Pay]_按钮的外观。
 1. 要设置高度，请使用&#x200B;**[!UICONTROL Button Style]**&#x200B;中定义的高度默认值。
 1. 要保存更改，请单击&#x200B;**[!UICONTROL Save Config]** 。
 1. 导航到&#x200B;**[!UICONTROL System]** > **[!UICONTROL Cache Management]**，然后单击&#x200B;**[!UICONTROL Flush Cache]**&#x200B;以刷新所有无效缓存。
@@ -281,7 +307,7 @@ ht-degree: 0%
 | 字段 | 范围 | 描述 |
 |---|---|---|
 | [!UICONTROL Title] | 商店视图 | 指定在结帐期间在“付款方式”视图中为此付款选项显示的文本标签。 选项： `[!UICONTROL text field]` |
-| [!UICONTROL Payment Action] | 网站 | 指定付款方式的[付款操作](https://experienceleague.adobe.com/zh-hans/docs/commerce-admin/config/sales/payment-methods/payment-methods)。 选项： `[!UICONTROL Authorize]` / `[!UICONTROL Authorize and Capture]` |
+| [!UICONTROL Payment Action] | 网站 | 指定付款方式的[付款操作](https://experienceleague.adobe.com/en/docs/commerce-admin/config/sales/payment-methods/payment-methods)。 选项： `[!UICONTROL Authorize]` / `[!UICONTROL Authorize and Capture]` |
 | [!UICONTROL Show Google Pay on checkout page] | 网站 | 在签出页面上启用或禁用[!DNL Google Pay]。 选项： `[!UICONTROL Yes]` / `[!UICONTROL No]` |
 | [!UICONTROL Show Google Pay at start of checkout] | 商店视图 | 在结帐流程开始时启用或禁用[!DNL Google Pay]。 选项： `[!UICONTROL Yes]` / `[!UICONTROL No]` |
 | [!UICONTROL Sort order] | 商店视图 | 结账页面上指定付款方式的排序顺序。 `Numeric Only`值 |
@@ -306,13 +332,13 @@ ht-degree: 0%
 
 您可以在管理员中启用和配置PayPal付款按钮付款选项：
 
-在[!DNL Payment Services] 2.17.0或更高版本中，**[!UICONTROL Skip Review]**&#x200B;控制购物者离开PayPal支付模式后，PayPal Express结帐是否包含商家审核页面。 此审核页面独立于PayPal支付模式。 有关详细信息，请参阅[PayPal Express审核页面](payments-options.md#paypal-express-review-page)。
+在[!DNL Payment Services] 2.17.0或更高版本中，**[!UICONTROL Skip Review]**&#x200B;控制PayPal Express结帐在购物者离开PayPal付款模式后是否包含商家审核页面。 此审核页面独立于PayPal支付模式。 有关详细信息，请参阅[PayPal Express审核页面](payments-options.md#paypal-express-review-page)。
 
 1. 在&#x200B;_管理员_&#x200B;侧边栏上，转到&#x200B;**[!UICONTROL Stores]** > _[!UICONTROL Settings]_>**[!UICONTROL Configuration]**。
 1. 在左侧面板中，展开&#x200B;**[!UICONTROL Sales]**&#x200B;并选择&#x200B;**[!UICONTROL Payment Methods]**。
-1. 展开&#x200B;_[!UICONTROL FEATURED ADOBE PAYMENT SOLUTION]_&#x200B;部分。
-1. 在&#x200B;_[!UICONTROL Payment Services]_&#x200B;部分中，展开&#x200B;_[!UICONTROL PayPal payment buttons]_&#x200B;部分。
-1. 若要更改结账期间显示的付款方式名称，请编辑&#x200B;_[!UICONTROL Title]_&#x200B;字段。
+1. 展开&#x200B;_[!UICONTROL FEATURED ADOBE PAYMENT SOLUTION]_部分。
+1. 在&#x200B;_[!UICONTROL Payment Services]_部分中，展开_[!UICONTROL PayPal payment buttons]_&#x200B;部分。
+1. 若要更改结账期间显示的付款方式名称，请编辑&#x200B;_[!UICONTROL Title]_字段。
 1. 要[设置付款操作](production.md#set-payment-services-as-payment-method)，请选择&#x200B;**[!UICONTROL Authorize]**&#x200B;或&#x200B;**[!UICONTROL Authorize and Capture]**。
 1. 对于PayPal Express结帐，将&#x200B;**[!UICONTROL Skip Review]**&#x200B;设置为`No`以在购物者下订单之前显示商家审核页面，或设置`Yes`跳过该页面。
 1. 要在结账页面上区分付款方法的优先级，请在&#x200B;**[!UICONTROL Sort order]**&#x200B;字段中提供`Numeric Only`值。
@@ -338,7 +364,7 @@ ht-degree: 0%
 | 字段 | 范围 | 描述 |
 |---|---|---|
 | [!UICONTROL Title] | 商店视图 | 在结帐期间，在“付款方式”视图中添加要作为此付款选项的标题显示的文本。 选项：文本字段 |
-| [!UICONTROL Payment Action] | 网站 | 指定付款方式的[付款操作](https://experienceleague.adobe.com/zh-hans/docs/commerce-admin/config/sales/payment-methods/payment-methods#payment-actions){target="_blank"}。 选项： [!UICONTROL Authorize] / [!UICONTROL Authorize and Capture] |
+| [!UICONTROL Payment Action] | 网站 | 指定付款方式的[付款操作](https://experienceleague.adobe.com/en/docs/commerce-admin/config/sales/payment-methods/payment-methods#payment-actions){target="_blank"}。 选项： [!UICONTROL Authorize] / [!UICONTROL Authorize and Capture] |
 | [!UICONTROL Skip Review] | 商店视图 | 在[!DNL Payment Services] 2.17.0或更高版本中，控制PayPal Express签出的商家审核页面。 设置为`[!UICONTROL No]`以在PayPal付款模式之后显示页面，或设置为`[!UICONTROL Yes]`以跳过该页面。 选项： `[!UICONTROL Yes]` / `[!UICONTROL No]`。 默认值： `[!UICONTROL Yes]`。 |
 | [!UICONTROL Display Pay Later Message] | 网站 | 在购物车、产品页面、迷你购物车和结帐流程中启用或禁用PayPal Pay Later消息。 选项： `[!UICONTROL Yes]` / `[!UICONTROL No]` |
 | [!UICONTROL Configure Messaging] | 商店视图 | 修改PayPal Pay Later消息传递样式。 选项： `[!UICONTROL Product page]` / `[!UICONTROL Cart]` |
@@ -361,8 +387,8 @@ ht-degree: 0%
 
 1. 在&#x200B;_管理员_&#x200B;侧边栏上，转到&#x200B;**[!UICONTROL Stores]** > _[!UICONTROL Settings]_>**[!UICONTROL Configuration]**。
 1. 在左侧面板中，展开&#x200B;**[!UICONTROL Sales]**&#x200B;并选择&#x200B;**[!UICONTROL Payment Methods]**。
-1. 展开&#x200B;_[!UICONTROL FEATURED ADOBE PAYMENT SOLUTION]_&#x200B;部分。
-1. 在&#x200B;_[!UICONTROL Payment Services]_&#x200B;部分中，展开&#x200B;_[!UICONTROL Local Payment Methods]_&#x200B;部分。
+1. 展开&#x200B;_[!UICONTROL FEATURED ADOBE PAYMENT SOLUTION]_部分。
+1. 在&#x200B;_[!UICONTROL Payment Services]_部分中，展开_[!UICONTROL Local Payment Methods]_&#x200B;部分。
 1. 对于&#x200B;**[!UICONTROL Active]**，选择`Yes`以启用LPM，或选择`No`以禁用它们。
 1. 对于&#x200B;**[!UICONTROL Title]**，输入在结帐期间显示为付款方式名称的文本。 此标题也会显示在销售订单网格中。
 1. 对于&#x200B;**[!UICONTROL Allowed Payment Methods]**，请选择要提供的付款方式。 可用方法取决于买方的账单地址和网站的基本货币。
@@ -376,7 +402,7 @@ ht-degree: 0%
 |---|---|---|
 | [!UICONTROL Active] | 网站 | 启用或禁用本地付款方法。 选项： `[!UICONTROL Yes]` / `[!UICONTROL No]` |
 | [!UICONTROL Title] | 商店视图 | 在结帐期间和销售订单网格中显示的付款方式名称。 选项： [!UICONTROL text field] |
-| [!UICONTROL Allowed Payment Methods] | 网站 | 选择要提供的LPM。 方法仅对帐单地址和网站货币与方法要求匹配的客户可见。 选项： `Bancontact` / `BLIK` / `eps` / `iDEAL` / `MyBank` / `Przelewy24` |
+| [!UICONTROL Allowed Payment Methods] | 网站 | Select要提供的LPM。 方法仅对帐单地址和网站货币与方法要求匹配的客户可见。 选项： `Bancontact` / `BLIK` / `eps` / `iDEAL` / `MyBank` / `Przelewy24` |
 | [!UICONTROL Sort Order] | 商店视图 | LPM组在可用支付方式列表中的显示位置。 此设置适用于作为组的所有LPM；单个LPM不能单独排序。 `Numeric Only`值 |
 
 >[!NOTE]
@@ -385,7 +411,7 @@ ht-degree: 0%
 
 ## 行项目
 
-行项目将详细的订单信息发送到PayPal，包括产品详细信息、数量和价格。 此功能默认处于启用状态。 有关详细信息，请参阅[行项](line-items.md)。
+行项目将详细的订单信息发送到PayPal，包括产品详细信息、数量和价格。 系统默认启用此功能。 有关详细信息，请参阅[行项](line-items.md)。
 
 ### 配置选项
 
@@ -395,12 +421,12 @@ ht-degree: 0%
 
 ## 按钮样式
 
-您还可以配置付款按钮的&#x200B;_[!UICONTROL Button style]_&#x200B;选项：
+您还可以配置付款按钮的&#x200B;_[!UICONTROL Button style]_选项：
 
 1. 在&#x200B;_管理员_&#x200B;侧边栏上，转到&#x200B;**[!UICONTROL Stores]** > _[!UICONTROL Settings]_>**[!UICONTROL Configuration]**。
 1. 在左侧面板中，展开&#x200B;**[!UICONTROL Sales]**&#x200B;并选择&#x200B;**[!UICONTROL Payment Methods]**。
-1. 展开&#x200B;_[!UICONTROL FEATURED ADOBE PAYMENT SOLUTION]_&#x200B;部分。
-1. 在&#x200B;_[!UICONTROL [!DNL Payment Services]]_&#x200B;部分中，展开&#x200B;_[!UICONTROL PayPal Smart Button Styling]_&#x200B;部分。
+1. 展开&#x200B;_[!UICONTROL FEATURED ADOBE PAYMENT SOLUTION]_部分。
+1. 在&#x200B;_[!UICONTROL Payment Services]_部分中，展开_[!UICONTROL PayPal Smart Button Styling]_&#x200B;部分。
 1. 要设置布局，请选择&#x200B;**[!UICONTROL Layout]**&#x200B;的`Vertical`或`Horizontal`
 1. 要设置颜色，请从&#x200B;**[!UICONTROL Color]**&#x200B;中的可用颜色中选择。
 1. 要设置形状，请选择&#x200B;**[!UICONTROL Shape]**&#x200B;的`Rectangular`或`Pill`。
@@ -424,20 +450,20 @@ ht-degree: 0%
 
 ## 刷新缓存
 
-如果您在&#x200B;_设置_&#x200B;中更改配置，例如切换Apple Pay、Venmo或PayPal PayLater按钮，请手动刷新缓存，以便您的商店显示最新配置。
+如果您在&#x200B;_设置_&#x200B;中更改配置，请手动刷新缓存，以便您的存储显示最新的配置。
 
 1. 在&#x200B;_管理员_&#x200B;侧边栏上，转到&#x200B;**[!UICONTROL System]** > **[!UICONTROL Cache Management]**。
 1. 单击&#x200B;**[!UICONTROL Flush Cache]**&#x200B;以刷新所有无效缓存。
 
 如果缓存管理表中的任何缓存类型具有`INVALIDATED`状态，则存储区可能不会显示该项目的最新配置。 刷新缓存以更新存储以显示最新配置。
 
-为确保您的存储显示正确的配置，请定期[刷新缓存](https://experienceleague.adobe.com/zh-hans/docs/commerce-admin/systems/tools/cache-management)。
+为确保您的存储显示正确的配置，请定期[刷新缓存](https://experienceleague.adobe.com/en/docs/commerce-admin/systems/tools/cache-management)。
 
 ## 配置角色
 
 为确保管理员用户可以在Commerce管理员中创建和管理订单，请为用户角色启用[!DNL Payment Services]特定资源。
 
-请参阅[用户角色](https://experienceleague.adobe.com/zh-hans/docs/commerce-admin/systems/user-accounts/permissions-user-roles)以了解如何管理角色。
+要了解如何管理角色，请参阅[用户角色](https://experienceleague.adobe.com/en/docs/commerce-admin/systems/user-accounts/permissions-user-roles)。
 
 将资源分配给角色时，必须选择：
 
@@ -450,7 +476,7 @@ ht-degree: 0%
 
 ## 卡保险存储
 
-您可以启用一些功能，使客户能够保存其“我的帐户”中的信用卡信息，以便将来购买时使用。
+您可以启用一些功能，使您的客户能够将其信用卡信息保存在“我的帐户”中，以便将来购买。
 
 您也可以在“管理员”中使用卡保险存储来完成现有客户的后续订单。
 
@@ -464,13 +490,13 @@ ht-degree: 0%
 
 在[信用卡字段设置](#credit-card-fields)中启用或禁用3DS。
 
-有关详细信息，请参阅安全性[&#128279;](security.md#3ds)中的3DS。
+有关详细信息，请参阅安全性](security.md#3ds)中的[3DS。
 
 ## 使用多个PayPal帐户
 
-在[!UICONTROL Payment Services]中，您可以在网站级别的&#x200B;**one**&#x200B;商家帐户中使用多个PayPal帐户。 例如，如果您在多个国家/地区经营您的商店（使用不同的[货币](https://experienceleague.adobe.com/zh-hans/docs/commerce-admin/stores-sales/site-store/currency/currency)），或者希望将Adobe Commerce用于业务的某些部分而非&#x200B;_所有_，您可以将商家帐户设置为使用多个PayPal帐户。
+在[!UICONTROL Payment Services]中，您可以在网站级别的&#x200B;**one**&#x200B;商家帐户中使用多个PayPal帐户。 例如，如果您在多个国家/地区经营商店（使用不同的[货币](https://experienceleague.adobe.com/en/docs/commerce-admin/stores-sales/site-store/currency/currency)），或者希望将Adobe Commerce用于业务的某些部分而非&#x200B;_所有_，您可以将商家帐户设置为使用多个PayPal帐户。
 
-有关网站、商店和商店视图层次结构的详细信息，请参阅[网站、商店和视图范围](https://experienceleague.adobe.com/zh-hans/docs/commerce-admin/start/setup/websites-stores-views)。
+有关网站、商店和商店视图层次结构的详细信息，请参阅[网站、商店和视图范围](https://experienceleague.adobe.com/en/docs/commerce-admin/start/setup/websites-stores-views)。
 
 要在&#x200B;**全局** Commerce服务和PayPal登录完成后将&#x200B;**其他PayPal帐户连接到单个网站**，请在&#x200B;**[!UICONTROL Website]**&#x200B;范围中使用&#x200B;**[!UICONTROL Connect different account]**。 查看[为网站连接其他PayPal帐户](#connect-a-different-paypal-account-for-a-website)。
 
