@@ -26,9 +26,9 @@ role_v2:
 topic_v2:
   - id: ebde5b41-29c9-4f5e-9ef6-1197e85409e3
     internal-label: Data management
-source-git-commit: a473907b3ccb585c862f395021501b5215b7be8d
+source-git-commit: 69371fbfb89e5ac26d4d75275df4ec5fb511b828
 workflow-type: tm+mt
-source-wordcount: '754'
+source-wordcount: '833'
 ht-degree: 0%
 ---
 # 使用Commerce CLI同步馈送
@@ -42,7 +42,7 @@ ht-degree: 0%
 Adobe不建议定期使用`saas:resync`命令。 使用该命令的典型情况包括：
 
 - 初始同步
-- 更改[SaaS数据空间ID](https://experienceleague.adobe.com/zh-hans/docs/commerce-admin/config/services/saas)后，将数据同步到新数据空间
+- 更改[SaaS数据空间ID](https://experienceleague.adobe.com/en/docs/commerce-admin/config/services/saas)后，将数据同步到新数据空间
 - 故障排除
 
 监视`var/log/saas-export.log`文件中的同步操作。
@@ -151,6 +151,12 @@ bin/magento saas:resync --feed products --cleanup-feed
 ## `--continue-resync`
 
 恢复中断的重新同步操作。 仅支持`products`、`productAttributes`和`productOverrides`馈送。
+
+命令没有检查点。 它在信息源表中已存在的最高实体ID之后继续，因此仅在有限的情况下可靠。
+
+>[!WARNING]
+>
+>此选项适用于在后台未发生实体更新（例如，通过cron作业）时的初始重新同步。 具有较高ID的已更新实体会添加到馈送表中，并且命令会跳过该ID下的所有未同步实体。 在其他情况下，再次运行完全重新同步。
 
 **示例：**
 
