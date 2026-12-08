@@ -61,9 +61,9 @@ topic_v2:
     internal-label: Insights
   - id: eb30f47f-d87a-400f-8f78-63ce7979ff56
     internal-label: Machine learning
-source-git-commit: 986d8fdf946b57e2dddef3d11cde569e7c57beb2
+source-git-commit: 51684cdeb0f1e9f82c3dc5eee935510ddcf169f1
 workflow-type: tm+mt
-source-wordcount: '10925'
+source-wordcount: '11751'
 ht-degree: 0%
 ---
 # 发行说明
@@ -82,7 +82,104 @@ ht-degree: 0%
 
 在Adobe Unified Experience的[Commerce Admin](https://experienceleague.adobe.com/zh-hans/docs/commerce-admin/start/admin/admin-unified-experience)中了解详情。
 
-## 2026年12月 — 发行说#1 {#latest}
+## 2026年12月 — 发行说#2 {#latest}
+
+[!BADGE 沙盒]{type=Caution tooltip="列出的项目当前仅在沙盒环境中可用。 Adobe首先在沙盒环境中提供新版本，以便在该版本在生产环境中可用之前提供时间来测试即将进行的更改。"}
+
+<!-- [!BADGE Production]{type=Neutral tooltip="The items listed are currently available in Production environments."} -->
+
+以下项目将于2026年12月8日发布到生产环境。
+
+>[!BEGINSHADEBOX]
+
+### 将PDF文件附加到自定义电子邮件
+
+[`POST /V1/custom-email/send`](https://developer.adobe.com/commerce/webapi/rest/saas-integrations/custom-email/) REST终结点现在接受可选的`attachments`数组，该数组允许您通过电子邮件发送文件，如返回标签。<!-- ACCS-2224 -->
+
+1. 上载带有[预签名上载端点](https://developer.adobe.com/commerce/webapi/rest/saas-integrations/s3-uploads)的文件，将`mediaResourceType`设置为`CUSTOM_EMAIL_ATTACHMENT`。
+1. 在`attachments`数组中发送上载返回的`key`，并向收件人显示可选的`filename`。
+
+### 取消所选的订单项目
+
+新的`POST /V1/orders/:orderId/cancel-items` REST终结点取消选定的订单项，而不影响订单的其余部分。<!-- ACCS-2379, ACCS-2380 -->
+
+取消选定项目不会撤消付款或触发整个订单取消Web挂接。
+
+### 识别Webhook中未保存的购物车项目
+
+进程外总计收集器和收税Webhook现在使用在[Adobe Commerce Webhooks 1.23.0](https://developer.adobe.com/commerce/extensibility/webhooks/release-notes)中添加的购物车行键，因此应用可以在保存购物车项目之前处理购物车项目：
+
+* 收集器webhook有效负载的总数（折扣、自定义费用和项目价格）包括每个购物车项目的`line_key`和`parent_line_key`。
+* 收税Webhook有效负荷的`oopQuote.items`中的产品线包括匹配购物车项目的`line_key`。<!-- CEXT-7102, ACCS-2275 -->
+* 在项目价格和折扣响应中，通过其`line_key`引用未保存的项目。 在`price_updates`条目中使用`line_key`而不是`item_id`，或者在`discount_item_id_array`中使用列表行键。
+* 进程外总计收集器webhook有效负载中的购物车项目现在包含`is_virtual`，其中包含未保存的项目。<!-- ACCS-2383 -->
+
+### 列出客户的订单编辑链
+
+新的GraphQL `Customer.order_chains`对象在当前商店视图中列出了客户的订单编辑链、原始订单以及从中编辑的每个订单。 首先列出具有最新活动的链。<!-- ACCS-2226, ACCS-2248 -->
+
+要启用此功能，请联系您的Adobe Commerce客户成功经理或创建支持工单。
+
+### 将运费标记为不可用
+
+`plugin.magento.out_of_process_shipping_methods.api.shipping_rate_repository.get_rates` webhook响应现在可以包含速率的`error_message`。 店面显示带有消息和`available: false`的运营商。 该航空公司的其他费率仍然可用。 若要隐藏费率而不显示消息，请继续使用`remove: true`。<!-- ACCS-2359 -->
+
+### 在线退款处理外付款
+
+当您从发票创建贷项通知单时，进程外付款方法现在可以显示&#x200B;**[!UICONTROL Refund Online]**&#x200B;按钮。 若要为付款方式显示它，请将`{"key": "allow_online_refunds", "value": "true"}`添加到付款方式的`custom_config`。<!-- ACCS-2200 -->
+
+新的同步`plugin.magento.out_of_process_payment_methods.api.refund_request.execute` webhook会在Commerce保存贷项通知单之前，将退款详细信息发送到您的付款应用程序，包括退款是在线还是离线。 您的应用可以拒绝退款，或返回Commerce作为内部注释添加到贷项通知单的`comment`。 请参阅[处理不当的付款退款](https://developer.adobe.com/commerce/extensibility/webhooks/use-cases/oope-refunds)。
+
+### 检索比较的产品以创建管理员订单
+
+新的管理员REST端点会返回客户的比较产品，因此使用[!DNL Admin UI SDK]构建的自定义创建订单页面可以将它们添加到购物车。
+
+* `GET /V1/customers/:customerId/compare-list/items`返回客户比较列表中的产品。<!-- ACCS-2331 -->
+
+* `GET /V1/customers/:customerId/recently-compared/items`返回客户最近比较的产品。<!-- ACCS-2332 -->
+
+现在，`createCompareList`、`addProductsToCompareList`和`assignCompareListToCustomer`GraphQL突变记录的是最近比较过的登录客户的产品，因此这些产品也会出现在管理员创建顺序中。<!-- ACCS-2333 -->
+
+此功能要求您[启用报表](https://experienceleague.adobe.com/zh-hans/docs/commerce-admin/config/general/reports)。 导航到[!UICONTROL Stores] > [!UICONTROL Configuration] > [!UICONTROL General] > [!UICONTROL Reports] > [!UICONTROL General Options]并检查以下设置：
+
+* 将&#x200B;**[!UICONTROL Enable Reports]**&#x200B;设置为&#x200B;**[!UICONTROL Yes]**
+* 将&#x200B;**[!UICONTROL Enable "Add Product To Compare List" Report]**&#x200B;设置为&#x200B;**[!UICONTROL Yes]**
+
+### 设置单个优惠券的过期日期
+
+使用特定优惠券的购物车价格规则现在可以为每个优惠券代码设置到期日期。<!-- CCSAAS-5883 -->
+
+要使用优惠券过期日期，请打开购物车价格规则中的&#x200B;**[!UICONTROL Use individual coupon expiration dates]**。 此选项适用于不自动生成优惠券代码的[!UICONTROL Specific Coupon]规则。
+
+### 增强功能和错误修复
+
+此版本中包含以下选定的增强功能、优化和错误修复：
+
+* 公司地址REST API现在在`GET`响应中返回`is_default`，并在您创建或更新地址时接受它。<!-- USF-4552 -->
+
+* 现在，`addProductsToRequisitionList`GraphQL突变会在添加产品之前确认申请列表属于客户。<!-- CCSAAS-5854 -->
+
+* 修复了B2B公司REST API在返回成功响应时截断公司名称和街道地址的问题。 公司名称现在最多可支持255个字符。<!-- CCSAAS-5581 -->
+
+* 修复了通过REST API移动类别返回成功，但未将该类别置于正确位置的问题。<!-- ACCS-2203 -->
+
+* 修复了以下问题：地址验证错误（包括地址验证Webhook返回的错误）被替换为通用的“地址无法保存”消息。<!-- CEXT-7068 -->
+
+* 修复了`company.addresses.items.custom_attributes`在GraphQL响应中返回空数组的问题。<!-- USF-4541 -->
+
+* 修复了新创建公司的“默认用户”角色不包含查看公司地址的权限的问题。<!-- USF-4556 -->
+
+* 修复了管理员用户结束卖方辅助购买会话后客户无法登录的问题。<!-- USF-4160 -->
+
+* 修复了后备库存和价格警报电子邮件中的产品链接可能使用错误URL的问题。<!-- ACCS-2347 -->
+
+* 修复了在[!DNL Commerce Admin]中编辑或删除webhook可能失败的问题。<!-- CEXT-6965 -->
+
+{{accs-release}}
+
+>[!ENDSHADEBOX]
+
+## 2026年12月 — 发行说#1
 
 <!-- [!BADGE Sandbox]{type=Caution tooltip="The items listed are currently only available in Sandbox environments. Adobe makes new releases available in Sandbox environments first to provide time to test upcoming changes before the release is available on Production environments."} -->
 
