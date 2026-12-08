@@ -6,6 +6,12 @@ feature: Payments, Checkout, Configuration, Install, Paas, Saas
 product_v2:
   - id: eadea719-cf89-469b-a6fd-a236a7138047
     internal-label: Commerce
+  - id: de2e2e68-c5d7-4efe-be7b-27528698f06b
+    internal-label: Commerce as a Cloud Service
+  - id: cdf0c6dd-1717-4e20-9530-a24eee57088b
+    internal-label: Commerce on Cloud
+  - id: b974b164-8a4e-43b8-a9e2-8e67ec131677
+    internal-label: Commerce on Prem
 feature_v2:
   - id: 3dcbfa9e-51f8-569c-a0e4-7f59098f730f
     internal-label: Payments
@@ -26,7 +32,7 @@ role_v2:
     internal-label: Leader
   - id: b69b2659-1057-424e-8fc5-ed9e016dc554
     internal-label: User
-source-git-commit: d2bcc58f34af50f26d4a4f082e5b3fc30089ab58
+source-git-commit: 5b127d6721f1ff8c81faf6224650fe1aa52da01a
 workflow-type: tm+mt
 source-wordcount: '1110'
 ht-degree: 0%
@@ -83,7 +89,7 @@ ht-degree: 0%
 
    如果您尚未完成[!DNL Payment Services]的实时载入，则此选项可见。
 
-1. 在&#x200B;_选择国家/地区_&#x200B;模式中，选择您运营的国家/地区。
+1. 在&#x200B;_Select_&#x200B;模式中，选择您运营所在的国家/地区。
 
    付款服务目前为[5个国家/地区](compatibility.md#compatibility.md#standard-vs-advanced-payment-services-experience)的所有付款选项提供全面支持。 Payment Services为国家/地区列表中表示的所有其他国家/地区提供快速结账功能（付款选项的子集）。
 
@@ -166,7 +172,7 @@ ht-degree: 0%
 
 1. 在&#x200B;_管理员_&#x200B;侧边栏上，转到&#x200B;**[!UICONTROL Sales]** > **[!UICONTROL Payment Services]**。
 1. 在“主页”视图中，单击&#x200B;**[!UICONTROL Settings]**。 有关详细信息，请参阅[主页](payments-home.md)。
-1. 选择所需的&#x200B;_商家ID_&#x200B;并将其提交给您的销售代表，销售代表将配置正确的定价层。
+1. Select所需的&#x200B;_商家ID_&#x200B;并将其提交给您的销售代表，销售代表将配置正确的定价层。
 
 有关付款交易的详细信息，请参阅[第2级和第3级处理](levels-card-payment-transactions.md)。
 

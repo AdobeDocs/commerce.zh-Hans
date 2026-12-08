@@ -8,6 +8,12 @@ feature: Payments, Checkout, Integration, Paas, Saas
 product_v2:
   - id: eadea719-cf89-469b-a6fd-a236a7138047
     internal-label: Commerce
+  - id: de2e2e68-c5d7-4efe-be7b-27528698f06b
+    internal-label: Commerce as a Cloud Service
+  - id: cdf0c6dd-1717-4e20-9530-a24eee57088b
+    internal-label: Commerce on Cloud
+  - id: b974b164-8a4e-43b8-a9e2-8e67ec131677
+    internal-label: Commerce on Prem
 feature_v2:
   - id: 3dcbfa9e-51f8-569c-a0e4-7f59098f730f
     internal-label: Payments
@@ -25,14 +31,14 @@ role_v2:
 level_v2:
   - id: b5a62a22-46f7-4f0d-b151-3fc640bef588
     internal-label: Intermediate
-source-git-commit: 76e77db86adecdbd3be76040970c0d0899c34cdc
+source-git-commit: 5b127d6721f1ff8c81faf6224650fe1aa52da01a
 workflow-type: tm+mt
-source-wordcount: '633'
+source-wordcount: '650'
 ht-degree: 0%
 ---
 # 载入[!DNL Payment Services]流程
 
-要开始使用[!DNL Payment Services]，您必须完成一些入门步骤。 要获得准确的指导，请选择下面最适合您组织的实例和版本的Adobe Commerce选项。
+要开始使用[!DNL Payment Services]，您必须完成一些入门步骤。 有关指导，请选择下面最适合您组织的实例和版本的Adobe Commerce选项。
 
 此流程图显示了所有版本中载入[!DNL Payment Services]的一般流程：
 
@@ -40,7 +46,11 @@ ht-degree: 0%
 
 请参阅下文，了解随[!DNL Payment Services]一起载入的特定Adobe Commerce版本。
 
-## 帮助我查找我的实例和版本
+## Hyva实施
+
+如果您的商店使用Hyva，请在安装兼容性模块之前完成[!DNL Payment Services]安装、入门和配置。 有关要求和安装说明，请参阅[Hyva主题](hyva-themes.md)和[Hyva签出](hyva-checkout.md)。
+
+## 识别您的实例和版本
 
 ### Adobe Commerce或Magento Open Source | v2.4.7+
 
@@ -50,7 +60,7 @@ ht-degree: 0%
 
 >[!TAB 沙盒]
 
-此流程图显示了使用比v2.4.7新版本的Adobe Commerce或Magento Open Source的载入沙盒过程，其中[!DNL Payment Services]使用Adobe Commerce进行现成处理。
+此流程图显示了使用比v2.4.7更新的Adobe Commerce或Magento Open Source的载入沙盒过程，其中[!DNL Payment Services]包含在Adobe Commerce中。
 
 ![载入流程](assets/flow-sandbox-configuration-onboarding-2.4.7.png){width="700" zoomable="yes"}
 
@@ -70,10 +80,10 @@ ht-degree: 0%
 
 **版本v2.4.7+第2部分：生产**&#x200B;的入门步骤
 
-1. 在沙盒模式下[将 [!DNL Payment Services] 设置为您的付款方式](production.md#set-payment-services-as-payment-method)以开始处理测试付款。
+1. 若要开始处理测试付款，请在沙盒模式下[将 [!DNL Payment Services] 设置为您的付款方式](production.md#set-payment-services-as-payment-method)。
 1. [请求支付权利](production.md#request-payments-entitlement-from-adobe)以启用实时上线。
 1. [完成商家入门](production.md#complete-merchant-onboarding)以启用您的Commerce网站的实时付款。
-1. [获取您的 [!DNL Payment Services] 商家ID](production.md#configure-pricing-tier)并将其交给销售人员以配置正确的定价层。
+1. [获取您的 [!DNL Payment Services] 商家ID](production.md#configure-pricing-tier)并将其提供给销售人员以配置正确的定价层。
 1. [在实时模式下启用 [!DNL Payment Services] &#x200B;](production.md#enable-live-payments)以开始处理实时付款。
 1. 在[沙盒](sandbox.md#test-in-sandbox-environment)和[生产](production.md#test-in-production)环境中测试付款。
 
@@ -83,7 +93,7 @@ ht-degree: 0%
 
 ### Adobe Commerce或Magento Open Source |仅v2.4.0-2.4.6 [!BADGE PaaS]{type=Informative tooltip="仅适用于云项目上的Adobe Commerce（Adobe管理的PaaS基础架构）。"}
 
-这些流程图显示了使用Adobe Commerce或Magento Open Source版本2.4.0到2.4.6载入[!DNL Payment Services]的一般过程。 需要下载并安装[!DNL Payment Services]才能开始载入。
+这些流程图显示了使用Adobe Commerce或Magento Open Source版本2.4.0到2.4.6载入[!DNL Payment Services]的一般过程。 要开始载入，请下载并安装[!DNL Payment Services]。
 
 >[!BEGINTABS]
 
@@ -111,10 +121,10 @@ ht-degree: 0%
 
 **版本v2.4.0-2.4.6入门步骤2：生产环境**
 
-1. 在沙盒模式下[将 [!DNL Payment Services] 设置为您的付款方式](production.md#set-payment-services-as-payment-method)以开始处理测试付款。
+1. 若要开始处理测试付款，请在沙盒模式下[将 [!DNL Payment Services] 设置为您的付款方式](production.md#set-payment-services-as-payment-method)。
 1. [请求支付权利](production.md#request-payments-entitlement-from-adobe)以启用实时上线。
 1. [完成商家入门](production.md#complete-merchant-onboarding)以启用您的Commerce网站的实时付款。
-1. [获取您的 [!DNL Payment Services] 商家ID](production.md#configure-pricing-tier)并将其交给销售人员以配置正确的定价层。
+1. [获取您的 [!DNL Payment Services] 商家ID](production.md#configure-pricing-tier)并将其提供给销售人员以配置正确的定价层。
 1. [在实时模式下启用 [!DNL Payment Services] &#x200B;](production.md#enable-live-payments)以开始处理实时付款。
 1. 在[沙盒](sandbox.md#test-in-sandbox-environment)和[生产](production.md#test-in-production)环境中测试付款。
 

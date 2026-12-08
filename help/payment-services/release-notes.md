@@ -8,6 +8,12 @@ feature: Payments, Release Notes
 product_v2:
   - id: eadea719-cf89-469b-a6fd-a236a7138047
     internal-label: Commerce
+  - id: de2e2e68-c5d7-4efe-be7b-27528698f06b
+    internal-label: Commerce as a Cloud Service
+  - id: cdf0c6dd-1717-4e20-9530-a24eee57088b
+    internal-label: Commerce on Cloud
+  - id: b974b164-8a4e-43b8-a9e2-8e67ec131677
+    internal-label: Commerce on Prem
 feature_v2:
   - id: 3dcbfa9e-51f8-569c-a0e4-7f59098f730f
     internal-label: Payments
@@ -21,7 +27,7 @@ role_v2:
 level_v2:
   - id: b5a62a22-46f7-4f0d-b151-3fc640bef588
     internal-label: Intermediate
-source-git-commit: d112f591ea46e4f3bdc081566a9a036df4ccfe5a
+source-git-commit: 20ab5fb7258af593b0c8c6822b36eb4dcb693c62
 workflow-type: tm+mt
 source-wordcount: '5695'
 ht-degree: 0%
@@ -273,7 +279,7 @@ _2025年9月18日_
 
 [!BADGE 支持]{type=Informative tooltip="支持"} Adobe Commerce版本2.4.4及更高版本
 
-![已修复问题](../assets/fix.svg)<!-- PAY-6164 -->现在，[!DNL Payment Services]在[PayPal服务器端送货回拨(SSSC)](https://developer.paypal.com/docs/multiparty/checkout/standard/customize/shipping-module/)中使用了可用送货方法的基本货币。
+![已修复问题](../assets/fix.svg)<!-- PAY-6164 -->现在，[!DNL Payment Services]在[PayPal服务器端送货回拨(SSSC)](https://developer.paypal.com/platforms/checkout/standard/customize/shipping-module)中使用了可用送货方法的基本货币。
 
 ![已修复问题](../assets/fix.svg)<!-- PAY-6267 -->选择&#x200B;**店内接送(ISPU)**&#x200B;时，**收货地址**&#x200B;块在签出页面上隐藏。
 
@@ -370,7 +376,7 @@ _2024年12月13日_
 
 ![新建](../assets/fix.svg)<!-- PAY-5789 --> [!DNL Payment Services]现在支持[使用Google Pay的3D安全身份验证](security.md#3ds)，增强了商家和客户在付款交易过程中的安全性。
 
-![修复](../assets/fix.svg)<!-- PAY-5703 --> [!DNL Payment Services]添加了[客户直接在其&#x200B;**我的帐户**](vaulting.md#vaulting-without-purchase)&#x200B;中保存卡片的功能，从而改善了便利性并简化了未来的结账流程。`Vault without purchase functionality might not be 100% compatible with Adobe Commerce 2.4.4 due to a known issue with` [`GraphQL authorization mechanisms`](https://developer.adobe.com/commerce/webapi/graphql/usage/authorization-tokens/)。
+![修复](../assets/fix.svg)<!-- PAY-5703 --> [!DNL Payment Services]添加了[客户直接在其&#x200B;**我的帐户**](vaulting.md#vaulting-without-purchase)&#x200B;中保存卡片的功能，从而改善了便利性并简化了未来的结账流程。`Vault without purchase functionality might not be 100% compatible with Adobe Commerce 2.4.4 due to a known issue with` [`GraphQL authorization mechanisms`](https://developer.adobe.com/commerce/webapi/graphql/usage/authorization-tokens)。
 
 ![修复](../assets/fix.svg)<!-- PAY-5762 -->修复了从产品详细信息页面(PDP)启动订单时，未在订单审核页面上应用优惠券代码的问题。
 
@@ -446,7 +452,7 @@ _2024年6月4日_
 
 ![新](../assets/new.svg)<!-- PAY-4877 -->现在，[!DNL Payment Services]支持[L2/L3定价功能](levels-card-payment-transactions.md#level-2-and-level-3)。 此功能仅适用于已启用IC++定价的[!DNL Payment Services]客户。 如果要使用L2/L3处理[!DNL Payment Services]的数据，请与您的[!DNL Payment Services]帐户管理员联系。
 
-![修复](../assets/fix.svg)<!-- PAY-5455 -->[!DNL Payment Services]允许您直接从扩展启用Apple Pay，而无需下载和托管[域关联文件](https://developer.paypal.com/docs/checkout/apm/apple-pay/#register-your-live-domain)。
+![修复](../assets/fix.svg)<!-- PAY-5455 -->[!DNL Payment Services]允许您直接从扩展启用Apple Pay，而无需下载和托管[域关联文件](https://developer.paypal.com/v5/apple-pay/integrate#register-your-live-domain-on-paypal)。
 
 ## v2.5.0
 

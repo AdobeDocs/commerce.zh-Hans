@@ -9,6 +9,12 @@ recommendations: noCatalog
 product_v2:
   - id: eadea719-cf89-469b-a6fd-a236a7138047
     internal-label: Commerce
+  - id: de2e2e68-c5d7-4efe-be7b-27528698f06b
+    internal-label: Commerce as a Cloud Service
+  - id: cdf0c6dd-1717-4e20-9530-a24eee57088b
+    internal-label: Commerce on Cloud
+  - id: b974b164-8a4e-43b8-a9e2-8e67ec131677
+    internal-label: Commerce on Prem
 feature_v2:
   - id: 3dcbfa9e-51f8-569c-a0e4-7f59098f730f
     internal-label: Payments
@@ -25,9 +31,9 @@ role_v2:
     internal-label: Leader
   - id: b69b2659-1057-424e-8fc5-ed9e016dc554
     internal-label: User
-source-git-commit: 76e77db86adecdbd3be76040970c0d0899c34cdc
+source-git-commit: 5b127d6721f1ff8c81faf6224650fe1aa52da01a
 workflow-type: tm+mt
-source-wordcount: '539'
+source-wordcount: '553'
 ht-degree: 1%
 ---
 
@@ -56,6 +62,8 @@ ht-degree: 1%
 如果您想了解[!DNL Payment Services]如何转换您的商务操作，或需要更多有关Adobe Commerce和Magento Open Source的[!DNL Payment Services]的技术指导，本指南已涵盖您。
 
 有关现成付款解决方案（包括功能和优势）的概述，请从[主要优势](introduction.md)开始。 有关实施的分步说明，请跳至[入门](onboard.md)。
+
+对于使用Hyva的商店，请参阅[Hyva主题](hyva-themes.md)和[Hyva签出](hyva-checkout.md)的安装说明。
 
 <table style="table-layout:fixed">
 <tr style="border: 0;">

@@ -8,6 +8,12 @@ badgePaas: label="仅限PaaS" type="Informative" url="https://experienceleague.a
 product_v2:
   - id: eadea719-cf89-469b-a6fd-a236a7138047
     internal-label: Commerce
+  - id: de2e2e68-c5d7-4efe-be7b-27528698f06b
+    internal-label: Commerce as a Cloud Service
+  - id: cdf0c6dd-1717-4e20-9530-a24eee57088b
+    internal-label: Commerce on Cloud
+  - id: b974b164-8a4e-43b8-a9e2-8e67ec131677
+    internal-label: Commerce on Prem
 feature_v2:
   - id: 3dcbfa9e-51f8-569c-a0e4-7f59098f730f
     internal-label: Payments
@@ -22,9 +28,9 @@ feature_v2:
 role_v2:
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 76e77db86adecdbd3be76040970c0d0899c34cdc
+source-git-commit: 20ab5fb7258af593b0c8c6822b36eb4dcb693c62
 workflow-type: tm+mt
-source-wordcount: '611'
+source-wordcount: '640'
 ht-degree: 0%
 ---
 # 安装[!DNL Payment Services]
@@ -33,7 +39,7 @@ ht-degree: 0%
 
 >[!INFO]
 >
-> 有关更多信息，请参阅我们的[为Adobe Commerce](https://experienceleague.adobe.com/zh-hans/docs/commerce-learn/tutorials/admin/adobe-commerce-services/configure-adobe-payment-services)配置 [!DNL Payment Services] 视频。
+> 有关更多信息，请参阅我们的[为Adobe Commerce](https://experienceleague.adobe.com/zh-hans/docs/commerce-learn/tutorials/cloud-infrastructure-and-self-hosted/store-administration/adobe-commerce-services/configure-adobe-payment-services)配置 [!DNL Payment Services] 视频。
 
 下载并安装[!DNL Adobe Commerce]和[!DNL Magento Open Source]的[!DNL Payment Services]扩展是使用[!DNL Payment Services]的必备步骤。
 
@@ -118,6 +124,10 @@ Composer在初始安装[!DNL Adobe Commerce]期间使用这些密钥，或者在
 >[!NOTE]
 >
 > [!DNL Payment Services] 1.6.1与PHP版本7.x兼容。 但是，强烈建议更新到最新的[!DNL Payment Services]版本。
+
+## Hyva兼容性模块
+
+如果您的商店使用Hyva，请参阅[Install [!DNL Payment Services]  for Hyva Themes](hyva-themes.md)或[Install [!DNL Payment Services]  for Hyva Checkout](hyva-checkout.md)，了解兼容性模块要求和安装说明。
 
 ## 升级扩展
 

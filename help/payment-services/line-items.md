@@ -7,6 +7,12 @@ exl-id: f690ff94-f83d-4525-9d52-1dea25a71060
 product_v2:
   - id: eadea719-cf89-469b-a6fd-a236a7138047
     internal-label: Commerce
+  - id: de2e2e68-c5d7-4efe-be7b-27528698f06b
+    internal-label: Commerce as a Cloud Service
+  - id: cdf0c6dd-1717-4e20-9530-a24eee57088b
+    internal-label: Commerce on Cloud
+  - id: b974b164-8a4e-43b8-a9e2-8e67ec131677
+    internal-label: Commerce on Prem
 feature_v2:
   - id: 3dcbfa9e-51f8-569c-a0e4-7f59098f730f
     internal-label: Payments
@@ -17,9 +23,9 @@ feature_v2:
 role_v2:
   - id: b69b2659-1057-424e-8fc5-ed9e016dc554
     internal-label: User
-source-git-commit: 76e77db86adecdbd3be76040970c0d0899c34cdc
+source-git-commit: 20ab5fb7258af593b0c8c6822b36eb4dcb693c62
 workflow-type: tm+mt
-source-wordcount: '690'
+source-wordcount: '685'
 ht-degree: 0%
 ---
 # [!DNL Payment Services]的行项目
@@ -34,7 +40,7 @@ ht-degree: 0%
 
 ## 配置行项目
 
-默认情况下为[!DNL Payment Services]启用行项目。 要配置：
+默认情况下，[!DNL Payment Services]启用行项目。 按照以下步骤配置其设置：
 
 1. 在&#x200B;_管理员_&#x200B;侧边栏中，导航到&#x200B;**[!UICONTROL Stores]** > _[!UICONTROL Settings]_>**[!UICONTROL Configuration]**。
 
@@ -60,7 +66,7 @@ ht-degree: 0%
 
 1. 单击&#x200B;**活动** > **所有事务**。
 
-1. 选择所需订单并查看其行项目：
+1. Select所需的订单并查看其行项目：
 
    > 购物者仪表板视图中的行项目示例
 
@@ -88,7 +94,7 @@ ht-degree: 0%
 
 | 属性 | 数据类型 | 描述 |
 | --- | --- | --- |
-| `currency_code` | 字符串！ | 用于标识货币的[三字符ISO-4217货币代码](https://developer.paypal.com/api/rest/reference/currency-codes/)。 |
+| `currency_code` | 字符串！ | 用于标识货币的[三字符ISO-4217货币代码](https://developer.paypal.com/api/codes/currency)。 |
 | `value` | 字符串！ | 指示项目的值。 `currency_code`确定所需的小数位数（如果有）。 |
 
 ### `tax`属性
@@ -97,7 +103,7 @@ ht-degree: 0%
 
 | 属性 | 数据类型 | 描述 |
 | --- | --- | --- |
-| `currency_code` | 字符串！ | 用于标识货币的[三字符ISO-4217货币代码](https://developer.paypal.com/api/rest/reference/currency-codes/)。 |
+| `currency_code` | 字符串！ | 用于标识货币的[三字符ISO-4217货币代码](https://developer.paypal.com/api/codes/currency)。 |
 | `value` | 字符串！ | 指示项目的值。 取决于每个`currency_code`是否具有所需的小数位数。 |
 
 ### `upc`属性
@@ -156,7 +162,7 @@ ht-degree: 0%
 
 +++
 
-有关这些字段及其限制的详细信息，请参阅有关行项目[&#128279;](https://developer.paypal.com/docs/api/orders/v2/#definition-line_item){target=_blank}的PayPal开发人员文档。
+有关这些字段及其限制的详细信息，请参阅有关行项目[&#128279;](https://developer.paypal.com/api/orders/v2/definitions/line_item){target=_blank}的PayPal开发人员文档。
 
 ## 管理行项目
 
@@ -168,9 +174,9 @@ Adobe Commerce [根据每行](https://experienceleague.adobe.com/zh-hans/docs/co
 
 +++Adobe Commerce如何计算行项目中的舍入问题
 
-[!DNL Payment Services]的行项目会平衡此舍入问题，以便`unit_amount`或`unit_tax`值对应于订单的总金额。 可以将物料拆分为两行以解决此舍入问题：
+[!DNL Payment Services]的行项目解决了此舍入问题，因此`unit_amount`或`unit_tax`值对应于订单的总金额。 可以将物料拆分为两行以解决此舍入问题：
 
-* 当舍入问题出现在`unit_amount`上时，商家应该看到此附加行上的价格差异。
+* 当舍入问题出现在`unit_amount`上时，商家看到此附加行上的价格差异。
 * 当舍入问题出现在`unit_tax`上时，单个行项目上不会出现任何差异，因为`tax`未显示在网格中，而是在底部以总计显示。
 
 +++

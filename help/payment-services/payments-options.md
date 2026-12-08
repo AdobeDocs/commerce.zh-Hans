@@ -8,6 +8,12 @@ feature: Payments, Checkout, Configuration, Paas, Saas
 product_v2:
   - id: eadea719-cf89-469b-a6fd-a236a7138047
     internal-label: Commerce
+  - id: de2e2e68-c5d7-4efe-be7b-27528698f06b
+    internal-label: Commerce as a Cloud Service
+  - id: cdf0c6dd-1717-4e20-9530-a24eee57088b
+    internal-label: Commerce on Cloud
+  - id: b974b164-8a4e-43b8-a9e2-8e67ec131677
+    internal-label: Commerce on Prem
 feature_v2:
   - id: 3dcbfa9e-51f8-569c-a0e4-7f59098f730f
     internal-label: Payments
@@ -27,9 +33,9 @@ role_v2:
 level_v2:
   - id: b5a62a22-46f7-4f0d-b151-3fc640bef588
     internal-label: Intermediate
-source-git-commit: d2bcc58f34af50f26d4a4f082e5b3fc30089ab58
+source-git-commit: 5b127d6721f1ff8c81faf6224650fe1aa52da01a
 workflow-type: tm+mt
-source-wordcount: '2458'
+source-wordcount: '2455'
 ht-degree: 0%
 ---
 # 付款选项
@@ -49,7 +55,7 @@ ht-degree: 0%
 >
 >必须先完成[!DNL Payment Services]载入，然后才能处理付款。
 
-## 标准支付体验与高级支付体验
+## 标准支付与高级支付经验
 
 [!DNL Payment Services]提供&#x200B;**高级**（完全支持）和&#x200B;**标准**（快速结帐）付款选项和登录流程，具体取决于您运营的国家/地区。
 
@@ -61,7 +67,7 @@ ht-degree: 0%
 
 ## [!UICONTROL Credit Card Fields]
 
-[!UICONTROL Credit Card Fields]为信用卡或借记卡支付方式提供简单安全的结帐。 当购物者使用信用卡字段结账时，他们输入姓名、帐单地址以及信用卡或借记卡信息以下订单。 他们的客户信息在购买会话期间被安全地使用，以无缝地引导他们完成结账流程。
+[!UICONTROL Credit Card Fields]为信用卡或借记卡支付方式提供简单安全的结帐。 当购物者使用信用卡字段结账时，他们输入姓名、帐单地址以及信用卡或借记卡信息以下订单。 他们的客户信息在购买会话期间被安全地使用，以引导他们无缝地完成结账流程。
 
 ![结账中的信用卡字段](assets/credit-card-fields.png){width="500" zoomable="yes"}
 
@@ -71,11 +77,15 @@ ht-degree: 0%
 
 [!DNL Fastlane]提供快速、安全且轻松的在线付款方式。 在&#x200B;**来宾结帐**&#x200B;期间，您可以安全地存储您的卡和运送详细信息，以便将来更快地进行购买。
 
+>[!NOTE]
+>
+> [Hyva主题](hyva-themes.md#availability-and-limitations)或[Hyva签出](hyva-checkout.md#availability-and-limitations)兼容性模块不支持Fastlane。
+
 * **即时访问经过验证的购物者**：识别数百万回头的客户，并在几秒钟内实现无缝支付。
 * **提高收入**：通过更多已完成的购买来提高转化率和授权率。
-* **加速签出**：使用安全、无密码的登录体验减少摩擦。
+* **加速签出**：使用安全、无密码的登录体验简化签出过程。
 
-启用[!DNL Fastlane]后，[!UICONTROL Credit Card Fields]选项默认处于禁用状态。
+启用[!DNL Fastlane]后，系统默认禁用[!UICONTROL Credit Card Fields]选项。
 
 >[!NOTE]
 >
@@ -100,7 +110,9 @@ ht-degree: 0%
 
 >[!NOTE]
 >
-> Apple支付域验证证书已包含在[!DNL Payment Services]代码中。 验证路径`/.well-known/apple-developer-merchantid-domain-association`是否返回200响应代码。 有关&#x200B;**Apple Pay域验证**&#x200B;证书的详细信息，请参阅有关与Apple Pay集成的[PayPal开发人员文档](https://developer.paypal.com/docs/checkout/apm/apple-pay/#download-and-host-sandbox-domain-association-file)。
+> Apple支付域验证证书已包含在[!DNL Payment Services]代码中。 验证路径`/.well-known/apple-developer-merchantid-domain-association`是否返回200响应代码。 请参阅[PayPal开发人员文档，了解如何与Apple Pay集成](https://developer.paypal.com/v5/apple-pay/integrate#download-and-host-sandbox-domain-association-file)。
+
+有关&#x200B;**Apple支付域验证**&#x200B;证书的详细信息。
 
 有关详细信息，请参阅[设置](configure-admin.md#apple-pay)。
 
@@ -122,7 +134,7 @@ ht-degree: 0%
 
 通过将[!DNL Google Pay]集成到您的结帐体验中，商家可以从购物者的Google帐户中收集保存的付款、联系和运送信息，从而跨受支持的浏览器和应用程序提供方便而简化的结帐。
 
-[!DNL Google Pay]仅在某些国家或地区以及在某些设备上可用。 有关详细信息，请参阅[[!DNL Google Pay] 文档](https://developer.paypal.com/docs/checkout/apm/google-pay/#link-googlepayintegration)。
+[!DNL Google Pay]仅在某些国家或地区以及在某些设备上可用。 有关详细信息，请参阅[[!DNL Google Pay] 文档](https://developer.paypal.com/v5/google-pay/integrate#link-googlepayintegration)。
 
 结帐中的![Google付款按钮](assets/google-pay-button.png){width="500" zoomable="yes"}
 
@@ -153,25 +165,25 @@ ht-degree: 0%
 
 ### [!DNL PayPal Payment Buttons]
 
-使用PayPal完成购买的[!DNL PayPal payment buttons]存储购物者的送货地址、帐单地址和付款详细信息，以供以后使用。 购物者可以使用PayPal以前存储或提供的任何支付方式。
+通过[!DNL PayPal payment buttons]，购物者可以使用保存的付款方式或其他选项PayPal优惠签出。 PayPal可以保存其送货地址和账单地址以及付款详细信息，以便将来购买。
 
 ![PayPal按钮](assets/paypal-button.png){width="350" zoomable="yes"}
 
 您可以在存储配置或[!DNL Payment Services]主页中配置[!UICONTROL PayPal payment buttons]。
 
-在PayPal的[付款方法文档](https://developer.paypal.com/docs/checkout/payment-methods/)中了解按国家/地区划分的付款方法可用性。
+在PayPal的[付款方法文档](https://developer.paypal.com/payment-methods)中了解按国家/地区划分的付款方法可用性。
 
 #### [!DNL PayPal]按钮
 
-客户可以使用PayPal按钮轻松自信地结帐。
+客户可以使用PayPal按钮轻松自信地结帐
 
 [!DNL PayPal]按钮在产品页面、迷你购物车、购物车和结帐视图中可见。
 
 #### PayPal Express审核页面
 
-在[!DNL Payment Services] 2.17.0或更高版本中，商家可以为PayPal Express签出配置可选的商家审核页面。 此页面独立于PayPal支付模式，允许购物者在下订单之前查看最终订单总额以及适用的条款和条件。
+在[!DNL Payment Services] 2.17.0或更高版本中，商家可以为PayPal Express结帐配置可选的商家审核页面。 此页面独立于PayPal支付模式，允许购物者在下订单之前查看最终订单总额以及适用的条款和条件。
 
-使用[PayPal付款按钮配置](configure-admin.md#paypal-payment-buttons)中的&#x200B;**[!UICONTROL Skip Review]**&#x200B;控制此步骤：
+若要控制此步骤，请在[PayPal付款按钮配置](configure-admin.md#paypal-payment-buttons)中使用&#x200B;**[!UICONTROL Skip Review]**：
 
 * `No` — 购物者在完成PayPal付款模式后返回到商家审核页面，并在下订单之前确认该订单。
 * `Yes` — 已跳过商家审核页面。
@@ -180,9 +192,7 @@ ht-degree: 0%
 
 #### [!DNL Venmo]按钮
 
-客户可以使用[Venmo](https://venmo.com/)按钮签出。
-
-[!DNL Venmo]按钮在产品页面、迷你购物车、购物车和结帐视图中可见。
+客户可以使用[Venmo](https://venmo.com/)按钮结帐，该按钮可从产品页面、迷你购物车、购物车和结帐视图中查看。
 
 #### PayPal借记或信用卡按钮
 
@@ -198,7 +208,7 @@ ht-degree: 0%
 
 [!DNL Pay Later]按钮在产品页面、迷你购物车、购物车和结帐视图中可见。
 
-请参阅PayPal开发人员文档中有关[稍后付款优惠](https://developer.paypal.com/docs/checkout/pay-later/us/)的信息。 使用&#x200B;**国家或地区**&#x200B;下拉菜单选择感兴趣的地区。
+请参阅PayPal开发人员文档中有关[稍后付款优惠](https://developer.paypal.com/pay-later/overview#us)的信息。 使用&#x200B;**国家或地区**&#x200B;下拉菜单选择感兴趣的地区。
 
 了解如何通过更新[设置](configure-admin.md#paypal-payment-buttons)配置来禁用或启用[!DNL Pay Later]消息传送。
 
@@ -210,7 +220,7 @@ ht-degree: 0%
 
 ### PayPal付款按钮的服务器端送货回调
 
-PayPal、Pay Later和Venmo付款方法使用[服务器端送货回拨](https://developer.paypal.com/docs/multiparty/checkout/standard/customize/shipping-module/)，使PayPal能够直接与您的Commerce实例通信，以检索送货选项并实时计算总计。
+PayPal、Pay Later和Venmo付款方法使用[服务器端送货回拨](https://developer.paypal.com/platforms/checkout/standard/customize/shipping-module)，使PayPal能够直接与您的Commerce实例通信，以检索送货选项并实时计算总计。
 
 由于配送成本和税额是通过回调动态计算的，因此购物者可以在PayPal或Venmo付款模式中直接看到更新的配送选项和总额。 对于PayPal Express结帐，可选的[商家审核页面](#paypal-express-review-page)是PayPal付款模式之后的单独步骤，由&#x200B;**[!UICONTROL Skip Review]**&#x200B;控制。
 
@@ -220,11 +230,11 @@ PayPal、Pay Later和Venmo付款方法使用[服务器端送货回拨](https://d
 
 ### 仅使用PayPal付款按钮
 
-若要将商店快速转入生产模式，您只能配置&#x200B;_仅_&#x200B;个PayPal付款按钮（Venmo、PayPal等），而不能同时使用PayPal信用卡付款选项。
+若要使您的商店快速进入生产模式，您可以仅配置&#x200B;_个_ PayPal付款按钮（Venmo、PayPal等），而不使用PayPal信用卡付款选项。
 
 这允许您：
 
-* 为您的客户提供各种支付选项，包括Venmo和PayPal支付按钮，以及关闭PayPal托管卡字段并使用现有信用卡提供商的选项。
+* 提供各种支付选项，包括Venmo和PayPal按钮，以及禁用PayPal托管卡字段和使用现有信用卡提供商的选项。
 * 使用您现有的信用卡提供商进行信用卡支付，同时使用PayPal的其他支付选项。
 * 在PayPal不支持将信用卡作为付款选项的地区，使用PayPal的付款按钮。
 
@@ -276,21 +286,21 @@ LPM会根据客户的账单地址和网站的基本货币向客户显示。 仅�
 
 >[!NOTE]
 >
->付款方式的可用性取决于买方的地点。 对于沙盒测试，请使用[购买者的国家/地区](sandbox.md#buyers-country)配置来模拟不同的区域。 例如，Venmo仅在美国可用。 Pay Later在美国和英国有售。
+>付款方式的可用性取决于买方的地点。 要模拟不同地区进行沙盒测试，请使用[购买者的国家/地区](sandbox.md#buyers-country)配置。 例如，Venmo仅在美国可用。 Pay Later在美国和英国有售。
 
 ## 签出选项
 
-通过[!DNL Payment Services]，您可以配置Adobe Commerce的结账体验，以最符合购物者的偏好和行为。 信用卡[保险存储](vaulting.md)和订单自动失效等功能可为您的客户确保无缝、轻松的交易。
+要匹配购物者偏好的付款方式，请使用[!DNL Payment Services]配置Adobe Commerce结账体验。 信用卡[保险存储](vaulting.md)和订单自动失效等功能可为您的客户确保无缝、轻松的交易。
 
 使用Adobe Commerce和Magento Open Source [!DNL Payment Services]，您可以获得多个结账体验。 根据结账过程中的位置，每种支付方式都有不同的行为：
 
-* 产品页面 — 项目的产品页面
+* 产品页 — 项目的产品页
 
-* 迷你购物车 — 当产品已添加到购物车中时，单击购物车图标即可使用
+* 迷你购物车 — 将产品添加到购物车后，单击购物车图标即可使用
 
-* 购物车 — 在单击“查看”并从迷你购物车编辑购物车时可用
+* 购物车 — 在单击查看并从迷你购物车编辑购物车时可用
 
-* 签出视图 — 单击“从迷你购物车或购物车转至签出”时可用
+* 签出视图 — 单击“从迷你购物车或购物车中继续结帐”时可用
 
 ### 订单重新计算
 
@@ -300,4 +310,4 @@ LPM会根据客户的账单地址和网站的基本货币向客户显示。 仅�
 
 免税期、运费和销售税可能因地点而异。 在[!DNL Payment Services]收到送货地址和运费后，它会快速重新计算所有适用的成本，并在结账的最后阶段适当地显示这些成本。
 
-在[PayPal的付款方式](https://developer.paypal.com/docs/checkout/payment-methods/){target=_blank}文档中了解按国家/地区划分的付款方式可用性。
+在[PayPal的付款方式](https://developer.paypal.com/payment-methods){target=_blank}文档中了解按国家/地区划分的付款方式可用性。

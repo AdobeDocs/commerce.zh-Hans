@@ -9,6 +9,12 @@ TQID: 'https://experienceleague.adobe.com/0jiNXLUWzekxm4ajhgs0VLUCmVDMdn6OE1m07T
 product_v2:
   - id: eadea719-cf89-469b-a6fd-a236a7138047
     internal-label: Commerce
+  - id: de2e2e68-c5d7-4efe-be7b-27528698f06b
+    internal-label: Commerce as a Cloud Service
+  - id: cdf0c6dd-1717-4e20-9530-a24eee57088b
+    internal-label: Commerce on Cloud
+  - id: b974b164-8a4e-43b8-a9e2-8e67ec131677
+    internal-label: Commerce on Prem
 feature_v2:
   - id: c1256247-af4b-46d8-9dca-0c654ecfa157
     internal-label: Order Management System
@@ -31,16 +37,16 @@ level_v2:
 topic_v2:
   - id: aa2f3246-cb95-4b30-8899-fdf7d73550cc
     internal-label: Reporting
-source-git-commit: 76e77db86adecdbd3be76040970c0d0899c34cdc
+source-git-commit: 5b127d6721f1ff8c81faf6224650fe1aa52da01a
 workflow-type: tm+mt
-source-wordcount: '338'
+source-wordcount: '323'
 ht-degree: 0%
 ---
 # [!DNL Payment Services]简介
 
 适用于Adobe Commerce和Magento Open Source的[!DNL Payment Services]是您的全包自助服务解决方案，包括沙盒测试和简单的设置，可为您的Commerce网站提供强大且安全的支付处理。
 
-无论您是小型企业、中端市场竞争者还是大型企业，此支付解决方案都有助于您减少运营开销、增加收入，并为您提供有用的工具来改善整个购物体验。 自版本2.4.7起，[!DNL Payment Services]与[!DNL Adobe Commerce]一起现成可用。
+此支付解决方案可帮助各种规模的企业减少运营开销、增加收入并改善购物体验。 [!DNL Payment Services]与[!DNL Adobe Commerce] 2.4.7及更高版本一起预安装。
 
 >[!BEGINSHADEBOX]
 
@@ -60,15 +66,17 @@ ht-degree: 0%
 
 ## 功能
 
-高质量的Commerce体验要求很高，而集成支付流程是实现这一要求的不可或缺的一部分。 [!DNL Payment Services]是您在线结账的一站式服务，涵盖从结算、退款到付款的所有内容。 它提供了强大的工具，可向您提供为购买者创造最佳旅程所需的insight和控制功能。
+高质量的Commerce体验要求很高，而集成支付流程是实现这一要求的不可或缺的一部分。 [!DNL Payment Services]是您在线结账的综合解决方案，涵盖了从结算和退款到付款的所有内容。 它提供了强大的工具，可向您提供为购买者创造最佳旅程所需的insight和控制功能。
 
 [!DNL Payment Services]选件：
 
-1. **[付款选项](payments-options.md)** — 多个付款选项，如借记卡和信用卡字段、数字钱包和PayPal产品及服务，用于自定义商店（或多商店）客户可用的方式。
+1. **[付款选项](payments-options.md)** — 多种付款选项，包括借记卡和信用卡、数字钱包和PayPal，用于自定义客户可用的付款方式。
 
 1. **高效的结账体验** — 消除任何阻碍快速而简单的结账的障碍，并通过[卡保险存储](vaulting.md)创建忠诚客户。
 
 1. **自定义结账流程** — 在商务历程的各个阶段提供结账选项，以减少购买过程中的摩擦并提高转化率。
+
+1. **Hyva兼容性** — 通过专用兼容性模块将[!DNL Payment Services]与[Hyva主题](hyva-themes.md)和[Hyva签出](hyva-checkout.md)一起使用。
 
 1. **[与GraphQL的Headless兼容性](https://developer.adobe.com/commerce/webapi/graphql/payment-services-extension/)** — 商家可以替代REST和SOAP Web API进行前端开发。
 
