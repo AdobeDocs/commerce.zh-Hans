@@ -1,6 +1,6 @@
 ---
-title: 开始使用[!DNL Live Search]
-description: 从Adobe Commerce中了解[!DNL Live Search]的系统要求和安装步骤。
+title: 安装或更新[!DNL Live Search]
+description: 了解从Adobe Commerce安装或更新[!DNL Live Search]的系统要求和步骤。
 autotag-review: '2026-06-17T15:08:59.000Z'
 role: Admin, Developer
 exl-id: 45b985f1-9afb-4a07-93e8-f2fe231c5400
@@ -41,16 +41,16 @@ topic_v2:
   - id: f4e6943a-c91a-4134-a2c7-f4f20cfff2f0
     internal-label: Privacy
 last-update: 2026-09-16
-source-git-commit: f6d90c3e1f57fbae87c87645c6914c19c4b731b7
+source-git-commit: 70a28237d3c5b35e70f47002b7c1f3066f9c125d
 workflow-type: tm+mt
-source-wordcount: '2978'
+source-wordcount: '2987'
 ht-degree: 0%
 ---
-# 使用[!DNL Live Search]成功完成设置
+# 安装或更新[!DNL Live Search]
 
 Adobe Commerce [!DNL Live Search]和[[!DNL Catalog Service]](../catalog-service/guide-overview.md)共同工作以提供高性能、相关且直观的搜索解决方案。 此解决方案使您的客户能够快速准确地找到所需的内容。 具体来说，[!DNL Catalog Service]显示您的SaaS服务的目录数据，如要使用的[!DNL Live Search]。
 
-本文提供了使用[!DNL Catalog Service]实现[!DNL Live Search]的分步说明。
+本文提供了使用[!DNL Catalog Service]实现[!DNL Live Search]的分步说明。 要更新现有安装，请参阅[更新Live Search](#updating-live-search)。
 
 ## 受众
 
@@ -306,7 +306,7 @@ bin/magento saas:resync --feed categoryPermissions
    - 单击工作区上方消息中的&#x200B;**[!UICONTROL Cache Management]**&#x200B;链接。
    - 在&#x200B;_管理员_&#x200B;侧边栏上，转到&#x200B;**[!UICONTROL System]** > _[!UICONTROL Tools]_>**[!UICONTROL Cache Management]**。
 
-1. 选择&#x200B;**配置** [!UICONTROL Cache Type]并单击&#x200B;**[!UICONTROL Flush Magento Cache]**。
+1. Select **配置** [!UICONTROL Cache Type]并单击&#x200B;**[!UICONTROL Flush Magento Cache]**。
 
    刷新缓存后，立即对店面进行更改。
 
@@ -348,7 +348,7 @@ bin/magento saas:resync --feed categoryPermissions
 - [PLP构件存储库](https://github.com/adobe/storefront-product-listing-page)
 - [搜索栏存储库](https://github.com/adobe/storefront-search-as-you-type)
 
-## 正在更新[!DNL Live Search]
+## 正在更新[!DNL Live Search] {#updating-live-search}
 
 在更新[!DNL Live Search]之前，请检查使用编辑器安装的[!DNL Live Search]版本。
 

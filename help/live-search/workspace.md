@@ -1,6 +1,6 @@
 ---
 title: 设置Live Search
-description: ' [!DNL Live Search] 工作区用于配置、管理和监视搜索性能。'
+description: '[!DNL Live Search]工作区用于配置、管理和监视搜索性能。'
 exl-id: 07c32b26-3fa4-4fae-afba-8a10866857c3
 TQID: https://experienceleague.adobe.com/RQ6BKo7AknERkwrXylYHNAuD-FDxLvG74nU1YvuVgwE
 product_v2:
@@ -19,13 +19,11 @@ topic_v2:
     internal-label: Implementation
   - id: d3cdead0-685a-4489-9250-4bb709942f66
     internal-label: Data collection
-source-git-commit: 127067a1ef47c7d9e51c5792e03b568dd818fe8e
+source-git-commit: 95022b175b70240714e2fee79f08c149907beabf
 workflow-type: tm+mt
-source-wordcount: 2360
+source-wordcount: '2389'
 ht-degree: 0%
-
 ---
-
 # 设置Live Search
 
 在工作区中，您可以配置、管理和监视[!DNL Live Search]的性能。 顶部的菜单提供对各个功能区域中工具的访问。 可用功能反映当前的菜单选择。
@@ -38,6 +36,8 @@ ht-degree: 0%
 
 1. Luma — 默认情况下，数据收集可用。
 1. Headless — 根据店面实施，必须手动配置数据收集。
+
+有关链接的开发人员资源的介绍，请参阅Adobe Developer文档中的[Adobe Commerce Storefront活动指南](./developer-documentation.md)。 本指南介绍店面活动、活动收集和配置。
 
 要获取有关Headless店面需要添加的事件的更多信息，请参阅以下文档：
 
@@ -72,8 +72,8 @@ ht-degree: 0%
 要允许搜索属性，请完成以下步骤：
 
 1. 在管理员中，转到&#x200B;**商店** > *属性* > **产品**。
-1. 选择要可搜索的属性，如`color`。
-1. 选择&#x200B;**店面属性**&#x200B;并将&#x200B;**在搜索中使用**&#x200B;设置为`yes`。
+1. Select您希望可搜索的属性，如`color`。
+1. Select **店面属性**&#x200B;并将&#x200B;**在搜索中使用**&#x200B;设置为`yes`。
 
 [!DNL Live Search]还遵循在Adobe Commerce中设置的产品属性的[权重](https://experienceleague.adobe.com/zh-hans/docs/commerce-admin/catalog/catalog/search/search-results#weighted-search)。 权重较高的属性在搜索结果中显示得越高。
 
