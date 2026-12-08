@@ -48,4 +48,4 @@ ht-degree: 7%
   - [设置](settings.md)
   - [语义搜索](semantic-search.md)
 - [Storefront事件开发人员文档](developer-documentation.md)
-- [返回到Commerce服务主页](https://experienceleague.adobe.com/en/docs/commerce/user-guides/home)
+- [返回到Commerce服务主页](https://experienceleague.adobe.com/zh-hans/docs/commerce/user-guides/home)
