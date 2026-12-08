@@ -1,6 +1,6 @@
 ---
 title: 将数据与SaaS数据导出同步
-description: 了解 [!DNL SaaS Data Export] 如何在Adobe Commerce实例和连接的Commerce服务之间收集并同步数据。
+description: 了解[!DNL SaaS Data Export]如何在Adobe Commerce实例和连接的Commerce服务之间收集并同步数据。
 autotag-review: '2026-06-17T15:08:59.000Z'
 role: Admin, Developer
 exl-id: 2ca7c92a-fb52-4055-ae16-11e99b38d161
@@ -37,11 +37,9 @@ topic_v2:
     internal-label: Data management
 source-git-commit: c09c161ca293b14918bd1ea3248978c12190584c
 workflow-type: tm+mt
-source-wordcount: 921
+source-wordcount: '922'
 ht-degree: 0%
-
 ---
-
 # 将数据与SaaS数据导出同步
 
 当您安装需要数据导出的[!DNL Adobe Commerce]服务（如“目录服务”、“实时搜索”或“产品推荐”）时，将安装SaaS数据导出模块的集合以管理数据收集和同步过程。
@@ -54,7 +52,7 @@ SaaS数据导出会持续将产品数据从Adobe Commerce实例移动到Commerce
 
 当目录数据在[!DNL Adobe Commerce]中更改时，同步将经过这些阶段。
 
-1. **实体更改检测** - Magento的Mview系统检测订阅的数据库表（例如，`catalog_product_entity`）中的行更改，并将条目写入changelog表。
+1. **实体更改检测** - Magento的Mview系统检测订阅数据库表（例如，`catalog_product_entity`）中的行更改，并将条目写入changelog表。
 1. **信息源索引** — 信息源索引器读取更改日志，从源表加载实体数据，并组合信息源项目。
 1. **数据收集和转换** — 在馈送架构[`et_schema.xml`](extensibility-and-customizations.md#feed-schema-overview)中注册的提供程序收集字段数据。
 1. **哈希去重** — 为每个馈送项计算内容哈希。 跳过自上次导出后散列未发生更改的项目，因此仅传输修改后的数据。
