@@ -1,20 +1,18 @@
 ---
 user-guide-title: '[!DNL Live Search] 指南'
 breadcrumb-title: '[!DNL Live Search]'
-user-guide-description: 本指南提供了使用Adobe Commerce中的 [!DNL Live Search] 的详细说明。
+user-guide-description: 本指南提供了有关使用Adobe Commerce中的[!DNL Live Search]的详细说明。
 role: Admin
 feature: Services, Search
-source-git-commit: c09c161ca293b14918bd1ea3248978c12190584c
+source-git-commit: 70a28237d3c5b35e70f47002b7c1f3066f9c125d
 workflow-type: tm+mt
-source-wordcount: '105'
+source-wordcount: '104'
 ht-degree: 7%
-
 ---
-
 # Commerce的[!DNL Live Search] {#live-search}
 
 - [什么是 [!DNL Live Search]？](overview.md)
-- [安装](install.md)
+- [安装或更新Live Search](install.md)
 - [设置Live Search](workspace.md)
 - [边界和限制](boundaries-limits.md)
 - [最佳实践](best-practice.md)
@@ -49,5 +47,5 @@ ht-degree: 7%
   - [GraphQL](graphql.md)
   - [设置](settings.md)
   - [语义搜索](semantic-search.md)
-- [开发人员指南](https://developer.adobe.com/commerce/services/shared-services/storefront-events/)
-- [返回到Commerce服务主页](https://experienceleague.adobe.com/zh-hans/docs/commerce/user-guides/home)
+- [Storefront事件开发人员文档](developer-documentation.md)
+- [返回到Commerce服务主页](https://experienceleague.adobe.com/en/docs/commerce/user-guides/home)
