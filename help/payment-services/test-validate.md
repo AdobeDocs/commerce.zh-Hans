@@ -44,7 +44,7 @@ ht-degree: 0%
 1. 使用[信用卡字段](payments-options.md#credit-card-fields)或任何[PayPal付款按钮](payments-options.md#paypal-payment-buttons)成功完成从商店结帐。 有关使用假信用卡进行测试的更多信息，请参阅[测试凭据](#testing-credentials)。
 1. 捕获（当您的付款操作为[设置为`Authorize and Capture`](production.md#set-payment-services-as-payment-method)时）、[退款](refunds.md)或[void](voids.md)已完成的订单。
 
-如果您的付款操作设置为`Authorize`而不是`Authorize and Capture`，则您还可以[为订单](https://experienceleague.adobe.com/en/docs/commerce-admin/stores-sales/order-management/invoices#create-an-invoice){target="_blank"}创建发票。
+如果您的付款操作设置为`Authorize`而不是`Authorize and Capture`，则您还可以[为订单](https://experienceleague.adobe.com/zh-hans/docs/commerce-admin/stores-sales/order-management/invoices#create-an-invoice){target="_blank"}创建发票。
 
 1. 在24-48小时内，查看[付款报表](payouts.md)中的交易和其他信息。
 
