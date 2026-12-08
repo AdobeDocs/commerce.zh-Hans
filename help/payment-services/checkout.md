@@ -38,7 +38,7 @@ ht-degree: 0%
 
 您可以配置Adobe Commerce [!DNL Payment Services]的结账功能，以最适合您的购物者。 [订单自动失效](#order-auto-voided-if-error)和[信用卡保险存储](#credit-card-vaulting)等功能可确保您的购物者获得流畅的用户体验。
 
-如果您的商店使用Hyva Checkout，请参阅[为Hyva Checkout安装 [!DNL Payment Services] ](hyva-checkout.md)以了解兼容性模块要求和设置。
+如果您的商店使用Hyva Checkout，请参阅[为Hyva Checkout安装 [!DNL Payment Services] &#x200B;](hyva-checkout.md)以了解兼容性模块要求和设置。
 
 ## 出错时自动撤消的订单
 

@@ -46,9 +46,9 @@ ht-degree: 0%
 
 1. 转到&#x200B;**[!UICONTROL Sales]**&#x200B;并选择&#x200B;**[!UICONTROL Payment Methods]**。
 
-1. 展开&#x200B;_[!UICONTROL FEATURED ADOBE PAYMENT SOLUTION]_部分。
+1. 展开&#x200B;_[!UICONTROL FEATURED ADOBE PAYMENT SOLUTION]_&#x200B;部分。
 
-1. 在&#x200B;_[!UICONTROL Payment Services]_部分中，展开_[!UICONTROL Line Items]_&#x200B;部分。
+1. 在&#x200B;_[!UICONTROL Payment Services]_&#x200B;部分中，展开&#x200B;_[!UICONTROL Line Items]_&#x200B;部分。
 
 1. 对于&#x200B;**[!UICONTROL Line Items Enabled]**，选择要启用（默认）的`Yes`或要禁用行项目的`No`。
 
@@ -162,7 +162,7 @@ ht-degree: 0%
 
 +++
 
-有关这些字段及其限制的详细信息，请参阅有关行项目](https://developer.paypal.com/api/orders/v2/definitions/line_item){target=_blank}的[PayPal开发人员文档。
+有关这些字段及其限制的详细信息，请参阅有关行项目[&#128279;](https://developer.paypal.com/api/orders/v2/definitions/line_item){target=_blank}的PayPal开发人员文档。
 
 ## 管理行项目
 
