@@ -61,9 +61,9 @@ topic_v2:
     internal-label: Insights
   - id: eb30f47f-d87a-400f-8f78-63ce7979ff56
     internal-label: Machine learning
-source-git-commit: 51684cdeb0f1e9f82c3dc5eee935510ddcf169f1
+source-git-commit: e3aef9c6f07c6ebda67dbadd8f7f5e202b8537fe
 workflow-type: tm+mt
-source-wordcount: '11751'
+source-wordcount: '11715'
 ht-degree: 0%
 ---
 # 发行说明
@@ -84,24 +84,24 @@ ht-degree: 0%
 
 ## 2026年12月 — 发行说#2 {#latest}
 
-[!BADGE 沙盒]{type=Caution tooltip="列出的项目当前仅在沙盒环境中可用。 Adobe首先在沙盒环境中提供新版本，以便在该版本在生产环境中可用之前提供时间来测试即将进行的更改。"}
+<!-- [!BADGE Sandbox]{type=Caution tooltip="The items listed are currently only available in Sandbox environments. Adobe makes new releases available in Sandbox environments first to provide time to test upcoming changes before the release is available on Production environments."} -->
 
-<!-- [!BADGE Production]{type=Neutral tooltip="The items listed are currently available in Production environments."} -->
+[!BADGE 生产]{type=Neutral tooltip="列出的项目当前在生产环境中可用。"}
 
-以下项目将于2026年12月8日发布到生产环境。
+以下项目已于2026年12月8日发布到生产环境。
 
 >[!BEGINSHADEBOX]
 
 ### 将PDF文件附加到自定义电子邮件
 
-[`POST /V1/custom-email/send`](https://developer.adobe.com/commerce/webapi/rest/saas-integrations/custom-email/) REST终结点现在接受可选的`attachments`数组，该数组允许您通过电子邮件发送文件，如返回标签。<!-- ACCS-2224 -->
+[`POST /V1/custom-email/send`](https://developer.adobe.com/commerce/webapi/rest/saas-integrations/custom-email#attach-files-to-an-email) REST终结点现在接受可选的`attachments`数组，该数组允许您通过电子邮件发送文件，如返回标签。<!-- ACCS-2224 -->
 
 1. 上载带有[预签名上载端点](https://developer.adobe.com/commerce/webapi/rest/saas-integrations/s3-uploads)的文件，将`mediaResourceType`设置为`CUSTOM_EMAIL_ATTACHMENT`。
 1. 在`attachments`数组中发送上载返回的`key`，并向收件人显示可选的`filename`。
 
 ### 取消所选的订单项目
 
-新的`POST /V1/orders/:orderId/cancel-items` REST终结点取消选定的订单项，而不影响订单的其余部分。<!-- ACCS-2379, ACCS-2380 -->
+新的[`POST /V1/orders/:orderId/cancel-items`](https://developer.adobe.com/commerce/webapi/rest/saas-integrations/order-management#cancel-selected-order-items) REST终结点取消选定的订单项，而不影响订单的其余部分。<!-- ACCS-2379, ACCS-2380 -->
 
 取消选定项目不会撤消付款或触发整个订单取消Web挂接。
 
@@ -113,12 +113,6 @@ ht-degree: 0%
 * 收税Webhook有效负荷的`oopQuote.items`中的产品线包括匹配购物车项目的`line_key`。<!-- CEXT-7102, ACCS-2275 -->
 * 在项目价格和折扣响应中，通过其`line_key`引用未保存的项目。 在`price_updates`条目中使用`line_key`而不是`item_id`，或者在`discount_item_id_array`中使用列表行键。
 * 进程外总计收集器webhook有效负载中的购物车项目现在包含`is_virtual`，其中包含未保存的项目。<!-- ACCS-2383 -->
-
-### 列出客户的订单编辑链
-
-新的GraphQL `Customer.order_chains`对象在当前商店视图中列出了客户的订单编辑链、原始订单以及从中编辑的每个订单。 首先列出具有最新活动的链。<!-- ACCS-2226, ACCS-2248 -->
-
-要启用此功能，请联系您的Adobe Commerce客户成功经理或创建支持工单。
 
 ### 将运费标记为不可用
 
@@ -132,7 +126,7 @@ ht-degree: 0%
 
 ### 检索比较的产品以创建管理员订单
 
-新的管理员REST端点会返回客户的比较产品，因此使用[!DNL Admin UI SDK]构建的自定义创建订单页面可以将它们添加到购物车。
+新[管理员REST端点](https://developer.adobe.com/commerce/webapi/rest/saas-integrations/customer-compare-lists)返回客户的比较产品，因此使用[!DNL Admin UI SDK]生成的自定义“创建订单”页面可以将其添加到购物车。
 
 * `GET /V1/customers/:customerId/compare-list/items`返回客户比较列表中的产品。<!-- ACCS-2331 -->
 
@@ -147,7 +141,7 @@ ht-degree: 0%
 
 ### 设置单个优惠券的过期日期
 
-使用特定优惠券的购物车价格规则现在可以为每个优惠券代码设置到期日期。<!-- CCSAAS-5883 -->
+使用特定优惠券的购物车价格规则现在可以为每个优惠券代码[&#128279;](https://experienceleague.adobe.com/zh-hans/docs/commerce-admin/marketing/promotions/cart-rules/price-rules-cart-coupon#coupon-expiration-dates)设置到期日期。<!-- CCSAAS-5883 -->
 
 要使用优惠券过期日期，请打开购物车价格规则中的&#x200B;**[!UICONTROL Use individual coupon expiration dates]**。 此选项适用于不自动生成优惠券代码的[!UICONTROL Specific Coupon]规则。
 
