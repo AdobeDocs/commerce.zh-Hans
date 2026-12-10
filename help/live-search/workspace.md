@@ -19,9 +19,9 @@ topic_v2:
     internal-label: Implementation
   - id: d3cdead0-685a-4489-9250-4bb709942f66
     internal-label: Data collection
-source-git-commit: 95022b175b70240714e2fee79f08c149907beabf
+source-git-commit: a962370edc2bb3d4632f87098c4dcbd39254e111
 workflow-type: tm+mt
-source-wordcount: '2389'
+source-wordcount: '2400'
 ht-degree: 0%
 ---
 # 设置Live Search
@@ -196,7 +196,7 @@ ht-degree: 0%
 | 存储>配置>目录>目录>目录搜索>最小查询长度 | 目录搜索中允许的最小字符数。 | 是 | 是 |
 | 存储>配置>目录>目录>目录搜索>每页产品在网格中的允许值 | 确定在网格视图中显示的产品数。 | 是 | 是 |
 | 存储>配置>目录>目录>目录搜索>每页产品在网格上的默认值 | 确定网格视图中默认每页显示的产品数。 | 是的。 最多100个产品 | 是的。 最多100个产品 |
-| 商店>配置>目录>库存>显示缺货产品 | 显示缺货的产品。 | 是 | 是 |
+| 商店>配置>目录>库存>显示缺货产品 | 显示缺货的产品。 在[!DNL Adobe Commerce as a Cloud Service]管理员中不可用。 查看[管理缺货产品](manage-out-of-stock-products.md#api-filter)。 | 是 | 是 |
 | 存储>配置>货币>默认显示货币 | 用于显示价格的主要货币。 | 是 | 是 |
 | 存储>配置>常规>货币设置>货币选项>基本货币 | 用于所有联机付款交易记录的主要币种。 | 是 | 是 |
 

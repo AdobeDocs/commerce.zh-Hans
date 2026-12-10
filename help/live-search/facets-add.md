@@ -15,9 +15,9 @@ role_v2:
 topic_v2:
   - id: b5ce8718-c3af-4fdb-a1a9-fca32f83a87c
     internal-label: Implementation
-source-git-commit: a652b6d5659dd6d5aede27d771736222b72b9c5e
+source-git-commit: fe34f3ea31f9901fb0710012bf2034f624ad1b28
 workflow-type: tm+mt
-source-wordcount: '622'
+source-wordcount: '620'
 ht-degree: 3%
 ---
 # 添加Facet
@@ -40,7 +40,8 @@ ht-degree: 3%
    * 要查找特定的产品属性，请在&#x200B;*搜索*&#x200B;框中输入属性名称的前几个字符。 然后，单击&#x200B;**添加**。
 
      要配置价格分面间隔和分组，请参阅[设置](settings.md)。 若要了解详细信息，请转到[Facet类型](facets-type.md)。
-     该Facet已按升序添加到*动态Facet*&#x200B;列表中，并且&#x200B;*发布更改*&#x200B;按钮将变为可用。
+
+该Facet已添加到&#x200B;*动态Facet*&#x200B;列表中，该列表按字母顺序排序并区分大小写。
 
 1. 如果找不到要添加的Facet，请转到&#x200B;**商店** >属性> **产品**，并验证该属性是否具有要用作Facet的[必需属性](facets.md)。 如有必要，请更新属性的以下店面属性：
 

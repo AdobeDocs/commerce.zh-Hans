@@ -1,7 +1,7 @@
 ---
-source-git-commit: 4032a0871d0a9b129ad870c93f62a2a7596ea8b7
+source-git-commit: 09c4e7afffa9cc12bcd7b61bd0678815093d43e6
 workflow-type: tm+mt
-source-wordcount: '209'
+source-wordcount: '235'
 ht-degree: 0%
 ---
 <!--
@@ -20,7 +20,7 @@ Facet有多种类型，只有在相关时才会显示在&#x200B;*筛选器*&#x20
 
 - 固定多面 — 最常用的多面可以固定到列表顶部。 其余Facet在固定的Facet之后以&#x200B;*排序类型*&#x200B;顺序列出。
 - 动态Facet - [Adobe AI](https://business.adobe.com/cn/ai.html)发现与产品集和查询最相关的产品属性。 该计算会考虑整个目录的属性元数据，并在查询时确定与查询最相关的Facet。
-- 价格Facet — 按价格范围返回产品。 您可以在&#x200B;[*设置*](https://experienceleague.adobe.com/zh-hans/docs/commerce/optimizer/settings)工作区中指定选择的数量和价格范围间隔。
+- 价格Facet — 按价格范围返回产品。 在&#x200B;[*设置*](https://experienceleague.adobe.com/zh-hans/docs/commerce/optimizer/settings)工作区中，指定每个价格范围的选择数量和间隔值。 默认值为8个选项，间隔值为5。 更新后的设置大约需要15分钟才能显示在店面上。
 
 ## Facet标签
 

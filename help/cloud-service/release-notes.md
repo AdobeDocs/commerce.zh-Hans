@@ -61,9 +61,9 @@ topic_v2:
     internal-label: Insights
   - id: eb30f47f-d87a-400f-8f78-63ce7979ff56
     internal-label: Machine learning
-source-git-commit: e3aef9c6f07c6ebda67dbadd8f7f5e202b8537fe
+source-git-commit: 6ccccc38ed86267d53fd616c7d6642d349f196bb
 workflow-type: tm+mt
-source-wordcount: '11715'
+source-wordcount: '11742'
 ht-degree: 0%
 ---
 # 发行说明
@@ -107,7 +107,7 @@ ht-degree: 0%
 
 ### 识别Webhook中未保存的购物车项目
 
-进程外总计收集器和收税Webhook现在使用在[Adobe Commerce Webhooks 1.23.0](https://developer.adobe.com/commerce/extensibility/webhooks/release-notes)中添加的购物车行键，因此应用可以在保存购物车项目之前处理购物车项目：
+进程外[总计收集器](https://developer.adobe.com/commerce/extensibility/starter-kit/checkout/totals-collector-development-considerations#identify-cart-items)和[税务收集](https://developer.adobe.com/commerce/extensibility/starter-kit/checkout/tax-use-cases#identify-cart-items) webhook现在使用在[Adobe Commerce Webhooks 1.23.0](https://developer.adobe.com/commerce/extensibility/webhooks/release-notes)中添加的购物车行键，因此应用可以在保存购物车项目之前对其进行处理：
 
 * 收集器webhook有效负载的总数（折扣、自定义费用和项目价格）包括每个购物车项目的`line_key`和`parent_line_key`。
 * 收税Webhook有效负荷的`oopQuote.items`中的产品线包括匹配购物车项目的`line_key`。<!-- CEXT-7102, ACCS-2275 -->

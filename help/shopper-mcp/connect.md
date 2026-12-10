@@ -4,9 +4,9 @@ description: 通过标识环境、设置所需标头、初始化会话和验证�
 role: Admin, Developer
 feature: Storefront, Integration
 recommendations: noCatalog
-source-git-commit: f23549f512134e441113cd8ac96480d5cc1cada4
+source-git-commit: f6aecbdb07afd8915c004d0988a60c9dc91227b4
 workflow-type: tm+mt
-source-wordcount: '687'
+source-wordcount: '710'
 ht-degree: 1%
 ---
 
@@ -28,7 +28,7 @@ ht-degree: 1%
 | 部署 | 标识符 | 在何处查找它 |
 | --- | --- | --- |
 | 云基础架构或内部部署中的[!DNL Adobe Commerce] | 环境ID或SaaS数据空间ID (UUID) | 在Commerce Admin中，转到&#x200B;**[!UICONTROL System]** > **[!UICONTROL Services]** > **[!UICONTROL Commerce Services Connector]**，然后选择生产或非生产数据空间。 |
-| [!DNL Adobe Commerce as a Cloud Service] | 租户ID或实例ID（短、非UUID值） | 在[!DNL Commerce Cloud Manager]中，或者在Storefront GraphQL终结点或`config.json`的租户区段中。 |
+| [!DNL Adobe Commerce as a Cloud Service] | 租户ID或实例ID（短、非UUID值）和单元格ID | 在[!DNL Commerce Cloud Manager]中，或者在Storefront GraphQL终结点或`config.json`的租户区段中。 单元格ID是您的区域。 例如，在北美为`na1`，欧洲为`eu1`。 |
 | [!DNL Adobe Commerce Optimizer] | 分配的租户或实例标识符，以及视图标识符(`X-View-Id`) | 与您的[!DNL Adobe Commerce]代表确认这两个值。 |
 
 ## 步骤2：获取端点 {#get-endpoint}
@@ -39,7 +39,7 @@ ht-degree: 1%
 | --- | --- |
 | 云基础结构或本地（生产）上的[!DNL Adobe Commerce] | `https://commerce-storefront.adobe.io/mcp` |
 | 云基础结构或本地（沙盒）上的[!DNL Adobe Commerce] | `https://commerce-storefront-sandbox.adobe.io/mcp` |
-| [!DNL Adobe Commerce as a Cloud Service] | `https://<cell-id>[-sandbox].api.commerce.adobe.com/<tenant-id>/storefront/mcp` |
+| [!DNL Adobe Commerce as a Cloud Service] （`<cell-id>`是您的地区，如`na1`） | `https://<cell-id>[-sandbox].api.commerce.adobe.com/<tenant-id>/storefront/mcp` |
 | [!DNL Adobe Commerce Optimizer] （生产） | `https://commerce-storefront.adobe.io/mcp` |
 | [!DNL Adobe Commerce Optimizer] （沙盒） | `https://commerce-storefront-sandbox.adobe.io/mcp` |
 
