@@ -23,9 +23,9 @@ role_v2:
 level_v2:
   - id: b5a62a22-46f7-4f0d-b151-3fc640bef588
     internal-label: Intermediate
-source-git-commit: 76e77db86adecdbd3be76040970c0d0899c34cdc
+source-git-commit: 972fd39b5fea0a15f33cb9035cc796ff061bf511
 workflow-type: tm+mt
-source-wordcount: '451'
+source-wordcount: '495'
 ht-degree: 0%
 ---
 # 管理缺货产品
@@ -40,17 +40,23 @@ ht-degree: 0%
 
 使用以下方法之一来隐藏缺货产品。
 
-### Commerce配置
+### Commerce配置 {#commerce-configuration}
 
-1.从&#x200B;*管理员*，转到&#x200B;**[!UICONTROL Stores]** > _[!UICONTROL Settings]_>**[!UICONTROL Configuration]**>**[!UICONTROL Catalog]**>**[!UICONTROL Inventory]**。
+使用库存配置对通过PLP小部件的店面查询隐藏缺货产品。
 
-1.将&#x200B;**[!UICONTROL Display Out of Stock Products]**&#x200B;设置为&#x200B;**[!UICONTROL No]**。
+>[!IMPORTANT]
+>
+>**[!UICONTROL Display Out of Stock Products]**&#x200B;设置仅在云基础架构和内部部署的[!DNL Adobe Commerce]中可用。 在[!DNL Adobe Commerce as a Cloud Service]管理员中不可用。 对于[!DNL Adobe Commerce as a Cloud Service]，请改用[API筛选器](#api-filter)。
+
+1. 从&#x200B;*管理员*，转到&#x200B;**[!UICONTROL Stores]** > _[!UICONTROL Settings]_>**[!UICONTROL Configuration]**>**[!UICONTROL Catalog]**>**[!UICONTROL Inventory]**。
+
+1. 将&#x200B;**[!UICONTROL Display Out of Stock Products]**&#x200B;设置为&#x200B;**[!UICONTROL No]**。
 
 1. 单击&#x200B;**[!UICONTROL Save Config]**。
 
-当&#x200B;**[!UICONTROL Display Out of Stock Products]**&#x200B;设置为`No`时，[!DNL Live Search]通过PLP小组件将`inStock = 'no`添加到店面查询，因此不返回缺货产品。
+当&#x200B;**[!UICONTROL Display Out of Stock Products]**&#x200B;设置为`No`时，[!DNL Live Search]通过PLP小组件向店面查询添加`inStock` = `true`筛选器，因此不返回缺货产品。
 
-### API过滤器
+### API过滤器 {#api-filter}
 
 直接调用[!DNL Live Search] API（GraphQL或REST）时，请显式筛选缺货产品，例如：
 
@@ -81,7 +87,7 @@ query productSearchInStockOnly {
 为了在结果集中保留缺货产品，但在按相关性排序时始终在缺货产品之后保留，Adobe可以为您的环境启用内部功能标记。
 
 - 此功能标志未在[!DNL Live Search]管理员UI中公开。
-- 若要请求该功能，请[联系Adobe支持](https://experienceleague.adobe.com/zh-hans/docs/support-resources/adobe-support-tools-guide/adobe-commerce-support/adobe-commerce-help-center-user-guide){target="_blank"}，并引用该功能以将缺货产品移动到搜索结果的结尾。
+- 若要请求该功能，请[联系Adobe支持](https://experienceleague.adobe.com/en/docs/support-resources/adobe-support-tools-guide/adobe-commerce-support/adobe-commerce-help-center-user-guide){target="_blank"}，并引用该功能以将缺货产品移动到搜索结果的结尾。
 
 >[!NOTE]
 >
@@ -104,4 +110,4 @@ query productSearchInStockOnly {
 >[!MORELIKETHIS]
 >
 > - [搜索促销规则](rules.md)
-> - [配置Inventory management全局选项](https://experienceleague.adobe.com/zh-hans/docs/commerce-admin/inventory/configuration/configuration)
+> - [配置Inventory management全局选项](https://experienceleague.adobe.com/en/docs/commerce-admin/inventory/configuration/configuration)
