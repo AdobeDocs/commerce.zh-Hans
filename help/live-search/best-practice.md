@@ -23,9 +23,9 @@ topic_v2:
     internal-label: Data collection
   - id: e1e0219c-f879-479f-8427-888ed2a6e9c2
     internal-label: Insights
-source-git-commit: 82da0a6749a2c3e6496992a6450c9ea0e7070b17
+source-git-commit: 41eabd906260d2e48fd86f830ae6ca87c6359e22
 workflow-type: tm+mt
-source-wordcount: '3008'
+source-wordcount: '3023'
 ht-degree: 0%
 ---
 # 最佳实践
@@ -195,7 +195,7 @@ ht-degree: 0%
 
 #### 故障排除
 
-如果搜索结果看起来随意或不相关，请在升级为产品缺陷之前使用此核对清单：
+如果搜索结果看起来随意或不相关，请使用此核对清单，然后再升级为产品缺陷。 有关特定排名方案，例如主要产品排名低于其附件，请参阅[疑难解答 [!DNL Live Search]](playbook.md#relevance)。
 
 1. **查看可搜索属性配置：**
 
