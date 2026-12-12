@@ -1,7 +1,7 @@
 ---
-source-git-commit: 38c228754e48f09dc49ea26a82156d445b540ac3
+source-git-commit: dd51bb9384213fd08647a71c660884ca186cdd05
 workflow-type: tm+mt
-source-wordcount: '2205'
+source-wordcount: '2224'
 ht-degree: 1%
 ---
 # 新增功能模板
@@ -12,9 +12,12 @@ ht-degree: 1%
 
 | 描述 | 类型 | 日期/来源 |
 | --- | --- | --- |
+| 添加了[SaaS Data Export Extension版本103.6.3](https://experienceleague.adobe.com/zh-hans/docs/commerce/saas-data-export/release-notes)的发行说明。 | 发行说明 | [2026年12月10日](https://github.com/AdobeDocs/commerce.en/commit/9101b80cc6682915e61667dc4602f5dc3ac490e7) |
+| 更新了最新[source log-codes.md](https://github.com/magento/commerce-data-export/blob/main/dev/tests/log-codes.md)中的[数据导出日志代码引用](https://experienceleague.adobe.com/zh-hans/docs/commerce/saas-data-export/troubleshooting/log-codes-reference)。 | 技术 | [2026年12月9日](https://github.com/AdobeDocs/commerce.en/commit/9030e9d4f2be4246489824065a6c6dbfa0531529) |
 | 添加了[SaaS Data Export Extension版本103.6.2](https://experienceleague.adobe.com/zh-hans/docs/commerce/saas-data-export/release-notes)的发行说明。 | 发行说明 | [2026年12月8日](https://github.com/AdobeDocs/commerce.en/commit/a3d0ae177889f670ae2d062661e76caf8d5c934a) |
 | 为Adobe Commerce as a Cloud Service添加了沙盒[发行说明](https://experienceleague.adobe.com/zh-hans/docs/commerce/cloud-service/release-notes)。 | 发行说明 | [2026年12月8日](https://github.com/AdobeDocs/commerce.en/commit/d33802754b9bc251d10e322bc06ab4b948a4c23c) |
 | 更新了[使用Commerce CLI的同步源](https://experienceleague.adobe.com/zh-hans/docs/commerce/saas-data-export/reference/data-export-cli-commands#--continue-resync)，以阐明`--continue-resync`选项只对没有后台实体更新的初始重新同步是可靠的，在其他情况下您应该运行完全重新同步。 | 反馈 | [2026年12月8日](https://github.com/AdobeDocs/commerce.en/commit/31e1efa762dc083fd472dc8df0112daa494f5de8) |
+| 添加了Adobe Commerce as a Cloud Service的生产[发行说明](https://experienceleague.adobe.com/zh-hans/docs/commerce/cloud-service/release-notes)。 | 重大更新，发行说明 | [2026年12月8日](https://github.com/AdobeDocs/commerce.en/commit/79b436d55a48884e5c94be317983519ef8c9511a) |
 | 添加了[Hyva主题](https://experienceleague.adobe.com/zh-hans/docs/commerce/payment-services/get-started/hyva-implementation/hyva-themes)和[Hyva签出](https://experienceleague.adobe.com/zh-hans/docs/commerce/payment-services/get-started/hyva-implementation/hyva-checkout)的Payment Services兼容性模块的安装指南，包括先决条件、配置和限制。 | 重大更新，新主题 | [2026年12月8日](https://github.com/AdobeDocs/commerce.en/commit/61c5faf508947ee8a9452c1060ab6f4e8d15d485) |
 | 改进了Live Search指南中的导航：<br/> — 添加了[Storefront事件开发人员文档](https://experienceleague.adobe.com/zh-hans/docs/commerce/live-search/developer-documentation)，以说明链接的开发人员资源的范围。<br/> — 重命名了[安装或更新Live Search](https://experienceleague.adobe.com/zh-hans/docs/commerce/live-search/install)，以便更容易找到现有的更新说明。 | 反馈，新主题 | [2026年12月8日](https://github.com/AdobeDocs/commerce.en/commit/6e56c436c13802fc9bf9f41dc111d2780cd0aca4) |
 | 添加了[Adobe Commerce Optimizer Connector 1.2.2](https://experienceleague.adobe.com/zh-hans/docs/commerce/aco-optimizer-connector/release-notes)版的发行说明。 | 发行说明 | [2026年12月7日](https://github.com/AdobeDocs/commerce.en/commit/7c2f9dd19b7dd7f565d149c975b15e8b32548016) |
@@ -54,5 +57,3 @@ ht-degree: 1%
 | 已更新Adobe Commerce as a Cloud Service的[共享责任](https://experienceleague.adobe.com/zh-hans/docs/commerce/cloud-service/security/shared-responsibility)表以包含Adobe Managed Services。 | 重大更新 | [2026年10月21日](https://github.com/AdobeDocs/commerce.en/commit/56bb1f5c9723842386af60afe5611c85213f4aeb) |
 | 更新了“促销规则”文档，将[促销规则概述](https://experienceleague.adobe.com/zh-hans/docs/commerce/optimizer/merchandising/rules/overview)、[创建和管理规则](https://experienceleague.adobe.com/zh-hans/docs/commerce/optimizer/merchandising/rules/add)和[发行说明](https://experienceleague.adobe.com/zh-hans/docs/commerce/optimizer/release-notes)中的“所有产品列表”规则类型重命名为“默认搜索规则”，与“管理规则类型”菜单中重命名的选项相匹配。 | 反馈 | [2026年10月16日](https://github.com/AdobeDocs/commerce.en/commit/b5c9b1b4ead9f355cd7438d3a8f1b90ac08b12d1) |
 | 在[创建和管理促销规则](https://experienceleague.adobe.com/zh-hans/docs/commerce/optimizer/merchandising/rules/add#intelligent-ranking-boost)中更正了[!UICONTROL Intelligent Ranking Boost]的已记录默认值和范围值：默认值为`50`（以前记录为`5`），最大范围是`1000`（以前记录为`100`）。 | 技术 | [2026年10月14日](https://github.com/AdobeDocs/commerce.en/commit/07fb011b0303ebca11dd3e0948d264c72bd2422e) |
-| 添加了有关[筛选器](https://experienceleague.adobe.com/zh-hans/docs/commerce/optimizer/merchandising/recommendations/filters)中推荐单位的新的缺货排除筛选器的文档，该筛选器从推荐中排除缺货产品。 | 反馈、重大更新 | [2026年10月12日](https://github.com/AdobeDocs/commerce.en/commit/abba2327d9c678e374a94c5bc5ed091f401c8aff) |
-| 更新了最新[source log-codes.md](https://github.com/magento/commerce-data-export/blob/main/dev/tests/log-codes.md)中的[数据导出日志代码引用](https://experienceleague.adobe.com/zh-hans/docs/commerce/saas-data-export/logs-troubleshooting/log-codes-reference)。 | 技术 | [2026年10月12日](https://github.com/AdobeDocs/commerce.en/commit/83acf0b6474920141c0bcc354f7c49ea7d10d29c) |
