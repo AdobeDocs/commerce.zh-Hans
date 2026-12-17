@@ -79,7 +79,7 @@ IMS组织的任何成员都可以在https://experience.adobe.com/commerce-migrat
 
 **查找您的云项目ID**
 
-[!DNL Adobe Commerce on Cloud Infrastructure]客户必须提供其[云项目ID](https://experienceleague.adobe.com/en/docs/commerce-on-cloud/user-guide/project/overview#project-overview)。 [!DNL Adobe Commerce on-premises]客户可以输入`N/A`。
+[!DNL Adobe Commerce on Cloud Infrastructure]客户必须提供其[云项目ID](https://experienceleague.adobe.com/zh-hans/docs/commerce-on-cloud/user-guide/project/overview#project-overview)。 [!DNL Adobe Commerce on-premises]客户可以输入`N/A`。
 
 1. 登录到[[!DNL Cloud Console]](https://console.adobecommerce.com)。
 1. 从&#x200B;**[!UICONTROL All projects]**&#x200B;列表中Select您的项目。
@@ -95,7 +95,7 @@ IMS组织ID是可选的，但它有助于Adobe将评估报告与您的组织相�
 1. 按&#x200B;**Ctrl+i**&#x200B;以打开用户配置文件工具模式。
 1. 在&#x200B;**[!UICONTROL User Information]**&#x200B;选项卡上，复制&#x200B;**[!UICONTROL Current Org ID]**&#x200B;值。
 
-管理员还可以在[[!DNL Adobe Admin Console]](https://adminconsole.adobe.com) URL中[查找组织ID](https://experienceleague.adobe.com/en/docs/core-services/interface/administration/organizations#view-your-organization-id)。
+管理员还可以在[[!DNL Adobe Admin Console]](https://adminconsole.adobe.com) URL中[查找组织ID](https://experienceleague.adobe.com/zh-hans/docs/core-services/interface/administration/organizations#view-your-organization-id)。
 
 ## 访问迁移评估
 
@@ -376,7 +376,7 @@ Manages custom shipping rate calculations based on customer account tier and ord
     - [技能和提示](https://developer.adobe.com/commerce/extensibility/developer-agent/skills-and-prompts)
     - [用例](https://developer.adobe.com/commerce/extensibility/developer-agent/use-cases)
   - [App Builder概述](https://developer.adobe.com/app-builder/docs/intro_and_overview/)
-  - [适用于Adobe Commerce的App Builder](https://experienceleague.adobe.com/en/docs/commerce-learn/tutorials/extensibility/adobe-developer-app-builder/introduction-to-app-builder)
+  - [适用于Adobe Commerce的App Builder](https://experienceleague.adobe.com/zh-hans/docs/commerce-learn/tutorials/extensibility/adobe-developer-app-builder/introduction-to-app-builder)
   - 入门工具包
     - [后端集成入门工具包](https://developer.adobe.com/commerce/extensibility/starter-kit/integration/)
     - [结账入门工具包](https://developer.adobe.com/commerce/extensibility/starter-kit/checkout/)
