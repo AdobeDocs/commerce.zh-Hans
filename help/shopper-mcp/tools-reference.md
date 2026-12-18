@@ -4,9 +4,9 @@ description: 查看Shopper MCP Server提供的产品发现、购物车管理和�
 role: Developer
 feature: Storefront, Integration
 recommendations: noCatalog
-source-git-commit: f67470cdd954f660eb4cb0b6e591aff2a88206dc
+source-git-commit: afadc9ce864a922e23ec7931137ee6442e2d87e5
 workflow-type: tm+mt
-source-wordcount: '966'
+source-wordcount: '997'
 ht-degree: 0%
 ---
 
@@ -48,7 +48,7 @@ ht-degree: 0%
 
 ## 结账和付款 {#checkout}
 
-结帐和付款工具处于[提前访问](early-access.md)状态。
+只有北美洲(NA)、欧盟(EU)、英国(UK)、新加坡(SG)和澳大利亚(AU)才有可供[提前访问的结账和支付工具](early-access.md)。 它们在印度(IN)和日本(JP)尚未提供。 查看[区域可用性](early-access.md#regions)。
 
 | 工具 | 用途 | 依赖项或注释 |
 | --- | --- | --- |

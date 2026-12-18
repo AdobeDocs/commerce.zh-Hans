@@ -4,9 +4,9 @@ description: 向MCP注册表注册您的OAuth 2.0授权服务器和客户端，�
 role: Admin, Developer
 feature: Storefront, Integration
 recommendations: noCatalog
-source-git-commit: 22fcfefc59f343a04e289023495023c6b877f90f
+source-git-commit: 857146011e06d8c810072e2811dbf4a3a79c82c7
 workflow-type: tm+mt
-source-wordcount: '2542'
+source-wordcount: '2548'
 ht-degree: 0%
 ---
 
@@ -72,11 +72,7 @@ ht-degree: 0%
 
 ### 按环境显示的端点 {#endpoints}
 
-| 服务 | 生产 | 沙盒 |
-| --- | --- | --- |
-| 购物者MCP服务器（代理） | `https://commerce-storefront.adobe.io/mcp` | `https://commerce-storefront-sandbox.adobe.io/mcp` |
-| MCP注册表GraphQL API | 欧盟： `https://eu1.api.commerce.adobe.com/mcp-registry/api/graphql`<br>NA： `https://na1.api.commerce.adobe.com/mcp-registry/api/graphql` | `https://na1-sandbox.api.commerce.adobe.com/mcp-registry/api/graphql` |
-| MCP身份验证服务器回调 | `https://commerce-merchandising-mcp-auth-server.adobe.io/oauth2/callback` | `https://commerce-merchandising-mcp-auth-server-sandbox.adobe.io/oauth2/callback` |
+有关每个区域和环境的购物者MCP服务器、MCP注册表和MCP身份验证服务器端点，请参阅[按区域和环境划分的端点](../connect.md#endpoints)。
 
 >[!TIP]
 >
@@ -218,7 +214,7 @@ curl -X POST 'https://na1-sandbox.api.commerce.adobe.com/mcp-registry/api/graphq
 登录后，授权服务器将购物者的浏览器重定向到您具有`code`和`state`或具有`error`和`state`的`redirect_uri`。 在&#x200B;**您的服务器**&#x200B;上，该页面必须：
 
 1. 将查询字符串&#x200B;**unchanged**&#x200B;转发到MCP身份验证服务器回调`GET https://<mcp-auth-server-host>/oauth2/callback?<original-query-string>`，并带有`Authorization: Bearer <ims-service-token>`。
-1. 将浏览器(`302`)重定向到URL为&#x200B;**no** `code`或`state`的结果页面，并根据该结果显示消息。 查看购物者[&#128279;](#shopper-messages)的消息。 如果购物者刷新结果页面，则不会再次发送回调。
+1. 将浏览器(`302`)重定向到URL为&#x200B;**no** `code`或`state`的结果页面，并根据该结果显示消息。 查看购物者](#shopper-messages)的[消息。 如果购物者刷新结果页面，则不会再次发送回调。
 
 重定向处理程序示例（Node.js和Express）：
 

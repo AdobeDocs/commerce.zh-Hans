@@ -4,9 +4,9 @@ description: 通过MCP注册表载入您的AI代理，将代理凭据和购物�
 role: Developer
 feature: Storefront, Integration
 recommendations: noCatalog
-source-git-commit: f23549f512134e441113cd8ac96480d5cc1cada4
+source-git-commit: 857146011e06d8c810072e2811dbf4a3a79c82c7
 workflow-type: tm+mt
-source-wordcount: '1085'
+source-wordcount: '1091'
 ht-degree: 0%
 ---
 
@@ -23,7 +23,7 @@ ht-degree: 0%
 - 您可以在一个位置存储密钥（代理API密钥），如密钥管理器。
 - 从商家，您拥有租户ID (`X-Environment-Id`)和视图ID (`X-View-Id`)。
 
-有关购物者MCP服务器和MCP注册表URL，请参阅[按环境](aco-merchant.md#endpoints)划分的端点。
+有关购物者MCP服务器和MCP注册表URL，请参阅[按区域和环境获取端点](../connect.md#get-endpoint)和[端点](../connect.md#endpoints)。
 
 ## 步骤1：注册代理 {#register-agent}
 
