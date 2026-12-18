@@ -5,8 +5,6 @@ role: Admin, Developer
 feature: Storefront, Integration
 recommendations: noCatalog
 product_v2:
-  - id: b974b164-8a4e-43b8-a9e2-8e67ec131677
-    internal-label: Commerce
   - id: cdf0c6dd-1717-4e20-9530-a24eee57088b
     internal-label: Commerce on Cloud
   - id: de2e2e68-c5d7-4efe-be7b-27528698f06b
@@ -24,9 +22,9 @@ role_v2:
   - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
     internal-label: Developer
 topic_v2:
-  - id: b5ce8718-c3af-4fdb-a1e9-fca32f83a87c
+  - id: b5ce8718-c3af-4fdb-a1a9-fca32f83a87c
     internal-label: Implementation
-source-git-commit: 006b1c7eca1622f6e8eb4695a8df175de262fa99
+source-git-commit: 4276cb1d8d27362c2e0f8b932cfb6b3c34785ddd
 workflow-type: tm+mt
 source-wordcount: '725'
 ht-degree: 0%
@@ -60,7 +58,7 @@ MCP客户端通过HTTP向为目标环境配置的购物者MCP服务器端点发�
 
 以下视频演示了使用购物者MCP服务器将产品发现、购物车管理和结帐功能集中到一个对话中的演示购物助手。
 
->[!VIDEO](https://video.tv.adobe.com/v/3492322?captions=chi_hans)
+>[!VIDEO](https://video.tv.adobe.com/v/3492285)
 
 ## 按部署显示的可用性 {#availability}
 
