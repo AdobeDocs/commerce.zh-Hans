@@ -1,7 +1,7 @@
 ---
-source-git-commit: dd51bb9384213fd08647a71c660884ca186cdd05
+source-git-commit: fb52e7d90d83554e3ab9877acf26ca6e3f21f4d5
 workflow-type: tm+mt
-source-wordcount: '2224'
+source-wordcount: '2247'
 ht-degree: 1%
 ---
 # 新增功能模板
@@ -12,6 +12,10 @@ ht-degree: 1%
 
 | 描述 | 类型 | 日期/来源 |
 | --- | --- | --- |
+| 更新了[购物者MCP Server区域可用性](https://experienceleague.adobe.com/zh-hans/docs/commerce/shopper-mcp/overview)，扩大了Adobe Commerce as a Cloud Service和Adobe Commerce Optimizer的区域覆盖范围，并澄清了印度和日本的支付工具可用性。 | 重大更新 | [2026年12月18日](https://github.com/AdobeDocs/commerce.en/commit/8be5db4b3c2455ae7bb186e9e83a2e6989d82998) |
+| 为Adobe Commerce as a Cloud Service添加了沙盒[发行说明](https://experienceleague.adobe.com/zh-hans/docs/commerce/cloud-service/release-notes)。 | 重大更新，发行说明 | [2026年12月18日](https://github.com/AdobeDocs/commerce.en/commit/03b3d6f4dc185482a65437f5078fc58d39373244) |
+| 添加了[SaaS Data Export Extension版本103.6.4](https://experienceleague.adobe.com/zh-hans/docs/commerce/saas-data-export/release-notes)的发行说明。 | 发行说明 | [2026年12月17日](https://github.com/AdobeDocs/commerce.en/commit/8b4beba16184251337d789e60b7e933d12ab928b) |
+| 添加了有关[请求迁移评估](https://experienceleague.adobe.com/zh-hans/docs/commerce/cloud-service/migration/migration-tools/assessment#request-a-migration-assessment)的说明。 | 重大更新 | [2026年12月16日](https://github.com/AdobeDocs/commerce.en/commit/61db28e1e19bd64a4061496b6be91d3f696d6a94) |
 | 添加了[SaaS Data Export Extension版本103.6.3](https://experienceleague.adobe.com/zh-hans/docs/commerce/saas-data-export/release-notes)的发行说明。 | 发行说明 | [2026年12月10日](https://github.com/AdobeDocs/commerce.en/commit/9101b80cc6682915e61667dc4602f5dc3ac490e7) |
 | 更新了最新[source log-codes.md](https://github.com/magento/commerce-data-export/blob/main/dev/tests/log-codes.md)中的[数据导出日志代码引用](https://experienceleague.adobe.com/zh-hans/docs/commerce/saas-data-export/troubleshooting/log-codes-reference)。 | 技术 | [2026年12月9日](https://github.com/AdobeDocs/commerce.en/commit/9030e9d4f2be4246489824065a6c6dbfa0531529) |
 | 添加了[SaaS Data Export Extension版本103.6.2](https://experienceleague.adobe.com/zh-hans/docs/commerce/saas-data-export/release-notes)的发行说明。 | 发行说明 | [2026年12月8日](https://github.com/AdobeDocs/commerce.en/commit/a3d0ae177889f670ae2d062661e76caf8d5c934a) |
@@ -55,5 +59,3 @@ ht-degree: 1%
 | <br/>Payment Services 2.17.0文档添加了针对可选[PayPal Express审核页面](https://experienceleague.adobe.com/zh-hans/docs/commerce/payment-services/payments-checkout/payments-options#paypal-express-review-page)和[过度捕获](https://experienceleague.adobe.com/zh-hans/docs/commerce/payment-services/payments-checkout/manage/over-capture)的指南，包括配置、资格和开票工作流。 | 重大更新 | [2026年10月23日](https://github.com/AdobeDocs/commerce.en/commit/d2bcc58f34af50f26d4a4f082e5b3fc30089ab58) |
 | 添加了[Commerce信息中心](https://experienceleague.adobe.com/zh-hans/docs/commerce/information-center/overview)，这是客户和合作伙伴探索Adobe Commerce产品、比较实施架构以及规划迁移和集成的新起点。 包括用于店面、支付、Commerce服务、AEM Assets、Adobe Commerce Optimizer、沙盒环境和Adobe Experience Platform的基于角色的导航和实施指南，以及指向详细产品文档的链接。 | 重大更新，新主题 | [2026年10月21日](https://github.com/AdobeDocs/commerce.en/commit/fcb3c575a9af82ee75408fba4b4fe7cee5dbffa4) |
 | 已更新Adobe Commerce as a Cloud Service的[共享责任](https://experienceleague.adobe.com/zh-hans/docs/commerce/cloud-service/security/shared-responsibility)表以包含Adobe Managed Services。 | 重大更新 | [2026年10月21日](https://github.com/AdobeDocs/commerce.en/commit/56bb1f5c9723842386af60afe5611c85213f4aeb) |
-| 更新了“促销规则”文档，将[促销规则概述](https://experienceleague.adobe.com/zh-hans/docs/commerce/optimizer/merchandising/rules/overview)、[创建和管理规则](https://experienceleague.adobe.com/zh-hans/docs/commerce/optimizer/merchandising/rules/add)和[发行说明](https://experienceleague.adobe.com/zh-hans/docs/commerce/optimizer/release-notes)中的“所有产品列表”规则类型重命名为“默认搜索规则”，与“管理规则类型”菜单中重命名的选项相匹配。 | 反馈 | [2026年10月16日](https://github.com/AdobeDocs/commerce.en/commit/b5c9b1b4ead9f355cd7438d3a8f1b90ac08b12d1) |
-| 在[创建和管理促销规则](https://experienceleague.adobe.com/zh-hans/docs/commerce/optimizer/merchandising/rules/add#intelligent-ranking-boost)中更正了[!UICONTROL Intelligent Ranking Boost]的已记录默认值和范围值：默认值为`50`（以前记录为`5`），最大范围是`1000`（以前记录为`100`）。 | 技术 | [2026年10月14日](https://github.com/AdobeDocs/commerce.en/commit/07fb011b0303ebca11dd3e0948d264c72bd2422e) |
