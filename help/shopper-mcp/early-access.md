@@ -4,9 +4,9 @@ description: 了解哪些购物者MCP服务器功能处于早期访问状态、�
 role: Admin, Developer, Leader
 feature: Storefront, Integration
 recommendations: noCatalog
-source-git-commit: f23549f512134e441113cd8ac96480d5cc1cada4
+source-git-commit: 3b5861fd4ff44655e8ecf53de50bbe61aaa146ec
 workflow-type: tm+mt
-source-wordcount: '233'
+source-wordcount: '298'
 ht-degree: 0%
 ---
 
@@ -20,6 +20,12 @@ ht-degree: 0%
 | --- | --- | --- |
 | [结帐和付款](tools-reference.md#checkout) | 访客结账工具，包括送货、帐单和支付方式选择、订单放置和访客订单查找。 查看[!DNL Google Pay]的[设置 [!DNL Google Pay]](payments-integration.md)。 | 云基础结构或内部部署上的[!DNL Adobe Commerce]，[!DNL Adobe Commerce as a Cloud Service] |
 | [自定义工具](custom-tools/create-server.md) | 您自己的工具，基于[!DNL Adobe App Builder]构建并在购物者MCP服务器中注册。 使用自定义工具添加特定于业务的功能，或从其他提供商（如第三方搜索服务）引入API。 | 云基础结构或本地[!DNL Adobe Commerce as a Cloud Service]上的[!DNL Adobe Commerce]。 计划支持[!DNL Adobe Commerce Optimizer]的自定义工具。 |
+
+## 地区可用性 {#regions}
+
+结账和支付工具仅在北美(NA)、欧盟(EU)、英国(UK)、新加坡(SG)和澳大利亚(AU)可用于提前接入。 在印度(IN)和日本(JP)尚未提供这些服务，包括用于早期访问。
+
+对于[支持的部署](#capabilities)，在购物者MCP服务器可用的每个区域都可以使用自定义工具提前访问。 查看[区域可用性](overview.md#regions)。
 
 ## 请求提前访问 {#request}
 

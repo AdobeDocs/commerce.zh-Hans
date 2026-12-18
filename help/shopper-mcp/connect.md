@@ -4,9 +4,9 @@ description: 通过标识环境、设置所需标头、初始化会话和验证�
 role: Admin, Developer
 feature: Storefront, Integration
 recommendations: noCatalog
-source-git-commit: f6aecbdb07afd8915c004d0988a60c9dc91227b4
+source-git-commit: 857146011e06d8c810072e2811dbf4a3a79c82c7
 workflow-type: tm+mt
-source-wordcount: '710'
+source-wordcount: '823'
 ht-degree: 1%
 ---
 
@@ -42,6 +42,31 @@ ht-degree: 1%
 | [!DNL Adobe Commerce as a Cloud Service] （`<cell-id>`是您的地区，如`na1`） | `https://<cell-id>[-sandbox].api.commerce.adobe.com/<tenant-id>/storefront/mcp` |
 | [!DNL Adobe Commerce Optimizer] （生产） | `https://commerce-storefront.adobe.io/mcp` |
 | [!DNL Adobe Commerce Optimizer] （沙盒） | `https://commerce-storefront-sandbox.adobe.io/mcp` |
+
+### 按区域和环境列出的端点 {#endpoints}
+
+[!DNL Adobe Commerce as a Cloud Service]和[!DNL Adobe Commerce Optimizer]使用以下MCP注册表和MCP身份验证服务器端点进行购物者身份验证。 有关购物者MCP服务器端点，请参阅此步骤中的表。
+
+| 服务 | 生产 | 沙盒 |
+| --- | --- | --- |
+| MCP注册表GraphQL API | `https://<region>1.api.commerce.adobe.com/mcp-registry/api/graphql`，其中`<region>`是您所在地区的双字母代码。 查看[按区域](#registry-endpoints)列出的MCP注册表端点。 | `https://na1-sandbox.api.commerce.adobe.com/mcp-registry/api/graphql` |
+| MCP身份验证服务器回调 | `https://commerce-merchandising-mcp-auth-server.adobe.io/oauth2/callback` | `https://commerce-merchandising-mcp-auth-server-sandbox.adobe.io/oauth2/callback` |
+
+沙盒环境仅在北美(NA)可用，因此每个区域都使用北美沙盒端点。
+
+#### 按区域列出的MCP注册表端点 {#registry-endpoints}
+
+对租户的区域使用生产端点：
+
+| 区域 | 生产MCP注册GraphQL API |
+| --- | --- |
+| 北美(NA) | `https://na1.api.commerce.adobe.com/mcp-registry/api/graphql` |
+| 欧洲联盟（欧盟） | `https://eu1.api.commerce.adobe.com/mcp-registry/api/graphql` |
+| 英国（英国） | `https://uk1.api.commerce.adobe.com/mcp-registry/api/graphql` |
+| 新加坡（新加坡） | `https://sg1.api.commerce.adobe.com/mcp-registry/api/graphql` |
+| 澳大利亚（澳大利亚） | `https://au1.api.commerce.adobe.com/mcp-registry/api/graphql` |
+| 印度（英寸） | `https://in1.api.commerce.adobe.com/mcp-registry/api/graphql` |
+| 日本(JP) | `https://jp1.api.commerce.adobe.com/mcp-registry/api/graphql` |
 
 ## 步骤3：收集标头值 {#headers}
 

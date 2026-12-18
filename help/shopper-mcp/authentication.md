@@ -4,9 +4,9 @@ description: 允许购物者从AI代理登录到其[!DNL Adobe Commerce]帐户�
 role: Admin, Developer
 feature: Storefront, Integration
 recommendations: noCatalog
-source-git-commit: 0a91b6c66de4d395b5fcda90166e63c2570c9304
+source-git-commit: 857146011e06d8c810072e2811dbf4a3a79c82c7
 workflow-type: tm+mt
-source-wordcount: '1581'
+source-wordcount: '1591'
 ht-degree: 3%
 ---
 
@@ -177,7 +177,7 @@ OAuth 2.0客户端标识请求购物者访问权限的应用程序。
 
 要取消激活购物者MCP，请单击&#x200B;**[!UICONTROL Deactivate]**。  停用不会从注册表中删除您的存储。
 
-Commerce Services Connector环境确定注册表：发布到生产环境的生产密钥，以及发布到沙盒的沙盒密钥。
+Commerce Services Connector环境确定注册表：发布到生产环境的生产密钥，以及发布到沙盒的沙盒密钥。 有关注册表端点，请参阅[按区域和环境划分的端点](connect.md#endpoints)。
 
 ## 步骤5：验证设置 {#verify}
 

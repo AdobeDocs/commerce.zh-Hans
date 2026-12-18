@@ -5,14 +5,12 @@ role: Admin, Developer
 feature: Storefront, Integration
 recommendations: noCatalog
 product_v2:
-  - id: b974b164-8a4e-43b8-a9e2-8e67ec131677
-    internal-label: Commerce on Prem
+  - id: eadea719-cf89-469b-a6fd-a236a7138047
+    internal-label: Commerce
   - id: cdf0c6dd-1717-4e20-9530-a24eee57088b
     internal-label: Commerce on Cloud
   - id: de2e2e68-c5d7-4efe-be7b-27528698f06b
     internal-label: Commerce as a Cloud Service
-  - id: eadea719-cf89-469b-a6fd-a236a7138047
-    internal-label: Commerce
 feature_v2:
   - id: cc04bd17-78d5-5120-8c3d-1b8a57e49280
     internal-label: Integration
@@ -24,12 +22,12 @@ role_v2:
   - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
     internal-label: Developer
 topic_v2:
-  - id: b5ce8718-c3af-4fdb-a1e9-fca32f83a87c
+  - id: b5ce8718-c3af-4fdb-a1a9-fca32f83a87c
     internal-label: Implementation
-source-git-commit: 62592cc7a81ed0c52f9b675f069a1401e60645d6
+source-git-commit: 31b164dfe08ba149201092333671a3cb65946398
 workflow-type: tm+mt
-source-wordcount: '660'
-ht-degree: 1%
+source-wordcount: '725'
+ht-degree: 0%
 ---
 
 # 购物者MCP服务器概述
@@ -77,9 +75,11 @@ MCP客户端通过HTTP向为目标环境配置的购物者MCP服务器端点发�
 
 | 部署 | 支持的区域 | 其他区域 |
 | --- | --- | --- |
-| [!DNL Adobe Commerce as a Cloud Service] | 北美洲(NA)和欧洲联盟(EU) | 即将推出 |
-| [!DNL Adobe Commerce Optimizer] | 北美洲(NA)和欧洲联盟(EU) | 即将推出 |
+| [!DNL Adobe Commerce as a Cloud Service] | 北美洲(NA)、欧洲联盟(EU)、澳大利亚(AU)、英国(UK)、新加坡(SG)、印度(IN)和日本(JP) | 即将推出 |
+| [!DNL Adobe Commerce Optimizer] | 北美洲(NA)、欧洲联盟(EU)、澳大利亚(AU)、英国(UK)、新加坡(SG)、印度(IN)和日本(JP) | 即将推出 |
 | 云基础架构或内部部署中的[!DNL Adobe Commerce] | 北美(NA) | 所有区域均通往北美 |
+
+结账和支付工具仅在北美(NA)、欧盟(EU)、英国(UK)、新加坡(SG)和澳大利亚(AU)可用于提前接入。 在印度(IN)和日本(JP)尚未提供这些服务，包括用于早期访问。 请参阅[提前访问](early-access.md#regions)。
 
 ## 快速入门 {#get-started}
 
