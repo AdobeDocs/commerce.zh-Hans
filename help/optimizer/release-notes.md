@@ -4,7 +4,7 @@ description: '[!DNL Adobe Commerce Optimizer]的每月发行信息，包括用�
 feature: Release Notes
 role: Admin, Developer, User, Leader
 recommendations: noCatalog
-badgeSaas: label="仅限SaaS" type="Positive" url="https://experienceleague.adobe.com/zh-hans/docs/commerce/user-guides/product-solutions" tooltip="仅适用于Adobe Commerce as a Cloud Service和[!DNL Adobe Commerce Optimizer]项目（Adobe管理的SaaS基础结构）。"
+badgeSaas: label="仅限SaaS" type="Positive" url="https://experienceleague.adobe.com/en/docs/commerce/user-guides/product-solutions" tooltip="仅适用于Adobe Commerce as a Cloud Service和[!DNL Adobe Commerce Optimizer]项目（Adobe管理的SaaS基础结构）。"
 exl-id: e420d461-9ea2-4e32-aa37-230b14a297d7
 TQID: 'https://experienceleague.adobe.com/apcpxN0AOniRcHDCa5MMAVWysxRO5mTcudXXXjET-Lo'
 product_v2:
@@ -25,9 +25,9 @@ role_v2:
 topic_v2:
   - id: e0eb8757-182f-49f3-94a4-1587d16f5094
     internal-label: Personalization
-source-git-commit: 3968a572a628342334fe760526e81ab089b86904
+source-git-commit: f8b9f3f5798a3d5068b9f0e8ca3df78d7f677893
 workflow-type: tm+mt
-source-wordcount: '1960'
+source-wordcount: '2030'
 ht-degree: 0%
 ---
 # 发行说明
@@ -37,7 +37,19 @@ ht-degree: 0%
 * [[!DNL Adobe Commerce Optimizer Studio]](overview.md#quick-tour)的新增功能和改进。
 * 更新了用于storefront目录数据检索的[数据摄取REST API](https://developer.adobe.com/commerce/services/reference/rest/)和[GraphQL API](https://developer.adobe.com/commerce/services/reference/graphql/)。
 
-  {{aco-api-updates-and-dropins}}
+{{aco-api-updates-and-dropins}}
+
+## 2026年12月
+
+>[!BEGINSHADEBOX]
+
+_2026年12月22日_
+
+![新](../assets/new.svg) **查询产品属性数据类型** — 现在，CCDM的目录服务GraphQL API在`ProductViewAttribute`类型上包含一个`dataType` (`String`)字段，因此店面使用者可以识别属性的存储数据类型，并选择如何解析和格式化其值。 类型不是从属性值推断出来的。 当类型元数据缺失或未知时，该字段返回`UNKNOWN_DATA_TYPE`，因此在代码中包含回退。<!--DATA-7208-->
+
+{{aco-release}}
+
+>[!ENDSHADEBOX]
 
 ## 2026年11
 
@@ -153,7 +165,7 @@ _2026年6月24日_
 
 <!-- v1.3 -->
 
-![新](../assets/new.svg) **新`canEditQuantity`字段** — 已将`canEditQuantity`添加到目录服务GraphQL中的`ProductViewOptionValueProduct`。 它会公开Commerce管理员中捆绑选择的可选&#x200B;**用户定义**&#x200B;数量设置，以便店面使用者可以确定捆绑选择的数量是否可编辑。
+![新](../assets/new.svg) **新`canEditQuantity`字段** — 已将`canEditQuantity`添加到目录服务GraphQL中的`ProductViewOptionValueProduct`。 它会公开Commerce管理员中捆绑选择的可选&#x200B;**用户定义**数量设置，以便店面使用者可以确定捆绑选择的数量是否可编辑。
 <!--COMOPT-2050-->
 
 ### 语义搜索
@@ -223,7 +235,7 @@ _2026年4月29日_
 
 <!--v1.52 release-->
 
-**需要批量处理请求** — 现在，当您检索目录数据时，GraphQL API为每个请求最多强制执行100个SKU。 查看[记录的限制和边界](https://experienceleague.adobe.com/zh-hans/docs/commerce/optimizer/boundaries-limits#product-discovery)。
+**需要批量处理请求** — 现在，当您检索目录数据时，GraphQL API为每个请求最多强制执行100个SKU。 查看[记录的限制和边界](https://experienceleague.adobe.com/en/docs/commerce/optimizer/boundaries-limits#product-discovery)。
 
 <!--DATA-7156-->
 
