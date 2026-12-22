@@ -24,9 +24,9 @@ topic_v2:
     internal-label: Insights
   - id: ebde5b41-29c9-4f5e-9ef6-1197e85409e3
     internal-label: Data management
-source-git-commit: 672e67ef99d52c942013a880ecfec0da31e76756
+source-git-commit: 8b963387fd56464fe0f8a87ccff3e3f0151d6338
 workflow-type: tm+mt
-source-wordcount: '3191'
+source-wordcount: '3281'
 ht-degree: 0%
 ---
 # [!DNL Commerce Storefront Catalog Service]发行说明
@@ -61,6 +61,13 @@ ht-degree: 0%
 支持最新版本。 旧版本的发行说明包括在内，以供参考。
 
 ## 店面目录服务
+
+### 2026年12月
+
+**发行日期**：2026年12月22日
+
+![新](../assets/new.svg) **新`dataType`字段** — 目录服务GraphQL API现在包含`ProductViewAttribute`类型上的`dataType` (`String`)字段，因此，店面使用者在呈现产品属性时可以识别属性的存储数据类型。 当类型元数据缺失或未知时，该字段返回`UNKNOWN_DATA_TYPE`，而不是从属性值推断类型。 对于云基础架构(PaaS)上的Adobe Commerce，该字段可用，但数据摄取尚未填充类型元数据，因此使用者应该需要`UNKNOWN_DATA_TYPE`。 返回存储的数据类型取决于填充此元数据的数据摄取。<!--DATA-7208-->
+
 
 ### 2026年8月
 

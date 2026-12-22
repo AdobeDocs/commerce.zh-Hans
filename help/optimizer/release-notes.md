@@ -25,9 +25,9 @@ role_v2:
 topic_v2:
   - id: e0eb8757-182f-49f3-94a4-1587d16f5094
     internal-label: Personalization
-source-git-commit: 3968a572a628342334fe760526e81ab089b86904
+source-git-commit: f8b9f3f5798a3d5068b9f0e8ca3df78d7f677893
 workflow-type: tm+mt
-source-wordcount: '1960'
+source-wordcount: '2030'
 ht-degree: 0%
 ---
 # 发行说明
@@ -37,7 +37,19 @@ ht-degree: 0%
 * [[!DNL Adobe Commerce Optimizer Studio]](overview.md#quick-tour)的新增功能和改进。
 * 更新了用于storefront目录数据检索的[数据摄取REST API](https://developer.adobe.com/commerce/services/reference/rest/)和[GraphQL API](https://developer.adobe.com/commerce/services/reference/graphql/)。
 
-  {{aco-api-updates-and-dropins}}
+{{aco-api-updates-and-dropins}}
+
+## 2026年12月
+
+>[!BEGINSHADEBOX]
+
+_2026年12月22日_
+
+![新](../assets/new.svg) **查询产品属性数据类型** — 现在，CCDM的目录服务GraphQL API在`ProductViewAttribute`类型上包含一个`dataType` (`String`)字段，因此店面使用者可以识别属性的存储数据类型，并选择如何解析和格式化其值。 类型不是从属性值推断出来的。 当类型元数据缺失或未知时，该字段返回`UNKNOWN_DATA_TYPE`，因此在代码中包含回退。<!--DATA-7208-->
+
+{{aco-release}}
+
+>[!ENDSHADEBOX]
 
 ## 2026年11
 
