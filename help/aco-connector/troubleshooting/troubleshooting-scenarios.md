@@ -4,7 +4,7 @@ description: 诊断并解决[!DNL Adobe Commerce Optimizer Connector]中由于�
 autotag-review: '2026-06-17T15:08:59.000Z'
 role: Admin, Developer
 feature: Integration, Configuration
-badgePaas: label="仅限PaaS" type="Informative" url="https://experienceleague.adobe.com/zh-hans/docs/commerce/user-guides/product-solutions" tooltip="仅适用于云项目（Adobe管理的PaaS基础架构）和内部部署项目上的Adobe Commerce 。"
+badgePaas: label="仅限PaaS" type="Informative" url="https://experienceleague.adobe.com/en/docs/commerce/user-guides/product-solutions" tooltip="仅适用于云项目（Adobe管理的PaaS基础架构）和内部部署项目上的Adobe Commerce 。"
 product_v2:
   - id: eadea719-cf89-469b-a6fd-a236a7138047
     internal-label: Commerce
@@ -37,9 +37,9 @@ level_v2:
 topic_v2:
   - id: c1579802-ddd4-4214-8a91-97b2066abe11
     internal-label: Troubleshooting
-source-git-commit: 76e77db86adecdbd3be76040970c0d0899c34cdc
+source-git-commit: 012ab087be50faf10a24cae58a9adc4b46ef7a08
 workflow-type: tm+mt
-source-wordcount: '646'
+source-wordcount: '703'
 ht-degree: 0%
 ---
 
@@ -51,11 +51,11 @@ ht-degree: 0%
 
 **问题：** **[!UICONTROL Data Feed Sync Status]**&#x200B;页面报告同步成功，但[!DNL Adobe Commerce Optimizer]中未按预期显示产品、价格等。
 
-**原因：**&#x200B;馈送状态成功表示引入终结点已接受数据，而不是该数据已完成通过[!DNL Adobe Commerce Optimizer]传播。 引入后，传播可能需要几分钟时间。
+**原因：**&#x200B;馈送状态成功表示引入终结点已接受数据，而不是该数据已完成传播到[!DNL Adobe Commerce Optimizer]。 未缓存的查询通常会在3分钟内反映更新。 通过店面或CDN缓存提供的更改最多可能需要20分钟才会显示。
 
 **解决方案：**
 
-- 等待几分钟，然后刷新[!DNL Adobe Commerce Optimizer]视图。
+- 在传播和任何店面或CDN缓存刷新之前最多留出20分钟，然后重新加载[!DNL Adobe Commerce Optimizer]视图。 未缓存的查询通常会在3分钟内更新。 如果20分钟后数据仍丢失，请继续下面的检查，并在未解决时打开支持服务单。
 - 确认在[!DNL Adobe Commerce]中配置的租户ID与您正在检查的[!DNL Commerce Optimizer]环境匹配。
 - 验证是否在[!DNL Commerce Optimizer]中选择了正确的[目录源](../../optimizer/setup/catalog-sources.md) （商店视图代码）或价格手册。
 
