@@ -1,7 +1,7 @@
 ---
-source-git-commit: fb52e7d90d83554e3ab9877acf26ca6e3f21f4d5
+source-git-commit: 7724a77cc15b3b82d7d904cb9535f1f6d1792ec4
 workflow-type: tm+mt
-source-wordcount: '2247'
+source-wordcount: '2074'
 ht-degree: 1%
 ---
 # 新增功能模板
@@ -56,6 +56,3 @@ ht-degree: 1%
 | 添加了[发行说明](https://experienceleague.adobe.com/zh-hans/docs/commerce/cloud-service/release-notes)部分，以说明Unified Shell中的新Commerce管理UI。 | 重大更新 | [2026年10月28日](https://github.com/AdobeDocs/commerce.en/commit/deeb39e389025bc472e7a8e1502ad846b8844fa0) |
 | 添加了Adobe Commerce as a Cloud Service的生产[发行说明](https://experienceleague.adobe.com/zh-hans/docs/commerce/cloud-service/release-notes)。 | 发行说明 | [2026年10月28日](https://github.com/AdobeDocs/commerce.en/commit/602e3adbbe2e238c46b249ec9dd057a46e2b6456) |
 | 更新了最新[source log-codes.md](https://github.com/magento/commerce-data-export/blob/main/dev/tests/log-codes.md)中的[数据导出日志代码引用](https://experienceleague.adobe.com/zh-hans/docs/commerce/saas-data-export/logs-troubleshooting/log-codes-reference)。 | 技术 | [2026年10月26日](https://github.com/AdobeDocs/commerce.en/commit/fd4ea4603999043844c786da3ab1e84fb8d4d4aa) |
-| <br/>Payment Services 2.17.0文档添加了针对可选[PayPal Express审核页面](https://experienceleague.adobe.com/zh-hans/docs/commerce/payment-services/payments-checkout/payments-options#paypal-express-review-page)和[过度捕获](https://experienceleague.adobe.com/zh-hans/docs/commerce/payment-services/payments-checkout/manage/over-capture)的指南，包括配置、资格和开票工作流。 | 重大更新 | [2026年10月23日](https://github.com/AdobeDocs/commerce.en/commit/d2bcc58f34af50f26d4a4f082e5b3fc30089ab58) |
-| 添加了[Commerce信息中心](https://experienceleague.adobe.com/zh-hans/docs/commerce/information-center/overview)，这是客户和合作伙伴探索Adobe Commerce产品、比较实施架构以及规划迁移和集成的新起点。 包括用于店面、支付、Commerce服务、AEM Assets、Adobe Commerce Optimizer、沙盒环境和Adobe Experience Platform的基于角色的导航和实施指南，以及指向详细产品文档的链接。 | 重大更新，新主题 | [2026年10月21日](https://github.com/AdobeDocs/commerce.en/commit/fcb3c575a9af82ee75408fba4b4fe7cee5dbffa4) |
-| 已更新Adobe Commerce as a Cloud Service的[共享责任](https://experienceleague.adobe.com/zh-hans/docs/commerce/cloud-service/security/shared-responsibility)表以包含Adobe Managed Services。 | 重大更新 | [2026年10月21日](https://github.com/AdobeDocs/commerce.en/commit/56bb1f5c9723842386af60afe5611c85213f4aeb) |
